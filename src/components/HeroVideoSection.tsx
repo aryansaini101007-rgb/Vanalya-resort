@@ -1,0 +1,340 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Calendar, Pause, Play, Users } from "lucide-react";
+import gsap from "gsap";
+import { heroVideoConfig } from "@/config/content";
+import { MobileForestEngraving } from "./MobileForestEngraving";
+
+function getTodayIso(): string {
+  return new Date().toISOString().split("T")[0];
+}
+
+export function HeroVideoSection() {
+  const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLFormElement>(null);
+
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isSmallDevice, setIsSmallDevice] = useState(false);
+
+  const today = useMemo(() => getTodayIso(), []);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("2");
+  const [dateError, setDateError] = useState("");
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsSmallDevice(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) {
+      if (videoRef.current) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const items = contentRef.current?.querySelectorAll("[data-hero-animate]");
+      if (items && items.length > 0) {
+        gsap.fromTo(
+          items,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power3.out",
+            delay: 0.15,
+          }
+        );
+      }
+
+      if (barRef.current) {
+        gsap.fromTo(
+          barRef.current,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            delay: 0.45,
+          }
+        );
+      }
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleAvailabilitySubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (checkIn && checkIn < today) {
+      setDateError("Check-in cannot be in the past.");
+      return;
+    }
+    if (checkIn && checkOut && checkOut <= checkIn) {
+      setDateError("Check-out must be after check-in.");
+      return;
+    }
+    setDateError("");
+    const params = new URLSearchParams();
+    if (checkIn) params.set("checkIn", checkIn);
+    if (checkOut) params.set("checkOut", checkOut);
+    if (guests) params.set("adults", guests);
+    const qs = params.toString();
+    router.push(qs ? `/reservations?${qs}` : "/reservations");
+  };
+
+  return (
+    <section
+      aria-label="Vanalya Resort Hero"
+      className="relative text-[#103D29] lg:text-[#F5EEDB] overflow-hidden pt-20 lg:pt-0 lg:min-h-dvh lg:flex lg:flex-col lg:justify-between bg-[radial-gradient(ellipse_at_50%_25%,#FAF9ED_0%,transparent_65%),linear-gradient(180deg,#F5F6E8_0%,#E9EED9_45%,#D8E4C5_100%)] lg:bg-none lg:bg-[#0B1C15]"
+    >
+      <MobileForestEngraving />
+      {/*
+        Desktop/Laptop (lg+): Full-screen edge-to-edge background video.
+        Mobile & Tablet (< lg): Uncropped 16:9 landscape video spanning full screen width.
+      */}
+      <div className="relative w-full aspect-video lg:aspect-auto lg:absolute lg:inset-0 bg-[#0B1C15]">
+        <video
+          ref={videoRef}
+          key={isSmallDevice ? "mobile-landscape-hero" : "desktop-hero"}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={
+            isSmallDevice
+              ? heroVideoConfig.mobilePoster
+              : heroVideoConfig.desktopPoster
+          }
+          className="w-full h-full object-contain lg:object-cover lg:object-center"
+        >
+          <source
+            src={
+              isSmallDevice
+                ? heroVideoConfig.mobileVideo
+                : heroVideoConfig.desktopVideo
+            }
+            type="video/mp4"
+          />
+        </video>
+
+        {/* Subtle localized dark gradient behind central headline & bottom bar only — zero white haze */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,28,21,0.34)_0%,transparent_68%)] pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0B1C15]/60 to-transparent pointer-events-none"
+        />
+
+        {/* Soft gradient transition at bottom of mobile/tablet 16:9 video */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#F5F6E8] via-[#F5F6E8]/55 to-transparent pointer-events-none"
+        />
+      </div>
+
+      {/* Top Spacer for Desktop Fixed Navbar */}
+      <div className="hidden lg:block h-24 shrink-0" aria-hidden="true" />
+
+      {/* Centred Editorial Hero Content */}
+      <div
+        ref={contentRef}
+        className="relative z-10 mx-auto w-full max-w-5xl px-6 lg:px-10 pt-8 pb-6 lg:py-8 text-center flex flex-col items-center"
+      >
+        <p
+          data-hero-animate
+          className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#183C2B] lg:text-[#F5EEDB]/90 font-medium lg:drop-shadow-xs"
+        >
+          RAJAJI NATIONAL PARK, UTTARAKHAND
+        </p>
+
+        <h1
+          data-hero-animate
+          className="mt-4 lg:mt-5 font-serif text-[clamp(2.85rem,7.5vw,7.5rem)] font-normal tracking-tight leading-[0.94] text-[#103D29] lg:text-[#F5EEDB] lg:drop-shadow-sm"
+        >
+          Return to
+          <br />
+          the wild.
+        </h1>
+
+        <p
+          data-hero-animate
+          className="mt-4 lg:mt-5 font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] text-[#234532] lg:text-[#F5EEDB]/90 lg:drop-shadow-xs"
+        >
+          A private forest retreat.
+        </p>
+
+        <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center gap-4">
+          <Link
+            href="/reservations"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#FFF8E7] text-[#103D29] lg:bg-[#F5EEDB] lg:text-[#10291F] pl-6 pr-2 py-2 text-xs sm:text-sm font-semibold tracking-wide shadow-[0_8px_24px_rgba(16,61,41,0.12)] lg:shadow-lg hover:bg-white active:scale-[0.98] transition-all duration-300"
+          >
+            <span>Book Your Stay</span>
+            <span className="w-8 h-8 rounded-full bg-[#103D29] text-[#FFF8E7] lg:bg-[#10291F] lg:text-[#F5EEDB] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+              <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? "Pause background video" : "Play background video"}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#284733]/55 bg-[#F5F6E8]/75 text-[#103D29] lg:border-[#F5EEDB]/35 lg:bg-[#0B1C15]/55 lg:text-[#F5EEDB] px-3.5 py-2.5 text-xs hover:border-[#103D29] lg:hover:border-[#F5EEDB]/75 transition-colors"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span className="hidden sm:inline">Pause</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span className="hidden sm:inline">Play</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Floating Horizontal Reservation Panel */}
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-10 pb-14 lg:pb-10">
+        <form
+          ref={barRef}
+          onSubmit={handleAvailabilitySubmit}
+          aria-label="Quick stay availability request"
+          className="rounded-xl bg-[#10291F]/90 border border-[#B49A6D]/40 shadow-[0_20px_50px_rgba(11,28,21,0.45)] p-3 sm:p-4"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr_auto] items-center divide-y sm:divide-y-0 lg:divide-x divide-white/15 gap-3 lg:gap-0">
+            {/* Check-in */}
+            <div className="px-3 py-2 flex items-center gap-3">
+              <Calendar className="w-4 h-4 text-[#B49A6D] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <div className="w-full min-w-0">
+                <label
+                  htmlFor="hero-check-in"
+                  className="block text-[10px] tracking-[0.2em] uppercase text-[#B49A6D]"
+                >
+                  Check-In
+                </label>
+                <input
+                  id="hero-check-in"
+                  type="date"
+                  min={today}
+                  value={checkIn}
+                  onChange={(e) => {
+                    setCheckIn(e.target.value);
+                    setDateError("");
+                  }}
+                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [color-scheme:dark]"
+                />
+              </div>
+            </div>
+
+            {/* Check-out */}
+            <div className="px-3 py-2 flex items-center gap-3">
+              <Calendar className="w-4 h-4 text-[#B49A6D] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <div className="w-full min-w-0">
+                <label
+                  htmlFor="hero-check-out"
+                  className="block text-[10px] tracking-[0.2em] uppercase text-[#B49A6D]"
+                >
+                  Check-Out
+                </label>
+                <input
+                  id="hero-check-out"
+                  type="date"
+                  min={checkIn || today}
+                  value={checkOut}
+                  onChange={(e) => {
+                    setCheckOut(e.target.value);
+                    setDateError("");
+                  }}
+                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [color-scheme:dark]"
+                />
+              </div>
+            </div>
+
+            {/* Guests */}
+            <div className="px-3 py-2 flex items-center gap-3">
+              <Users className="w-4 h-4 text-[#B49A6D] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <div className="w-full min-w-0">
+                <label
+                  htmlFor="hero-guests"
+                  className="block text-[10px] tracking-[0.2em] uppercase text-[#B49A6D]"
+                >
+                  Guests
+                </label>
+                <select
+                  id="hero-guests"
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [&>option]:bg-[#10291F] [&>option]:text-[#F5EEDB]"
+                >
+                  {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((num) => (
+                    <option key={num} value={num}>
+                      {num} {num === 1 ? "Guest" : "Guests"}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Request Availability Button */}
+            <div className="sm:col-span-2 lg:col-span-1 lg:pl-4 pt-1 lg:pt-0">
+              <button
+                type="submit"
+                className="w-full lg:w-auto rounded-lg bg-[#F5EEDB] text-[#10291F] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase hover:bg-white transition-colors whitespace-nowrap"
+              >
+                Request Availability
+              </button>
+            </div>
+          </div>
+
+          {dateError && (
+            <p role="alert" className="mt-2 px-3 text-xs text-amber-300">
+              {dateError}
+            </p>
+          )}
+        </form>
+      </div>
+
+      {/* Seamless gradient fade from Botanical Sage mobile hero into Section 2 (#F5F1E8) */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F5F1E8] via-[#F5F1E8]/65 to-transparent pointer-events-none z-0"
+      />
+    </section>
+  );
+}

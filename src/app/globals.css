@@ -1,26 +1,333 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #F5F1E8;
+  --bg-parchment: #EAE3D5;
+  --bg-forest: #192B20;
+  --bg-pine: #101D15;
+  --color-olive: #7C8565;
+  --color-sage: #A4A68A;
+  --color-walnut: #785538;
+  --color-gold: #B49A6D;
+  --text-ink: #242820;
+  --text-muted: #52564A;
+  --border-hairline: rgba(36, 40, 32, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-beige: var(--bg-parchment);
+  --color-parchment: var(--bg-parchment);
+  --color-forest: var(--bg-forest);
+  --color-forest-deep: var(--bg-pine);
+  --color-pine: var(--bg-pine);
+  --color-olive: var(--color-olive);
+  --color-sage: var(--color-sage);
+  --color-timber: var(--color-walnut);
+  --color-timber-dark: var(--color-walnut);
+  --color-walnut: var(--color-walnut);
+  --color-gold: var(--color-gold);
+  --color-charcoal: var(--text-ink);
+  --color-earth: var(--text-muted);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.paper-surface {
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(rgba(120, 85, 56, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(25, 43, 32, 0.025) 1px, transparent 0);
+  background-size: 32px 32px, 48px 48px;
+  background-position: 0 0, 16px 16px;
+}
+
+.organic-mask-atlas {
+  clip-path: polygon(
+    2% 4%, 18% 1%, 38% 3%, 62% 0%, 84% 2%, 98% 5%,
+    99% 24%, 97% 48%, 100% 72%, 97% 95%,
+    82% 99%, 58% 97%, 34% 100%, 14% 98%, 1% 94%,
+    0% 70%, 2% 44%, 0% 20%
+  );
+}
+
+.atlas-illustration {
+  mix-blend-mode: multiply;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(16, 29, 21, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.image-frame {
+  overflow: hidden;
+  background-color: var(--bg-parchment);
+}
+
+.image-frame img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Marquee rows for Guest Experiences */
+@keyframes marqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 46s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 46s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right,
+.marquee-group:focus-within .animate-marquee-left,
+.marquee-group:focus-within .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes gentleLeafSway {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(1.8deg) translateY(-3px); }
+}
+
+.animate-leaf-sway {
+  transform-origin: top left;
+  animation: gentleLeafSway 7s ease-in-out infinite;
+}
+
+/* Subtle shifting gradient border for Section 2 cards */
+@keyframes gradientBorderShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.stay-card-gradient-border {
+  background: linear-gradient(125deg, #D7BA80, #FFF7E6, #A8B99A, #35583D, #CEED59, #D7BA80);
+  background-size: 260% 260%;
+  animation: gradientBorderShift 9s ease-in-out infinite;
+}
+
+.stay-card-surface-gradient {
+  background: linear-gradient(145deg, #FFFDF8 0%, #F4EBD6 48%, #E6EBD8 100%);
+  background-size: 200% 200%;
+  animation: gradientBorderShift 11s ease-in-out infinite;
+}
+
+/* Visible sleek horizontal scrollbar for Experiences in the Wild */
+.wild-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #53563B #EAE3D5;
+}
+
+.wild-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.wild-scrollbar::-webkit-scrollbar-track {
+  background: #EAE3D5;
+  border-radius: 9999px;
+}
+
+.wild-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #53563B, #7C8565);
+  border-radius: 9999px;
+}
+
+/* Layered micro-animations for 3D Resort Highlights (paused when offscreen) */
+@keyframes leafDriftA {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.92; }
+  82% { opacity: 0.85; }
+  100% { transform: translate3d(26px, 52px, 0) rotate(42deg); opacity: 0; }
+}
+
+@keyframes leafDriftB {
+  0% { transform: translate3d(0, 0, 0) rotate(10deg); opacity: 0; }
+  15% { opacity: 0.88; }
+  80% { opacity: 0.78; }
+  100% { transform: translate3d(18px, 44px, 0) rotate(-32deg); opacity: 0; }
+}
+
+@keyframes windowWarmGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.78; transform: scale(1.06); }
+}
+
+@keyframes kingfisherBlink {
+  0%, 92%, 100% { transform: scaleY(0); opacity: 0; }
+  95%, 97% { transform: scaleY(1); opacity: 0.9; }
+}
+
+@keyframes kingfisherWing {
+  0%, 76%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-3.5deg) translateY(-1.5px); }
+  88% { transform: rotate(1deg); }
+  93% { transform: rotate(-2.5deg) translateY(-1px); }
+}
+
+@keyframes steamCurl {
+  0% { transform: translate3d(0, 6px, 0) scaleX(0.95); opacity: 0; }
+  25% { opacity: 0.65; }
+  70% { opacity: 0.45; }
+  100% { transform: translate3d(4px, -22px, 0) scaleX(1.08); opacity: 0; }
+}
+
+@keyframes teaShimmer {
+  0%, 100% { opacity: 0.18; transform: scaleX(0.95); }
+  50% { opacity: 0.45; transform: scaleX(1.04); }
+}
+
+.hl-anim-active .hl-leaf-a { animation: leafDriftA 9.5s ease-in-out infinite; }
+.hl-anim-active .hl-leaf-b { animation: leafDriftB 12s ease-in-out 3.2s infinite; }
+.hl-anim-active .hl-glow { animation: windowWarmGlow 5.5s ease-in-out infinite; }
+.hl-anim-active .hl-blink {
+  transform-origin: center;
+  animation: kingfisherBlink 4.8s ease-in-out infinite;
+}
+.hl-anim-active .hl-wing {
+  transform-origin: 45% 45%;
+  animation: kingfisherWing 6.2s ease-in-out infinite;
+}
+.hl-anim-active .hl-steam-1 { animation: steamCurl 4.2s ease-in-out infinite; }
+.hl-anim-active .hl-steam-2 { animation: steamCurl 4.9s ease-in-out 1.4s infinite; }
+.hl-anim-active .hl-steam-3 { animation: steamCurl 5.4s ease-in-out 2.6s infinite; }
+.hl-anim-active .hl-tea-shimmer { animation: teaShimmer 4.5s ease-in-out infinite; }
+
+/* Floating botanical icon animations (4-8px) */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes compassNeedle {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes steamRise {
+  0%, 100% { transform: translateY(0px); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 0.85; }
+}
+
+.animate-float-1 { animation: gentleFloat 4.6s ease-in-out infinite; }
+.animate-float-2 { animation: gentleFloat 5.2s ease-in-out 0.6s infinite; }
+.animate-float-3 { animation: gentleFloat 4.9s ease-in-out 1.2s infinite; }
+.animate-float-4 { animation: gentleFloat 5.5s ease-in-out 1.8s infinite; }
+.animate-compass-needle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compassNeedle 6s ease-in-out infinite;
+}
+.animate-steam { animation: steamRise 3.4s ease-in-out infinite; }
+
+@keyframes reviewFlip180 {
+  0% {
+    transform: perspective(1200px) rotateY(-180deg);
+    opacity: 0.45;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-review-flip {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  animation: reviewFlip180 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .image-frame img {
+    transition: none;
+  }
+  .image-frame:hover img {
+    transform: none;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-leaf-sway,
+  .stay-card-gradient-border,
+  .stay-card-surface-gradient,
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .animate-float-4,
+  .animate-compass-needle,
+  .animate-steam,
+  .animate-review-flip,
+  .hl-leaf-a,
+  .hl-leaf-b,
+  .hl-glow,
+  .hl-blink,
+  .hl-wing,
+  .hl-steam-1,
+  .hl-steam-2,
+  .hl-steam-3,
+  .hl-tea-shimmer {
+    animation: none !important;
+  }
 }
