@@ -16,7 +16,7 @@ export default function GalleryPage() {
       <PageHeader
         eyebrow="Visual Journal"
         title="Studies in timber, stone, and forest light."
-        subtitle="Select any photograph to open the full-screen viewer. Images shown in Draft V1 are illustrative architectural and atmospheric studies."
+        subtitle="Select any photograph to open the full-screen viewer and explore Vanalya's grounds, foothills, poolside pavilion, and kitchen."
       />
 
       <section className="py-16 lg:py-24">

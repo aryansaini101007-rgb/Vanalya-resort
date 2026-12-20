@@ -64,10 +64,10 @@ export const metadata: Metadata = {
       "A private forest retreat bordering Rajaji National Park, Uttarakhand, India.",
     images: [
       {
-        url: "/images/hero-forest-sanctuary.jpg",
-        width: 1408,
-        height: 768,
-        alt: "Vanalya Resort forest sanctuary visualization",
+        url: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Aerial view of Vanalya Resort nestled in the green forest foothills",
       },
     ],
   },
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     title: "Vanalya Resort — Private Forest Retreat",
     description:
       "Discover a private forest retreat in the heart of Uttarakhand.",
-    images: ["/images/hero-forest-sanctuary.jpg"],
+    images: ["/assets/images/resort/vanalya-resort-aerial-hills.webp"],
   },
 };
 
@@ -92,7 +92,7 @@ export default function RootLayout({
     description:
       "Private forest retreat bordering Rajaji National Park in Uttarakhand, India.",
     url: siteConfig.deployment.siteUrl,
-    image: `${siteConfig.deployment.siteUrl}/images/hero-forest-sanctuary.jpg`,
+    image: `${siteConfig.deployment.siteUrl}/assets/images/resort/vanalya-resort-aerial-hills.webp`,
     address: {
       "@type": "PostalAddress",
       addressRegion: "Uttarakhand",
