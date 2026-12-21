@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { atlasIllustrations } from "@/config/content";
 import { BrandMark } from "./BrandMark";
+import { ReservationTrigger } from "./reservation/ReservationTrigger";
 
 const leftNav = [
   { label: "About", href: "/about" },
@@ -126,13 +127,12 @@ export function Navbar() {
               })}
             </nav>
 
-            <Link
-              href="/reservations"
+            <ReservationTrigger
               className="inline-flex items-center justify-center rounded-full bg-[#10291F] text-[#F5EEDB] hover:bg-[#0B1C15] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-semibold tracking-wide transition-all duration-300 shrink-0 shadow-xs"
             >
               <span className="sm:hidden">Book</span>
               <span className="hidden sm:inline">Book Your Stay</span>
-            </Link>
+            </ReservationTrigger>
           </div>
         </div>
       </header>
@@ -213,13 +213,12 @@ export function Navbar() {
           </div>
 
           <div className="relative z-10 pt-8 border-t border-[#10291F]/12 space-y-4">
-            <Link
-              href="/reservations"
-              onClick={closeMenu}
+            <ReservationTrigger
+              onBeforeOpen={closeMenu}
               className="flex w-full items-center justify-center rounded-full bg-[#10291F] text-[#F5EEDB] px-6 py-4 text-sm font-medium tracking-wide hover:bg-[#0B1C15] transition-colors"
             >
               Book Your Stay
-            </Link>
+            </ReservationTrigger>
             <p className="text-xs text-[#687454]">
               {siteConfig.brand.locationShort}
             </p>

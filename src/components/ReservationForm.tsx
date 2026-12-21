@@ -1,15 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { accommodations } from "@/config/content";
 import { siteConfig } from "@/config/site";
+import {
+  buildWhatsAppBookingMessage,
+  buildWhatsAppBookingUrl,
+  calculateNights,
+} from "@/lib/whatsapp";
 
 interface FormValues {
   checkIn: string;
   checkOut: string;
   adults: string;
   children: string;
+  accommodation: string;
   fullName: string;
   email: string;
   phone: string;
@@ -29,11 +37,25 @@ function sanitizeText(value: string): string {
 export function ReservationForm() {
   const searchParams = useSearchParams();
   const today = useMemo(() => getTodayIso(), []);
+  const submitLockRef = useRef(false);
+
+  const initialAccommodation = useMemo(() => {
+    const param = searchParams.get("accommodation")?.trim() || "";
+    if (!param) return "";
+    const match = accommodations.find(
+      (item) =>
+        item.title.toLowerCase() === param.toLowerCase() ||
+        item.slug.toLowerCase() === param.toLowerCase()
+    );
+    return match ? match.title : param;
+  }, [searchParams]);
+
   const [values, setValues] = useState<FormValues>(() => ({
     checkIn: searchParams.get("checkIn") || "",
     checkOut: searchParams.get("checkOut") || "",
     adults: searchParams.get("adults") || "2",
     children: "0",
+    accommodation: initialAccommodation,
     fullName: "",
     email: "",
     phone: "",
@@ -42,7 +64,15 @@ export function ReservationForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({});
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedSummary, setSubmittedSummary] = useState<FormValues | null>(null);
+  const [fallbackLinks, setFallbackLinks] = useState<{
+    whatsappUrl: string;
+    mailtoUrl: string;
+  } | null>(null);
+
+  const nights = useMemo(
+    () => calculateNights(values.checkIn, values.checkOut),
+    [values.checkIn, values.checkOut]
+  );
 
   const validate = (data: FormValues): FormErrors => {
     const next: FormErrors = {};
@@ -91,6 +121,9 @@ export function ReservationForm() {
     if (touched[field]) {
       setErrors(validate(updated));
     }
+    if (fallbackLinks) {
+      setFallbackLinks(null);
+    }
   };
 
   const handleBlur = (field: keyof FormValues) => {
@@ -100,6 +133,8 @@ export function ReservationForm() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitLockRef.current) return;
+
     const allTouched: Partial<Record<keyof FormValues, boolean>> = {
       checkIn: true,
       checkOut: true,
@@ -118,133 +153,43 @@ export function ReservationForm() {
       return;
     }
 
+    submitLockRef.current = true;
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedSummary({
-        ...values,
-        fullName: sanitizeText(values.fullName),
-        email: values.email.trim(),
-        phone: sanitizeText(values.phone),
-        requests: sanitizeText(values.requests),
-      });
-    }, 350);
-  };
 
-  if (submittedSummary) {
-    const messageBody = [
-      `Reservation Enquiry — ${siteConfig.brand.fullName}`,
-      `Guest: ${submittedSummary.fullName}`,
-      `Check-in: ${submittedSummary.checkIn}`,
-      `Check-out: ${submittedSummary.checkOut}`,
-      `Guests: ${submittedSummary.adults} Adult(s), ${submittedSummary.children} Child(ren)`,
-      `Phone: ${submittedSummary.phone}`,
-      `Email: ${submittedSummary.email}`,
-      submittedSummary.requests ? `Requests: ${submittedSummary.requests}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const payload = {
+      fullName: sanitizeText(values.fullName),
+      checkIn: values.checkIn,
+      checkOut: values.checkOut,
+      adults: values.adults,
+      children: values.children,
+      accommodation: sanitizeText(values.accommodation),
+      phone: sanitizeText(values.phone),
+      email: values.email.trim(),
+      requests: sanitizeText(values.requests),
+    };
 
-    const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
-      messageBody
-    )}`;
-    const mailtoHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-      `Stay Enquiry — ${submittedSummary.fullName} (${submittedSummary.checkIn})`
+    const whatsappUrl = buildWhatsAppBookingUrl(payload);
+    const messageBody = buildWhatsAppBookingMessage(payload);
+    const mailtoUrl = `${siteConfig.contact.emailHref}?subject=${encodeURIComponent(
+      `Stay Enquiry — ${payload.fullName} (${payload.checkIn})`
     )}&body=${encodeURIComponent(messageBody)}`;
 
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="bg-beige/70 border border-charcoal/15 p-8 lg:p-12 space-y-6"
-      >
-        <div className="inline-flex items-center gap-2.5 text-forest">
-          <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-          <span className="text-xs tracking-[0.18em] uppercase font-medium">
-            {siteConfig.contact.isDemoMode
-              ? "Draft V1 Demo — Enquiry Prepared"
-              : "Enquiry Ready to Send"}
-          </span>
-        </div>
+    setFallbackLinks({ whatsappUrl, mailtoUrl });
 
-        <h2 className="font-serif text-3xl text-charcoal">
-          Thank you, {submittedSummary.fullName}.
-        </h2>
+    // Exactly ONE WhatsApp navigation.
+    // Note: with "noopener,noreferrer", window.open() always returns null per the HTML spec
+    // even when the tab/app opens successfully — never fall back to window.location.assign()
+    // here or WhatsApp will receive the enquiry URL twice.
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
-        <p className="text-sm text-earth leading-relaxed max-w-xl">
-          {siteConfig.contact.isDemoMode
-            ? "This Draft V1 demonstration previews the reservation enquiry journey without confirming a live booking or transmitting data to a backend server. Once live resort channels are configured, guests can dispatch this request directly via WhatsApp or email."
-            : "Your stay request has been formatted. Please choose your preferred channel below to send the enquiry directly to our reservations desk."}
-        </p>
-
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 border-y border-charcoal/10 text-sm">
-          <div>
-            <dt className="text-xs text-earth">Dates</dt>
-            <dd className="text-charcoal font-medium mt-0.5 tabular-nums">
-              {submittedSummary.checkIn} to {submittedSummary.checkOut}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-earth">Party</dt>
-            <dd className="text-charcoal font-medium mt-0.5 tabular-nums">
-              {submittedSummary.adults} Adult(s), {submittedSummary.children} Child(ren)
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-earth">Contact</dt>
-            <dd className="text-charcoal mt-0.5">
-              {submittedSummary.email} · {submittedSummary.phone}
-            </dd>
-          </div>
-          {submittedSummary.requests && (
-            <div>
-              <dt className="text-xs text-earth">Special Requests</dt>
-              <dd className="text-charcoal mt-0.5">{submittedSummary.requests}</dd>
-            </div>
-          )}
-        </dl>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-forest text-ivory px-6 py-3 text-sm font-medium hover:bg-forest-deep transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            <span>Preview WhatsApp Dispatch</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-75" strokeWidth={1.5} aria-hidden="true" />
-          </a>
-
-          <a
-            href={mailtoHref}
-            className="inline-flex items-center gap-2 border border-charcoal/25 text-charcoal px-6 py-3 text-sm font-medium hover:bg-beige transition-colors"
-          >
-            <Mail className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            <span>Preview Email Dispatch</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setSubmittedSummary(null)}
-            className="text-sm text-earth underline underline-offset-4 hover:text-charcoal ml-auto"
-          >
-            Edit enquiry
-          </button>
-        </div>
-      </div>
-    );
-  }
+    window.setTimeout(() => {
+      setIsSubmitting(false);
+      submitLockRef.current = false;
+    }, 800);
+  };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-8">
-      {siteConfig.contact.isDemoMode && (
-        <div className="bg-parchment/80 border-l-2 border-gold px-5 py-3.5 text-xs text-earth leading-relaxed">
-          <strong className="text-charcoal font-medium">Preview Enquiry Mode:</strong>{" "}
-          Validates dates and prepares your formatted WhatsApp or email request without confirming a live booking.
-        </div>
-      )}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="check-in" className="block text-sm font-medium text-charcoal mb-2">
@@ -295,7 +240,13 @@ export function ReservationForm() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {nights !== null && (
+        <p className="text-xs text-forest font-medium -mt-4 tabular-nums">
+          Selected duration: {nights} {nights === 1 ? "Night" : "Nights"}
+        </p>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div>
           <label htmlFor="adults" className="block text-sm font-medium text-charcoal mb-2">
             Adults
@@ -306,6 +257,8 @@ export function ReservationForm() {
             value={values.adults}
             onChange={(e) => handleChange("adults", e.target.value)}
             onBlur={() => handleBlur("adults")}
+            aria-invalid={Boolean(errors.adults)}
+            aria-describedby={errors.adults ? "adults-error" : undefined}
             className="w-full bg-ivory border border-charcoal/20 px-4 py-3 text-sm text-charcoal focus:border-forest focus:outline-none"
           >
             {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((num) => (
@@ -314,6 +267,11 @@ export function ReservationForm() {
               </option>
             ))}
           </select>
+          {errors.adults && (
+            <p id="adults-error" className="mt-1.5 text-xs text-red-800">
+              {errors.adults}
+            </p>
+          )}
         </div>
 
         <div>
@@ -326,11 +284,38 @@ export function ReservationForm() {
             value={values.children}
             onChange={(e) => handleChange("children", e.target.value)}
             onBlur={() => handleBlur("children")}
+            aria-invalid={Boolean(errors.children)}
+            aria-describedby={errors.children ? "children-error" : undefined}
             className="w-full bg-ivory border border-charcoal/20 px-4 py-3 text-sm text-charcoal focus:border-forest focus:outline-none"
           >
             {[0, 1, 2, 3, 4, 5, 6].map((num) => (
               <option key={num} value={num}>
                 {num} {num === 1 ? "Child" : "Children"}
+              </option>
+            ))}
+          </select>
+          {errors.children && (
+            <p id="children-error" className="mt-1.5 text-xs text-red-800">
+              {errors.children}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="accommodation" className="block text-sm font-medium text-charcoal mb-2">
+            Accommodation <span className="text-earth font-normal">(optional)</span>
+          </label>
+          <select
+            id="accommodation"
+            name="accommodation"
+            value={values.accommodation}
+            onChange={(e) => handleChange("accommodation", e.target.value)}
+            className="w-full bg-ivory border border-charcoal/20 px-4 py-3 text-sm text-charcoal focus:border-forest focus:outline-none"
+          >
+            <option value="">Any available stay</option>
+            {accommodations.map((item) => (
+              <option key={item.id} value={item.title}>
+                {item.title}
               </option>
             ))}
           </select>
@@ -407,7 +392,7 @@ export function ReservationForm() {
           onBlur={() => handleBlur("phone")}
           aria-invalid={Boolean(errors.phone)}
           aria-describedby={errors.phone ? "phone-error" : undefined}
-          placeholder="+91 98000 00000"
+          placeholder="+91 98XXX XXXXX"
           className="w-full bg-ivory border border-charcoal/20 px-4 py-3 text-sm text-charcoal placeholder:text-earth/50 focus:border-forest focus:outline-none"
         />
         {errors.phone && (
@@ -433,13 +418,66 @@ export function ReservationForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="inline-flex items-center justify-center bg-forest text-ivory px-8 py-3.5 text-sm font-medium tracking-wide hover:bg-forest-deep transition-colors disabled:opacity-60"
-      >
-        {isSubmitting ? "Preparing Enquiry..." : "Request Reservation"}
-      </button>
+      <div className="space-y-4">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex items-center justify-center gap-2.5 rounded-full bg-forest text-ivory px-8 py-3.5 text-sm font-medium tracking-wide hover:bg-forest-deep transition-colors disabled:opacity-60"
+        >
+          <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+          <span>{isSubmitting ? "Opening WhatsApp..." : "Continue to WhatsApp"}</span>
+          <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+        </button>
+
+        <p className="text-xs text-earth leading-relaxed max-w-xl">
+          Your enquiry details will be shared with WhatsApp to prepare a message
+          for Vanalya Resort. You can review it before sending. This enquiry does
+          not confirm a booking. Read our{" "}
+          <Link
+            href="/privacy-policy"
+            className="text-forest underline underline-offset-4 hover:text-forest-deep"
+          >
+            Privacy Policy
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/terms"
+            className="text-forest underline underline-offset-4 hover:text-forest-deep"
+          >
+            Terms & Conditions
+          </Link>
+          .
+        </p>
+
+        {fallbackLinks && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-wrap items-center gap-4 pt-2 border-t border-charcoal/10 text-xs text-earth"
+          >
+            <span>If WhatsApp did not open automatically:</span>
+            <a
+              href={fallbackLinks.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-forest font-medium underline underline-offset-4 hover:text-forest-deep"
+            >
+              <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <span>Open WhatsApp</span>
+              <ExternalLink className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
+            </a>
+            {siteConfig.contact.hasLiveEmail && (
+              <a
+                href={fallbackLinks.mailtoUrl}
+                className="inline-flex items-center gap-1.5 text-charcoal underline underline-offset-4 hover:text-forest"
+              >
+                <Mail className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Send via Email instead</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
     </form>
   );
 }

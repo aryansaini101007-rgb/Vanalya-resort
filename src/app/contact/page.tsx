@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 import { siteConfig } from "@/config/site";
+import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Vanalya Resort near Rajaji National Park, Uttarakhand for reservations, private gatherings, and arrival assistance.",
+    "Contact Vanalya Resort in Village Bukandi, Rajaji National Park, Rishikesh, Uttarakhand for reservations, directions, and arrival assistance.",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,7 +19,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Speak with the Vanalya desk."
-        subtitle="For stay enquiries, private transfers from Dehradun, or bespoke forest gatherings, reach us through the channels below."
+        subtitle="For stay enquiries, directions to Village Bukandi, or arrival assistance, reach Vanalya Resort directly through the channels below."
       />
 
       <section className="py-20 lg:py-28">
@@ -25,47 +27,85 @@ export default function ContactPage() {
           <div className="lg:col-span-7 bg-beige/50 border border-charcoal/10 divide-y divide-charcoal/10">
             <div className="p-8 flex items-start gap-5">
               <Phone className="w-5 h-5 text-forest shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-              <div className="space-y-1">
+              <div className="space-y-2.5">
                 <h2 className="text-xs tracking-[0.16em] uppercase text-earth">
                   Telephone & WhatsApp
                 </h2>
-                <p className="text-base text-charcoal font-medium">
-                  {siteConfig.contact.phoneDisplay}
-                </p>
-                <p className="text-xs text-earth">{siteConfig.contact.hours}</p>
-              </div>
-            </div>
-
-            <div className="p-8 flex items-start gap-5">
-              <Mail className="w-5 h-5 text-forest shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-              <div className="space-y-1">
-                <h2 className="text-xs tracking-[0.16em] uppercase text-earth">
-                  Email
-                </h2>
-                <p className="text-base text-charcoal font-medium">
-                  {siteConfig.contact.email}
-                </p>
-                <p className="text-xs text-earth">
-                  Draft placeholder email — configure via environment variables before launch.
-                </p>
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="text-base text-charcoal font-medium underline-offset-4 hover:underline"
+                    >
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                    <span className="text-xs text-earth">Primary · WhatsApp</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={siteConfig.contact.alternatePhoneHref}
+                      className="text-base text-charcoal font-medium underline-offset-4 hover:underline"
+                    >
+                      {siteConfig.contact.alternatePhoneDisplay}
+                    </a>
+                    <span className="text-xs text-earth">Alternate</span>
+                  </div>
+                </div>
+                <div className="pt-1">
+                  <a
+                    href={buildGeneralWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-forest text-ivory px-5 py-2.5 text-xs font-medium hover:bg-forest-deep transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Message on WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
 
             <div className="p-8 flex items-start gap-5">
               <MapPin className="w-5 h-5 text-forest shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <h2 className="text-xs tracking-[0.16em] uppercase text-earth">
-                  Location
+                  Property Address
                 </h2>
-                <p className="text-base text-charcoal font-medium">
-                  {siteConfig.brand.locationFull}
+                <address className="not-italic text-base text-charcoal font-medium leading-relaxed">
+                  {siteConfig.brand.fullName}
+                  <br />
+                  {siteConfig.address.fullLines.join(", ")}
+                </address>
+                <div className="pt-1">
+                  <Link
+                    href="/location"
+                    className="text-xs text-forest font-medium underline underline-offset-4 hover:text-forest-deep"
+                  >
+                    View Location & Directions
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-8 flex items-start gap-5">
+              <Clock className="w-5 h-5 text-forest shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+              <div className="space-y-2">
+                <h2 className="text-xs tracking-[0.16em] uppercase text-earth">
+                  Check-In & Check-Out
+                </h2>
+                <div className="flex flex-wrap gap-x-10 gap-y-2 text-sm text-charcoal">
+                  <p>
+                    <span className="text-earth">Check-in:</span>{" "}
+                    <strong className="font-medium">{siteConfig.timings.checkInDisplay}</strong>
+                  </p>
+                  <p>
+                    <span className="text-earth">Check-out:</span>{" "}
+                    <strong className="font-medium">{siteConfig.timings.checkOutDisplay}</strong>
+                  </p>
+                </div>
+                <p className="text-xs text-earth leading-relaxed max-w-md">
+                  {siteConfig.timings.note}
                 </p>
-                <Link
-                  href="/location"
-                  className="inline-block text-xs text-forest underline underline-offset-4 pt-1"
-                >
-                  View arrival notes
-                </Link>
               </div>
             </div>
           </div>
@@ -83,12 +123,11 @@ export default function ContactPage() {
                 party size, and any preferences.
               </p>
             </div>
-            <Link
-              href="/reservations"
-              className="inline-flex items-center justify-center bg-ivory text-forest px-6 py-3.5 text-sm font-medium hover:bg-beige transition-colors self-start"
+            <ReservationTrigger
+              className="inline-flex items-center justify-center rounded-full bg-ivory text-forest px-6 py-3.5 text-sm font-medium hover:bg-beige transition-colors self-start"
             >
-              Go to Reservations
-            </Link>
+              Book Your Stay
+            </ReservationTrigger>
           </div>
         </div>
       </section>

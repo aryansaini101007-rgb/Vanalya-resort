@@ -142,10 +142,10 @@ export const accommodations: AccommodationItem[] = [
       "Dedicated butler service on request",
     ],
     image: {
-      src: "/assets/photography/accommodation-canopy-villa.jpg",
-      alt: "Canopy Villa bedroom with teak beams, raw ivory linen, and glass doors to a forest deck",
-      caption: "Canopy Villa — Interior",
-      isTemporary: true,
+      src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
+      alt: "Front exterior of a forest cottage at Vanalya Resort with a timber-framed veranda, woven rattan seating, and green hillside canopy",
+      caption: "Forest cottage exterior and veranda",
+      isTemporary: false,
     },
   },
   {
@@ -164,10 +164,10 @@ export const accommodations: AccommodationItem[] = [
       "Curated herbal tea pantry",
     ],
     image: {
-      src: "/assets/photography/accommodation-riverstone-suite.jpg",
-      alt: "Riverstone Pavilion bath with hand-dressed stone walls and forest-facing soaking tub",
-      caption: "Riverstone Pavilion — Bath & Lounge",
-      isTemporary: true,
+      src: "/assets/images/resort/vanalya-cottage-exterior-side.webp",
+      alt: "Angled view of the garden cottages at Vanalya Resort with shaded timber verandas, woven chairs, and surrounding forest trees",
+      caption: "Garden cottage row and shaded veranda",
+      isTemporary: false,
     },
   },
 ];
@@ -1548,6 +1548,5 @@ export const locationDetails = {
     },
   ],
   coordinatesNote:
-    "Exact arrival coordinates and gate directions are shared upon confirmed reservation to preserve guest privacy.",
-  directionsUrl: "https://maps.google.com/?q=Rajaji+National+Park+Uttarakhand+India",
+    "Exact arrival directions are shared directly by Vanalya Resort management via WhatsApp or telephone prior to your arrival.",
 };

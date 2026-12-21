@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { atlasIllustrations, locationDetails } from "@/config/content";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -145,21 +146,18 @@ export function LocationAtlasSection() {
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-5">
-              <a
-                href={locationDetails.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-forest text-ivory px-6 py-3.5 text-sm font-medium hover:bg-pine transition-colors"
-              >
-                <span>Get Directions</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </a>
               <Link
                 href="/location"
+                className="inline-flex items-center gap-2 bg-forest text-ivory px-6 py-3.5 text-sm font-medium hover:bg-pine transition-colors"
+              >
+                <span>View Location</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <ReservationTrigger
                 className="text-sm font-medium text-charcoal underline underline-offset-8 decoration-1 hover:text-forest transition-colors"
               >
-                Arrival guide
-              </Link>
+                Plan your stay
+              </ReservationTrigger>
             </div>
           </div>
         </div>

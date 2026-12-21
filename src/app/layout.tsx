@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { LetterGridLoader } from "@/components/LetterGridLoader";
+import { ReservationProvider } from "@/components/reservation/ReservationProvider";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -90,21 +91,23 @@ export default function RootLayout({
     "@type": "LodgingBusiness",
     name: siteConfig.brand.fullName,
     description:
-      "Private forest retreat bordering Rajaji National Park in Uttarakhand, India.",
+      "Private forest retreat bordering Rajaji National Park in Rishikesh, Uttarakhand, India.",
     url: siteConfig.deployment.siteUrl,
     image: `${siteConfig.deployment.siteUrl}/assets/images/resort/vanalya-resort-aerial-hills.webp`,
+    telephone: `+${siteConfig.contact.whatsappNumber}`,
+    checkinTime: siteConfig.timings.checkInIso,
+    checkoutTime: siteConfig.timings.checkOutIso,
     address: {
       "@type": "PostalAddress",
-      addressRegion: "Uttarakhand",
-      addressLocality: "Rajaji National Park",
-      addressCountry: "IN",
+      streetAddress: `${siteConfig.address.landmark}, ${siteConfig.address.village}`,
+      addressLocality: `${siteConfig.address.locality}, ${siteConfig.address.city}`,
+      addressRegion: siteConfig.address.region,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.countryCode,
     },
-    ...(siteConfig.contact.isDemoMode
-      ? {}
-      : {
-          telephone: `+${siteConfig.contact.whatsappNumber}`,
-          email: siteConfig.contact.email,
-        }),
+    ...(siteConfig.contact.hasLiveEmail
+      ? { email: siteConfig.contact.email }
+      : {}),
   };
 
   return (
@@ -126,12 +129,14 @@ export default function RootLayout({
         />
 
         <SmoothScrollProvider>
-          <LetterGridLoader />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <ReservationProvider>
+            <LetterGridLoader />
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </ReservationProvider>
         </SmoothScrollProvider>
       </body>
     </html>
