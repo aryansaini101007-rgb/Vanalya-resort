@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Clock } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 import { accommodations, atlasIllustrations } from "@/config/content";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Stay & Accommodation",
@@ -72,16 +74,44 @@ export default function AccommodationPage() {
                 </ul>
 
                 <div className="pt-2">
-                  <Link
-                    href="/reservations"
-                    className="inline-flex items-center justify-center bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors"
+                  <ReservationTrigger
+                    className="inline-flex items-center justify-center rounded-full bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors"
                   >
                     Enquire for Dates
-                  </Link>
+                  </ReservationTrigger>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Check-in & Check-out Strip */}
+      <section className="border-t border-charcoal/10 bg-[#FAF7EB] py-14">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="flex flex-wrap items-center gap-x-12 gap-y-5">
+            <div className="flex items-start gap-3">
+              <Clock className="w-5 h-5 text-forest mt-0.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <p className="text-[11px] tracking-[0.18em] uppercase text-earth">Check-in</p>
+                <p className="font-serif text-2xl text-charcoal leading-tight mt-0.5">
+                  {siteConfig.timings.checkInDisplay}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Clock className="w-5 h-5 text-forest mt-0.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <p className="text-[11px] tracking-[0.18em] uppercase text-earth">Check-out</p>
+                <p className="font-serif text-2xl text-charcoal leading-tight mt-0.5">
+                  {siteConfig.timings.checkOutDisplay}
+                </p>
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-earth leading-relaxed max-w-xs">
+            {siteConfig.timings.note}
+          </p>
         </div>
       </section>
     </>

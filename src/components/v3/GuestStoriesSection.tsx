@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { accommodations, experiences, mediaAssets } from "@/config/content";
@@ -142,15 +142,14 @@ export function GuestStoriesSection() {
               </p>
             </div>
 
-            <Link
-              href="/reservations"
+            <ReservationTrigger
               className="group inline-flex items-center gap-3 rounded-full bg-[#FAF6E7] text-[#10110E] pl-5 pr-2 py-2 text-xs font-medium tracking-wide self-start lg:self-end hover:bg-[#CEED59] transition-colors"
             >
               <span>Share Your Dates</span>
               <span className="w-7 h-7 rounded-full bg-[#10110E] text-[#CEED59] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               </span>
-            </Link>
+            </ReservationTrigger>
           </div>
         </div>
 

@@ -3,74 +3,62 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Quote, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Leaf } from "lucide-react";
 import { accommodations, mediaAssets } from "@/config/content";
 import { ResortHighlights } from "./ResortHighlights";
 
-interface SampleReview {
+interface EditorialHighlight {
   id: string;
-  stars: 5 | 4 | 3;
+  chapter: string;
   headline: string;
   body: string;
 }
 
-const sampleReviews: SampleReview[] = [
+const editorialHighlights: EditorialHighlight[] = [
   {
-    id: "rev-1",
-    stars: 5,
-    headline: "A peaceful escape",
-    body: "A quiet forest setting, comfortable accommodation and a refreshing break from everyday life.",
+    id: "note-1",
+    chapter: "Setting",
+    headline: "A peaceful forest escape",
+    body: "Set in Village Bukandi, 1.5 km from Vindhya Wasini Temple, surrounded by the quiet foothills of Rajaji National Park.",
   },
   {
-    id: "rev-2",
-    stars: 5,
-    headline: "Beautifully close to nature",
-    body: "A welcoming atmosphere surrounded by greenery, with a lovely sense of privacy and tranquillity.",
+    id: "note-2",
+    chapter: "Nature",
+    headline: "Waking close to wilderness",
+    body: "Mornings begin with birdsong, mist drifting along the ridge, and fresh air moving beneath the canopy.",
   },
   {
-    id: "rev-3",
-    stars: 5,
-    headline: "A refreshing weekend retreat",
-    body: "The peaceful surroundings and relaxed atmosphere make this an appealing place to unwind.",
+    id: "note-3",
+    chapter: "Privacy",
+    headline: "Space to slow down",
+    body: "Quiet cottages, shaded timber verandas, and open lawns designed for unhurried mornings and restful afternoons.",
   },
   {
-    id: "rev-4",
-    stars: 4,
-    headline: "Perfect for slowing down",
-    body: "A charming nature-focused retreat with comfortable spaces and a relaxing setting.",
+    id: "note-4",
+    chapter: "Hospitality",
+    headline: "Warm, personal care",
+    body: "Every stay enquiry is handled directly by the Vanalya Resort team for calm, thoughtful arrival planning.",
   },
   {
-    id: "rev-5",
-    stars: 4,
-    headline: "A lovely woodland experience",
-    body: "Beautiful greenery and inviting outdoor spaces, with room for a few additional amenities.",
+    id: "note-5",
+    chapter: "Outdoors",
+    headline: "Trails & open skies",
+    body: "Explore natural woodland paths, quiet courtyard waters, and evening stillness away from city noise.",
   },
   {
-    id: "rev-6",
-    stars: 4,
-    headline: "Quiet and comfortable",
-    body: "An enjoyable setting for a short escape, especially for visitors who appreciate peace and nature.",
-  },
-  {
-    id: "rev-7",
-    stars: 3,
-    headline: "A simple forest getaway",
-    body: "An attractive natural setting, although additional recreational facilities would enhance the experience.",
-  },
-  {
-    id: "rev-8",
-    stars: 3,
-    headline: "A pleasant place to disconnect",
-    body: "Ideal for a quiet break, with opportunities to improve the overall range of guest experiences.",
+    id: "note-6",
+    chapter: "Timings",
+    headline: "Unhurried arrival",
+    body: "Standard check-in and check-out are at 12:00 PM (Noon). Contact our team in advance for special arrival needs.",
   },
 ];
 
 export function DiscoverVanalyaSection() {
-  const [reviewIdx, setReviewIdx] = useState(0);
+  const [noteIdx, setNoteIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const centerCardRef = useRef<HTMLDivElement>(null);
-  const totalReviews = sampleReviews.length;
+  const totalNotes = editorialHighlights.length;
 
   // Center the middle review card on mobile horizontal scroller without jumping the page
   useEffect(() => {
@@ -84,7 +72,7 @@ export function DiscoverVanalyaSection() {
     }
   }, []);
 
-  // Auto-flip sample reviews every 2 seconds (pauses on hover/focus/reduced-motion)
+  // Auto-flip editorial notes every 2 seconds (pauses on hover/focus/reduced-motion)
   useEffect(() => {
     if (isPaused) return;
     const prefersReduced = window.matchMedia(
@@ -93,11 +81,11 @@ export function DiscoverVanalyaSection() {
     if (prefersReduced) return;
 
     const timer = window.setInterval(() => {
-      setReviewIdx((i) => (i + 1) % totalReviews);
+      setNoteIdx((i) => (i + 1) % totalNotes);
     }, 2000);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, totalReviews]);
+  }, [isPaused, totalNotes]);
 
   const scrollTrack = useCallback((direction: "left" | "right") => {
     const track = trackRef.current;
@@ -109,15 +97,15 @@ export function DiscoverVanalyaSection() {
         behavior: "smooth",
       });
     } else {
-      setReviewIdx((i) =>
+      setNoteIdx((i) =>
         direction === "left"
-          ? (i - 1 + totalReviews) % totalReviews
-          : (i + 1) % totalReviews
+          ? (i - 1 + totalNotes) % totalNotes
+          : (i + 1) % totalNotes
       );
     }
-  }, [totalReviews]);
+  }, [totalNotes]);
 
-  const activeReview = sampleReviews[reviewIdx] ?? sampleReviews[0];
+  const activeNote = editorialHighlights[noteIdx] ?? editorialHighlights[0];
 
   return (
     <section
@@ -150,7 +138,7 @@ export function DiscoverVanalyaSection() {
             />
           </div>
 
-          {/* Center Lime-Green Review Box (180-deg Flip Every 2s, No Pause/Play Inside) */}
+          {/* Center Lime-Green Editorial Note Card (180-deg Flip Every 2s) */}
           <div
             ref={centerCardRef}
             onMouseEnter={() => setIsPaused(true)}
@@ -161,45 +149,31 @@ export function DiscoverVanalyaSection() {
             className="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center md:col-span-4 min-h-[330px] md:min-h-[350px]"
           >
             <div
-              key={activeReview.id}
+              key={activeNote.id}
               className="h-full rounded-2xl bg-[#CEED59] text-[#10110E] p-7 lg:p-8 flex flex-col justify-between shadow-sm animate-review-flip"
             >
               <div className="flex items-center justify-between gap-3">
-                <Quote className="w-5 h-5 text-[#10110E]/60 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <div
-                  className="flex items-center gap-0.5"
-                  aria-label={`${activeReview.stars} out of 5 stars (sample preview)`}
-                >
-                  {Array.from({ length: 5 }).map((_, sIdx) => (
-                    <Star
-                      key={sIdx}
-                      className={`w-3.5 h-3.5 transition-opacity duration-300 ${
-                        sIdx < activeReview.stars
-                          ? "fill-[#10110E] text-[#10110E]"
-                          : "text-[#10110E]/25"
-                      }`}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
+                <Leaf className="w-5 h-5 text-[#10110E]/70 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#10110E]/75">
+                  {activeNote.chapter}
+                </span>
               </div>
 
               <div className="my-5 space-y-2.5 min-h-[135px] flex flex-col justify-center">
                 <h3 className="font-serif text-2xl lg:text-[1.7rem] font-semibold leading-tight text-[#10110E]">
-                  “{activeReview.headline}”
+                  {activeNote.headline}
                 </h3>
                 <p className="text-sm text-[#10110E]/85 leading-relaxed">
-                  {activeReview.body}
+                  {activeNote.body}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#10110E]/15 flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-[#10110E]/80">
-                  Sample Review · Preview
+                  Vanalya Resort · Rishikesh
                 </p>
                 <p className="text-[11px] text-[#10110E]/70 tabular-nums">
-                  {reviewIdx + 1} / {totalReviews}
+                  {noteIdx + 1} / {totalNotes}
                 </p>
               </div>
             </div>

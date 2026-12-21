@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 import { experiences } from "@/config/content";
 
 export const metadata: Metadata = {
@@ -83,12 +83,11 @@ export default function ExperiencesPage() {
                 family time—when submitting your reservation enquiry.
               </p>
             </div>
-            <Link
-              href="/reservations"
-              className="inline-flex items-center justify-center bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors shrink-0"
+            <ReservationTrigger
+              className="inline-flex items-center justify-center rounded-full bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors shrink-0"
             >
               Plan Your Stay
-            </Link>
+            </ReservationTrigger>
           </div>
         </div>
       </section>

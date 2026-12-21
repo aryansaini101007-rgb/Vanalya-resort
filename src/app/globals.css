@@ -292,6 +292,94 @@ dialog::backdrop {
   outline-offset: 3px;
 }
 
+@keyframes aboutBotanicalSway {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.8deg) translate3d(2px, -3px, 0);
+  }
+}
+
+@keyframes aboutBreatheGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.about-botanical-sway {
+  animation: aboutBotanicalSway 11s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+.about-breathe-glow {
+  animation: aboutBreatheGlow 9s ease-in-out infinite;
+}
+
+/* Two-Step Reservation Modal Animations */
+@keyframes resBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes resModalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes resStepForward {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes resStepBack {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.res-backdrop-enter {
+  animation: resBackdropEnter 280ms ease-out forwards;
+}
+
+.res-modal-enter {
+  animation: resModalEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.res-step-enter-forward {
+  animation: resStepForward 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.res-step-enter-back {
+  animation: resStepBack 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -327,7 +415,13 @@ dialog::backdrop {
   .hl-steam-1,
   .hl-steam-2,
   .hl-steam-3,
-  .hl-tea-shimmer {
+  .hl-tea-shimmer,
+  .about-botanical-sway,
+  .about-breathe-glow,
+  .res-backdrop-enter,
+  .res-modal-enter,
+  .res-step-enter-forward,
+  .res-step-enter-back {
     animation: none !important;
   }
 }

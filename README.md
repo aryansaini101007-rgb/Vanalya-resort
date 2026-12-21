@@ -1,76 +1,62 @@
 # Vanalya Resort
 
-Official website for **Vanalya Resort**, a private forest retreat bordering Rajaji National Park in Uttarakhand, India.
+Website for **Vanalya Resort**, a private forest retreat in Village Bukandi, 1.5 km from Vindhya Wasini Temple, Rajaji National Park, Rishikesh, Uttarakhand – 246121, India.
 
-## Tech Stack
+## Technology Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack)
-- **UI Library:** React 19
-- **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS v4
-- **Motion & Scrolling:** GSAP (ScrollTrigger), Lenis, CSS animations
-- **Icons:** Lucide React & custom botanical/3D highlight artwork
-- **Fonts:** `Cormorant Garamond` & `Plus Jakarta Sans` via `next/font/google`
+- **UI:** React 19, TypeScript (strict mode), Tailwind CSS v4
+- **Motion:** GSAP (ScrollTrigger), Lenis smooth scroll, native CSS transitions
+- **Icons:** Lucide React
+- **Package Manager:** `npm` (Node.js 20+ recommended; tested on Node 24)
 
-## Features & Routes
-
-- `/` — Homepage with `Vanalya` typing logo loader, landscape hero video + floating availability panel, 3D curved accommodation carousel, interactive Discover Vanalya section with sample review showcase & animated 3D resort highlights, connected 3-step forest journey, Experiences in the Wild asymmetrical gallery with dynamic gradients, immersive twilight section, interactive Guest Stories, and integrated landscape footer with oversized `VANALYA` wordmark.
-- `/about` — Story, ethos, and official Vanalya crest
-- `/accommodation` — Canopy Villas & Riverstone Pavilions
-- `/experiences` — Forest drives, birdwatching, nature walks, forest dining, and stillness
-- `/gallery` — Category-filtered visual journal with accessible native `<dialog>` lightbox
-- `/location` — Rajaji National Park setting and arrival guide
-- `/reservations` — Accessible stay-enquiry form with validation & WhatsApp/email dispatch preview (supports query-parameter prefill from the hero booking bar)
-- `/contact` — Enquiry channels and hours
-- `/privacy-policy` & `/terms` — Legal pages
-- `/robots.txt` & `/sitemap.xml` — Dynamic SEO configuration
-
-## Local Installation & Development
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/aryansaini101007-rgb/Vanalya-resort.git
-   cd Vanalya-resort
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Configure environment variables:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Optional variables:
-   - `NEXT_PUBLIC_INDEXABLE`: Keep `"false"` for preview/staging (`noindex` + `robots.txt` disallow). Set to `"true"` for final production launch.
-   - `NEXT_PUBLIC_SITE_URL`: Canonical base URL for metadata, Open Graph, and sitemap.
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER` / `NEXT_PUBLIC_BOOKING_EMAIL`: Live reservation channels (when unset, `/reservations` runs in Demo Mode).
-
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000`.
-
-## Production Verification
+## Getting Started
 
 ```bash
-npx tsc --noEmit
-npm run lint
-npm run build
-npm run start
+npm install
+npm run dev
 ```
 
-## Project Structure
+Open `http://localhost:3000`.
 
-- `src/app/` — App Router pages, metadata, `favicon.ico`, `icon.png`, `apple-icon.png`, `robots.ts`, `sitemap.ts`
-- `src/components/` — Reusable layout, navbar, loader, hero, gallery, reservation form, and section components (`redesign/`, `v3/`, `atlas/`)
-- `src/config/` — Centralised site settings (`site.ts`) and content/asset manifest (`content.ts`)
-- `public/assets/` — Optimised videos (`hero-desktop.mp4`, `hero-mobile.mp4`), photography, transparent brand logos, botanical/wildlife engravings, and 3D highlight assets
-- `public/images/` — Supporting legacy/source image paths
+### Scripts
 
-## Deployment & Portability
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start local development server |
+| `npm run build` | Build optimized production bundle |
+| `npm run start` | Run production server locally |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Run strict TypeScript check |
 
-- Currently previewed on **Vercel** with no Vercel-only runtime dependencies (`@vercel/*` packages are not used).
-- Fully portable to **Hostinger Node.js Web Hosting** (`npm run build` + `npm run start`).
+## Environment Configuration
+
+Copy `.env.example` to `.env.local` if you need to override defaults.
+
+| Variable | Description |
+| :--- | :--- |
+| `NEXT_PUBLIC_INDEXABLE` | Set to `"true"` only for the final production domain (`"false"` keeps preview `noindex` + `robots.txt` disallow) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL for `metadataBase`, `sitemap.xml`, `robots.txt`, and JSON-LD |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Primary WhatsApp number in digits (defaults to `918449999991`) |
+| `NEXT_PUBLIC_PHONE_DISPLAY` | Primary display phone (defaults to `+91 84499 99991`) |
+| `NEXT_PUBLIC_ALTERNATE_PHONE` | Alternate phone in digits (defaults to `919837288865`) |
+| `NEXT_PUBLIC_ALTERNATE_PHONE_DISPLAY` | Alternate display phone (defaults to `+91 98372 88865`) |
+| `NEXT_PUBLIC_BOOKING_EMAIL` | Optional official resort email (hidden gracefully when unset) |
+
+## Key Architecture
+
+- **Single source of truth:** `src/config/site.ts` (official business name, address, phone numbers, check-in/check-out `12:00 PM (Noon)`, SEO URL config)
+- **Approved resort photography:** `public/assets/images/resort/` (79 unique owner-provided WebP images)
+- **Hero videos:** `public/assets/videos/hero-desktop.mp4` and `hero-mobile.mp4` (with `public/assets/photography/hero-resort-poster.jpg`)
+- **Two-step reservation modal:** `src/components/reservation/` — shared React portal modal opened by booking CTAs sitewide (in-memory draft, custom India-timezone calendar, guest counters, background scroll lock + Lenis pause, exact scroll restoration). Direct visits to `/reservations` reuse the same two-step card inline.
+- **WhatsApp integration:** `src/lib/whatsapp.ts` — centralized URL & message builder targeting `https://wa.me/918449999991` with single-navigation handling (preventing duplicate WhatsApp drafts).
+- **Legal pages:** `/privacy-policy` and `/terms` rendered as server components with sticky desktop TOC and collapsible mobile contents.
+
+## Routes
+
+`/`, `/about`, `/accommodation`, `/experiences`, `/gallery`, `/location`, `/reservations`, `/contact`, `/privacy-policy`, `/terms`, `/robots.txt`, `/sitemap.xml`
+
+## Deployment Notes
+
+- **Vercel Preview:** Uses standard Next.js build (`npm run build`). Keep `NEXT_PUBLIC_INDEXABLE="false"` on preview URLs so they do not compete with the future custom domain.
+- **Hostinger:** Requires Node.js hosting support for Next.js App Router (including image optimization and response security headers defined in `next.config.ts`). Verify the chosen Hostinger plan supports Node.js apps before cutover.

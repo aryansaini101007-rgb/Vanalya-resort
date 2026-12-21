@@ -1,19 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Calendar, Pause, Play, Users } from "lucide-react";
 import gsap from "gsap";
 import { heroVideoConfig } from "@/config/content";
 import { MobileForestEngraving } from "./MobileForestEngraving";
-
-function getTodayIso(): string {
-  return new Date().toISOString().split("T")[0];
-}
+import { useReservation } from "./reservation/useReservation";
+import { getIndiaTodayIso } from "./reservation/types";
 
 export function HeroVideoSection() {
-  const router = useRouter();
+  const { openReservation } = useReservation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLFormElement>(null);
@@ -21,7 +17,7 @@ export function HeroVideoSection() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isSmallDevice, setIsSmallDevice] = useState(false);
 
-  const today = useMemo(() => getTodayIso(), []);
+  const today = useMemo(() => getIndiaTodayIso(), []);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
@@ -105,12 +101,11 @@ export function HeroVideoSection() {
       return;
     }
     setDateError("");
-    const params = new URLSearchParams();
-    if (checkIn) params.set("checkIn", checkIn);
-    if (checkOut) params.set("checkOut", checkOut);
-    if (guests) params.set("adults", guests);
-    const qs = params.toString();
-    router.push(qs ? `/reservations?${qs}` : "/reservations");
+    openReservation({
+      ...(checkIn ? { checkIn } : {}),
+      ...(checkOut ? { checkOut } : {}),
+      adults: Number(guests) || 2,
+    });
   };
 
   return (
@@ -198,15 +193,16 @@ export function HeroVideoSection() {
         </p>
 
         <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center gap-4">
-          <Link
-            href="/reservations"
+          <button
+            type="button"
+            onClick={() => openReservation()}
             className="group inline-flex items-center gap-3 rounded-full bg-[#FFF8E7] text-[#103D29] lg:bg-[#F5EEDB] lg:text-[#10291F] pl-6 pr-2 py-2 text-xs sm:text-sm font-semibold tracking-wide shadow-[0_8px_24px_rgba(16,61,41,0.12)] lg:shadow-lg hover:bg-white active:scale-[0.98] transition-all duration-300"
           >
             <span>Book Your Stay</span>
             <span className="w-8 h-8 rounded-full bg-[#103D29] text-[#FFF8E7] lg:bg-[#10291F] lg:text-[#F5EEDB] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
-          </Link>
+          </button>
 
           <button
             type="button"
