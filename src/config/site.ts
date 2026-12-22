@@ -59,7 +59,7 @@ export const siteConfig = {
     isIndexable: process.env.NEXT_PUBLIC_INDEXABLE === "true",
     siteUrl:
       process.env.NEXT_PUBLIC_SITE_URL ||
-      "https://vanalya-resort-aryan-saini101007.vercel.app",
+      "https://vanalya-resort-jhs7.vercel.app",
   },
   contact: {
     hasLiveEmail: Boolean(liveEmail),
