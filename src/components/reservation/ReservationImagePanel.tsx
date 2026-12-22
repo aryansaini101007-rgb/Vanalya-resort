@@ -23,43 +23,7 @@ export function ReservationImagePanel({
   const summary = formatLiveSummary(checkIn, checkOut, adults, childrenCount);
 
   if (compactMobile) {
-    return (
-      <div className="relative h-36 sm:h-40 w-full shrink-0 overflow-hidden bg-[#103B25]">
-        <Image
-          src="/assets/images/resort/vanalya-cottage-exterior-front.webp"
-          alt="Forest cottage exterior and shaded timber veranda at Vanalya Resort"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#103B25]/85 via-[#103B25]/30 to-[#103B25]/45"
-        />
-
-        {/* Official Light Logo */}
-        <div className="absolute top-3.5 left-4 z-10">
-          <Image
-            src={siteConfig.brand.logoLightTransparent}
-            alt="Vanalya Resort"
-            width={110}
-            height={56}
-            className="h-10 w-auto object-contain drop-shadow-sm"
-          />
-        </div>
-
-        {/* Compact Caption */}
-        <div className="absolute bottom-3 left-4 right-4 z-10 text-[#FAF7EF]">
-          <p className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase text-[#FAF7EF]/85">
-            <MapPin className="w-3 h-3 text-[#C6A875]" strokeWidth={1.6} aria-hidden="true" />
-            <span>Rishikesh, Uttarakhand</span>
-          </p>
-          <p className="font-serif text-xl leading-tight mt-0.5">
-            Your forest escape <span className="italic">awaits.</span>
-          </p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (
@@ -93,7 +57,7 @@ export function ReservationImagePanel({
       <div className="relative z-10 space-y-3.5">
         <p className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.22em] uppercase text-[#FAF7EF]/90">
           <MapPin className="w-3.5 h-3.5 text-[#C6A875]" strokeWidth={1.6} aria-hidden="true" />
-          <span>Rishikesh, Uttarakhand</span>
+          <span>RAJAJI NATIONAL PARK, UTTARAKHAND</span>
         </p>
 
         <h2 className="font-serif text-4xl lg:text-[2.85rem] font-normal leading-[1.03] text-[#FAF7EF]">

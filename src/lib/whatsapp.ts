@@ -8,6 +8,8 @@ export interface WhatsAppBookingPayload {
   children?: number | string;
   guests?: number | string;
   accommodation?: string;
+  pickupAssistance?: string;
+  experienceInterest?: string;
   phone?: string;
   email?: string;
   requests?: string;
@@ -23,27 +25,11 @@ export const GENERAL_WHATSAPP_ENQUIRY_MESSAGE = [
   "Thank you!",
 ].join("\n");
 
-export const FOOTER_WHATSAPP_MESSAGE = [
-  `Hello ${siteConfig.brand.fullName}!`,
-  "",
-  "I would like to enquire about a stay at your property.",
-  "",
-  "Could you please share the available accommodation",
-  "options, pricing and inclusions?",
-  "",
-  "Thank you!",
-].join("\n");
+export const FOOTER_WHATSAPP_MESSAGE =
+  "Hello Team Vanalya! 🌿\nI would love to plan a relaxing escape amidst the wilderness of Rajaji National Park. Could you please share your accommodation options, availability, tariffs, inclusions and curated experiences? Looking forward to discovering Vanalya!";
 
-export const DIRECTIONS_WHATSAPP_MESSAGE = [
-  `Hello ${siteConfig.brand.fullName}!`,
-  "",
-  "I am planning to visit your property.",
-  "",
-  "Could you please share your exact Google Maps location",
-  "and directions to reach the resort?",
-  "",
-  "Thank you!",
-].join("\n");
+export const DIRECTIONS_WHATSAPP_MESSAGE =
+  "Hello Vanalya Farm Stay! I’m planning a visit. Could you please share your exact Google Maps location, the recommended arrival route and available pickup options? Thank you!";
 
 /**
  * Normalizes a phone/WhatsApp number to digits only (with country code).
@@ -94,27 +80,24 @@ function cleanText(value?: string): string {
 }
 
 /**
- * Builds the formatted WhatsApp booking enquiry message for Vanalya Resort.
- * Omits any field that is missing or empty.
+ * Builds the approved WhatsApp booking enquiry message from Vanalya Reservations.pdf Page 4.
+ * Omits optional lines (Pickup assistance, Special requests) when blank or not requested.
  */
 export function buildWhatsAppBookingMessage(
   data: WhatsAppBookingPayload
 ): string {
-  const details: string[] = [];
+  const lines: string[] = [
+    "Hello Team Vanalya! I would love to enquire about a stay.",
+  ];
 
   const name = cleanText(data.fullName);
-  if (name) details.push(`• Name: ${name}`);
+  if (name) lines.push(`Name: ${name}`);
 
   const checkInText = formatReadableDate(data.checkIn);
-  if (checkInText) details.push(`• Check-in: ${checkInText}`);
+  if (checkInText) lines.push(`Check-in: ${checkInText}`);
 
   const checkOutText = formatReadableDate(data.checkOut);
-  if (checkOutText) details.push(`• Check-out: ${checkOutText}`);
-
-  const nights = calculateNights(data.checkIn, data.checkOut);
-  if (nights !== null) {
-    details.push(`• Duration: ${nights} ${nights === 1 ? "Night" : "Nights"}`);
-  }
+  if (checkOutText) lines.push(`Check-out: ${checkOutText}`);
 
   const adultsNum =
     data.adults !== undefined && data.adults !== ""
@@ -123,42 +106,34 @@ export function buildWhatsAppBookingMessage(
   const childrenNum =
     data.children !== undefined && data.children !== ""
       ? Number(data.children)
-      : null;
+      : 0;
 
   if (adultsNum !== null && Number.isFinite(adultsNum) && adultsNum > 0) {
-    details.push(`• Adults: ${adultsNum}`);
-  }
-  if (childrenNum !== null && Number.isFinite(childrenNum) && childrenNum >= 0) {
-    details.push(`• Children: ${childrenNum}`);
+    const safeChildren =
+      childrenNum !== null && Number.isFinite(childrenNum) && childrenNum >= 0
+        ? childrenNum
+        : 0;
+    const adultLabel = adultsNum === 1 ? "adult" : "adults";
+    const childLabel = safeChildren === 1 ? "child" : "children";
+    lines.push(`Guests: ${adultsNum} ${adultLabel}, ${safeChildren} ${childLabel}`);
   }
 
-  const phone = cleanText(data.phone);
-  if (phone) details.push(`• Contact Number: ${phone}`);
+  const accommodation = cleanText(data.accommodation) || "Help me choose";
+  lines.push(`Preferred accommodation: ${accommodation}`);
 
-  const email = cleanText(data.email);
-  if (email) details.push(`• Email: ${email}`);
+  const pickup = cleanText(data.pickupAssistance);
+  if (pickup && pickup !== "Not required") {
+    lines.push(`Pickup assistance: ${pickup}`);
+  }
 
   const requests = cleanText(data.requests);
-  if (requests) details.push(`• Special Requests: ${requests}`);
-
-  const sections = [
-    `Hello ${siteConfig.brand.fullName}!`,
-    "",
-    "I would like to enquire about a stay at your property.",
-  ];
-
-  if (details.length > 0) {
-    sections.push("", "*Reservation Details*", "", ...details);
+  if (requests) {
+    lines.push(`Special requests: ${requests}`);
   }
 
-  sections.push(
-    "",
-    "Please share the availability, pricing and inclusions for my preferred dates.",
-    "",
-    "Thank you!"
-  );
+  lines.push("Please share availability, tariffs and inclusions. Thank you!");
 
-  return sections.join("\n");
+  return lines.join("\n");
 }
 
 /**

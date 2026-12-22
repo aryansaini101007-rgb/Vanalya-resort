@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildFooterWhatsAppUrl } from "@/lib/whatsapp";
-import { ClosingEscapeCta } from "@/components/ClosingEscapeCta";
+import { ConditionalClosingBanner } from "@/components/ConditionalClosingBanner";
 import { BackToTopButton } from "@/components/BackToTopButton";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 
@@ -26,8 +26,8 @@ export function FinalEscapeAndFooter() {
 
   return (
     <footer className="relative bg-[#0E2417] text-[#FAF7EB] overflow-hidden">
-      {/* Shared Cinematic Closing CTA */}
-      <ClosingEscapeCta />
+      {/* Shared Cinematic Closing CTA (hidden on /privacy-policy) */}
+      <ConditionalClosingBanner />
 
       {/* Entire Footer: Seamless Green Gradient Background (no background image) */}
       <div className="relative bg-[linear-gradient(180deg,#264830_0%,#1C3B26_38%,#142F1E_72%,#0C1F14_100%)] pt-14 lg:pt-20">
@@ -38,12 +38,12 @@ export function FinalEscapeAndFooter() {
             <div className="col-span-2 lg:col-span-4 lg:pr-10 flex flex-col items-start">
               <Link
                 href="/"
-                aria-label="Vanalya Resort home"
+                aria-label="Vanalya Farm Stay home"
                 className="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9B58A]"
               >
                 <Image
                   src={siteConfig.brand.logoLightTransparent}
-                  alt="Vanalya Resort official emblem"
+                  alt="Vanalya Farm Stay official emblem"
                   width={180}
                   height={92}
                   className="h-20 w-auto object-contain"
@@ -51,11 +51,11 @@ export function FinalEscapeAndFooter() {
               </Link>
 
               <address className="not-italic mt-4 text-[13px] leading-relaxed text-[#FAF7EB]/80">
-                {siteConfig.address.shortLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
+                <span className="block font-medium text-[#FAF7EB]">
+                  Vanalya Farm Stay
+                </span>
+                <span className="block">Village Bukandi, Rishikesh</span>
+                <span className="block">Uttarakhand - 246121, India</span>
               </address>
 
               {/* Subtle Champagne-Gold Botanical Divider */}
@@ -91,7 +91,7 @@ export function FinalEscapeAndFooter() {
             {/* Column 3 — Plan Your Visit */}
             <div className="col-span-1 lg:col-span-3 lg:px-8 lg:border-l lg:border-[#FAF7EB]/15">
               <h2 className="font-serif text-lg font-bold text-[#FAF7EB] mb-4">
-                Plan your visit
+                Plan Your Visit
               </h2>
               <ul className="space-y-2.5 text-sm text-[#FAF7EB]/80">
                 {visitLinks.map((item) => (
@@ -113,10 +113,10 @@ export function FinalEscapeAndFooter() {
               </ul>
             </div>
 
-            {/* Column 4 — Get in Touch */}
+            {/* Column 4 — Reservations & WhatsApp */}
             <div className="col-span-2 lg:col-span-3 lg:pl-8 lg:border-l lg:border-[#FAF7EB]/15 space-y-4">
               <h2 className="font-serif text-lg font-bold text-[#FAF7EB]">
-                Get in touch
+                Reservations & WhatsApp
               </h2>
 
               <div className="space-y-2 text-sm">
@@ -127,15 +127,6 @@ export function FinalEscapeAndFooter() {
                   >
                     <Phone className="w-3.5 h-3.5 text-[#C9B58A]" strokeWidth={1.5} aria-hidden="true" />
                     <span>{siteConfig.contact.phoneDisplay}</span>
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={siteConfig.contact.alternatePhoneHref}
-                    className="inline-flex items-center gap-2 text-[#FAF7EB]/80 hover:text-[#C9B58A] underline-offset-4 hover:underline transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#C9B58A]" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{siteConfig.contact.alternatePhoneDisplay}</span>
                   </a>
                 </p>
               </div>
@@ -169,7 +160,7 @@ export function FinalEscapeAndFooter() {
         <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-10">
           <div className="border-t border-[#FAF7EB]/15 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7EB]/80">
             <p className="text-center sm:text-left">
-              © {year} {siteConfig.brand.fullName}. All rights reserved.
+              © {year} Vanalya Farm Stay. All rights reserved.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-6">

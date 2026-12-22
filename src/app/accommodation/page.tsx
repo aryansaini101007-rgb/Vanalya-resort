@@ -7,19 +7,26 @@ import { accommodations, atlasIllustrations } from "@/config/content";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Stay & Accommodation",
+  title: {
+    absolute: "Luxury Villas & Suites near Rajaji | Vanalya Farm Stay",
+  },
   description:
-    "Explore private forest villas and riverstone pavilions at Vanalya Resort near Rajaji National Park, Uttarakhand.",
+    "Explore Canopy Villas and Riverstone Pavilions at Vanalya Farm Stay near Rajaji National Park. Enquire about room availability, tariffs and inclusions.",
   alternates: { canonical: "/accommodation" },
+};
+
+const roomButtonLabels: Record<string, string> = {
+  "canopy-villas": "Enquire for Canopy Villas",
+  "riverstone-pavilions": "Enquire for Riverstone Pavilions",
 };
 
 export default function AccommodationPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Sanctuary Residences"
-        title="Stay among the trees."
-        subtitle="Private villas and woodland pavilions crafted with seasoned teak, hand-dressed river stone, and open thresholds to the forest."
+        eyebrow="LUXURY STAYS · RAJAJI NATIONAL PARK"
+        title="Your Own Corner of the Forest"
+        subtitle="Private forest villas and garden suites, with a pool, private waterfall and beautiful forest views."
       />
 
       <section className="paper-surface py-20 lg:py-28">
@@ -75,14 +82,22 @@ export default function AccommodationPage() {
 
                 <div className="pt-2">
                   <ReservationTrigger
+                    prefill={{ roomType: item.title }}
                     className="inline-flex items-center justify-center rounded-full bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors"
                   >
-                    Enquire for Dates
+                    {roomButtonLabels[item.id] ?? `Enquire for ${item.title}`}
                   </ReservationTrigger>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-16 text-center">
+          <p className="text-sm sm:text-base text-earth leading-relaxed">
+            Share your dates and guests for room availability, tariffs and
+            inclusions.
+          </p>
         </div>
       </section>
 
@@ -110,7 +125,8 @@ export default function AccommodationPage() {
             </div>
           </div>
           <p className="text-xs text-earth leading-relaxed max-w-xs">
-            {siteConfig.timings.note}
+            Early check-in or late check-out? Speak to our team in advance.
+            Subject to availability.
           </p>
         </div>
       </section>

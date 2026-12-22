@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   LegalDocumentLayout,
   type LegalSection,
@@ -6,9 +7,11 @@ import {
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
+  title: {
+    absolute: "Terms & Conditions | Vanalya Farm Stay",
+  },
   description:
-    "Terms and Conditions governing website use, reservation enquiries, and stays at Vanalya Resort, Rishikesh, Uttarakhand.",
+    "Read Vanalya Farm Stay’s reservation, payment, cancellation, check-in and guest guidelines before booking your forest retreat.",
   alternates: { canonical: "/terms" },
 };
 
@@ -18,18 +21,17 @@ const termsSections: LegalSection[] = [
     number: "1",
     title: "Introduction",
     paragraphs: [
-      "Welcome to Vanalya Resort.",
-      "These Terms and Conditions provide information regarding the use of our website, reservation enquiries and the general booking process.",
-      "Guests are encouraged to review all applicable booking conditions directly with resort management before confirming their stay.",
+      "Welcome to Vanalya Farm Stay. These terms explain how to enquire, reserve and enjoy your stay, and what you can expect from us.",
+      "Please read these terms and the booking details shared by our team before confirming your reservation. In these terms, “we” and “our” refer to the operator of Vanalya Farm Stay.",
     ],
   },
   {
-    id: "resort-information",
+    id: "property-information",
     number: "2",
-    title: "Resort Information",
+    title: "Property Information",
     paragraphs: [
-      "Vanalya Resort is located at 1.5 km from Vindhya Wasini Temple, Village Bukandi, Rajaji National Park, Rishikesh, Uttarakhand – 246121, India.",
-      "For assistance with directions or arrival arrangements, please contact resort management directly.",
+      "Vanalya Farm Stay is located in Village Bukandi, Rishikesh, Uttarakhand - 246121, India, in the Rajaji National Park region.",
+      "Please contact our team before travelling for the exact location, the recommended route and any pickup requirements.",
     ],
   },
   {
@@ -37,58 +39,55 @@ const termsSections: LegalSection[] = [
     number: "3",
     title: "Reservation Enquiries",
     paragraphs: [
-      "Our website provides visitors with the facility to explore the property and submit reservation enquiries.",
-      "Submitting an enquiry through the website, WhatsApp or telephone does not automatically confirm a reservation or guarantee accommodation availability.",
-      "Guests should obtain explicit booking confirmation from Vanalya Resort management before making travel arrangements.",
+      "A website, WhatsApp or telephone enquiry is a request, not a confirmed booking. Our team will check availability and share your stay details in writing.",
+      "Please confirm your reservation with our team before making travel arrangements.",
     ],
   },
   {
-    id: "check-in-check-out",
+    id: "check-in-and-check-out",
     number: "4",
-    title: "Check-In and Check-Out",
-    bullets: [
-      `Standard Check-in Time: ${siteConfig.timings.checkInDisplay}`,
-      `Standard Check-out Time: ${siteConfig.timings.checkOutDisplay}`,
-    ],
-    trailingParagraphs: [
-      "For early check-in, late check-out or specific arrival requirements, guests are requested to contact resort management in advance.",
+    title: "Check-in and Check-out",
+    paragraphs: [
+      "Standard check-in: 12:00 PM (noon).",
+      "Standard check-out: 12:00 PM (noon).",
+      "Please request early check-in or late check-out in advance. These are subject to availability and any agreed charges. Bring the valid identification required for guest registration.",
     ],
   },
   {
-    id: "accommodation-pricing",
+    id: "accommodation-and-pricing",
     number: "5",
     title: "Accommodation and Pricing",
     paragraphs: [
-      "Guests are requested to contact Vanalya Resort management directly for current accommodation rates, availability, package inclusions and any applicable charges.",
-      "Please confirm all relevant details before proceeding with a reservation.",
+      "Rates depend on your selected accommodation, dates and number of guests. Before you confirm, we will share the total price, applicable taxes, included services and any extra charges.",
+      "Only the accommodation, guest count and services confirmed in writing are included in your booking. Any additional services or changes must be agreed with you before charging.",
     ],
   },
   {
-    id: "booking-payment",
+    id: "booking-and-payments",
     number: "6",
-    title: "Booking and Payment Information",
+    title: "Booking and Payments",
     paragraphs: [
-      "For information regarding booking procedures, advance payments, accepted payment methods and payment schedules, please contact Vanalya Resort management directly.",
-      "Guests should verify payment details through the official contact numbers provided on this website before making any payment.",
+      "Reservations must be made by an adult. Before payment, we will share a written quote with the total price, payment method, advance (if any), balance due date and cancellation terms.",
+      "Your booking is confirmed only when we send written confirmation and the agreed booking requirements are met. Pay using details verified on our official reservation number. Keep your receipt. Never share an OTP or PIN.",
     ],
   },
   {
-    id: "cancellation-refunds",
+    id: "cancellation-rescheduling-and-refunds",
     number: "7",
     title: "Cancellation, Rescheduling and Refunds",
     paragraphs: [
-      "For information regarding cancellation conditions, rescheduling requests, refund eligibility, applicable charges and refund processing timelines, please contact Vanalya Resort management directly.",
-      "Guests are encouraged to obtain and review the applicable booking and cancellation conditions before confirming their reservation or making any payment.",
-      "Nothing in these terms limits any rights available to guests under applicable law.",
+      "Please contact us in writing as soon as your plans change. Before you pay, we will share the cancellation deadline, cancellation or no-show charges, rescheduling options, refund eligibility and refund processing time.",
+      "If we cannot provide your confirmed stay, we will offer a suitable alternative for your approval or refund the amount paid for services not provided, subject to applicable law.",
+      "If severe weather, unsafe access or other events beyond reasonable control affect your stay, we will contact you about safe alternatives, rescheduling or refunds. Your legal rights remain protected.",
     ],
   },
   {
-    id: "children-pets",
+    id: "children-and-pets",
     number: "8",
     title: "Children and Pets",
     paragraphs: [
-      "Guests travelling with children or pets are requested to contact resort management before confirming their reservation.",
-      "Please confirm the applicable accommodation arrangements, permissions, restrictions and any additional charges directly with management.",
+      "Families are welcome. Share the number of adults and children so we can confirm suitable rooms, occupancy limits and any child or extra-bed charges.",
+      "Children must be accompanied and supervised by a responsible adult, especially near water and outdoor areas. If travelling with a pet, please obtain written approval and confirm any conditions before booking.",
     ],
   },
   {
@@ -96,18 +95,16 @@ const termsSections: LegalSection[] = [
     number: "9",
     title: "Property Guidelines",
     paragraphs: [
-      "Guests are encouraged to respect the natural surroundings, the property and the comfort of other visitors.",
-      "For information regarding specific property guidelines, permitted activities, dining arrangements and other requirements, please contact resort management before your visit.",
+      "Respect other guests, local communities, the forest, occupancy limits and staff guidance. Do not litter, damage the property, disturb wildlife or enter restricted areas. Any reasonable damage charge must be explained and supported. Ask us about visitor, event, smoking and other house rules in advance.",
     ],
   },
   {
-    id: "nature-outdoor",
+    id: "nature-and-outdoor-experiences",
     number: "10",
     title: "Nature and Outdoor Experiences",
     paragraphs: [
-      "Vanalya Resort is situated in a natural environment.",
-      "Guests are encouraged to exercise reasonable care while exploring outdoor surroundings and to follow any safety instructions communicated by resort management.",
-      "For information regarding outdoor experiences, accessibility, travel conditions and activity arrangements, please contact the resort directly.",
+      "Forest routes, waterfalls, pools and activities depend on weather, water levels and local restrictions. Follow staff safety instructions and use only open areas. Never approach or feed wildlife. Supervise children closely near water.",
+      "Activities may be paused for safety; wildlife sightings are not guaranteed. Ask us about access, transport, activity requirements and mobility or medical needs before travelling.",
     ],
   },
   {
@@ -115,9 +112,7 @@ const termsSections: LegalSection[] = [
     number: "11",
     title: "Website Information",
     paragraphs: [
-      "The website is intended to provide general information about Vanalya Resort, its surroundings and available experiences.",
-      "Natural surroundings and seasonal conditions may vary throughout the year.",
-      "Guests should confirm any specific accommodation, facility or accessibility requirements with resort management before booking.",
+      "We aim to keep our website information accurate. Natural scenery and available outdoor experiences may vary with the season. If you have a specific room, facility, dietary or accessibility requirement, please confirm it in writing before booking.",
     ],
   },
   {
@@ -125,8 +120,7 @@ const termsSections: LegalSection[] = [
     number: "12",
     title: "Website Content",
     paragraphs: [
-      "The photographs, branding, illustrations, videos and other original content displayed on this website belong to their respective rights holders.",
-      "Unauthorised commercial reproduction or distribution is prohibited except where permitted by applicable law.",
+      "The brand, photographs, videos, illustrations and other website content belong to their respective rights holders. They may not be reused for commercial purposes without permission, except where allowed by law.",
     ],
   },
   {
@@ -134,25 +128,23 @@ const termsSections: LegalSection[] = [
     number: "13",
     title: "Third-Party Services",
     paragraphs: [
-      "Our website may provide links to third-party communication services, including WhatsApp.",
-      "Use of these platforms is governed by their respective terms and privacy policies.",
+      "We may use services such as WhatsApp, maps and transport providers. They have their own terms and privacy practices. We will explain separately arranged services and charges before you agree. Our legal responsibilities remain unchanged.",
     ],
   },
   {
-    id: "applicable-law",
+    id: "applicable-law-and-consumer-rights",
     number: "14",
     title: "Applicable Law and Consumer Rights",
     paragraphs: [
-      "These terms are subject to applicable laws of India.",
-      "Nothing in these Terms and Conditions is intended to exclude, restrict or waive any statutory rights or protections available to guests under applicable law.",
+      "These terms are governed by applicable Indian law. Please contact our team about any concern with your booking or stay. These terms do not restrict your consumer rights or access to the appropriate legal or consumer complaint process.",
     ],
   },
   {
-    id: "updates",
+    id: "updates-to-these-terms",
     number: "15",
     title: "Updates to These Terms",
     paragraphs: [
-      "These Terms and Conditions may be updated periodically. The latest version will be available on this page.",
+      "We may update these terms from time to time. The latest version and its date will be shown here. Any changes will not override the terms already agreed for your confirmed booking unless agreed with you or required by law.",
     ],
   },
   {
@@ -160,18 +152,57 @@ const termsSections: LegalSection[] = [
     number: "16",
     title: "Contact Us",
     paragraphs: [
-      "For reservation assistance, booking conditions, property policies or any clarification regarding these terms, please contact:",
+      "For reservation assistance, changes to your booking, questions or concerns, please contact our team.",
     ],
-    includeContactBlock: true,
+    customContactBlock: (
+      <div className="space-y-4">
+        <address className="not-italic border-l-2 border-[#C9B58A] pl-5 py-1 space-y-1.5 text-[15px] leading-relaxed text-[#172D1D]">
+          <p>
+            Vanalya Farm Stay, Village Bukandi, Rishikesh, Uttarakhand - 246121,
+            India.
+          </p>
+          <p>
+            Reservations and WhatsApp:{" "}
+            <a
+              href={siteConfig.contact.phoneHref}
+              className="font-medium underline underline-offset-4 hover:text-[#354C32]"
+            >
+              +91 84499 99991
+            </a>
+            <span className="mx-2 text-[#899174]">|</span>
+            <a
+              href={siteConfig.contact.whatsappBaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium underline underline-offset-4 hover:text-[#354C32]"
+            >
+              WhatsApp
+            </a>
+          </p>
+        </address>
+        <p className="text-[15px] leading-[1.82] text-[#262D28]/90">
+          For details about how we handle your personal information, please read
+          our{" "}
+          <Link
+            href="/privacy-policy"
+            className="text-[#18351F] font-medium underline underline-offset-4 hover:text-[#354C32]"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </div>
+    ),
   },
 ];
 
 export default function TermsPage() {
   return (
     <LegalDocumentLayout
-      eyebrow="Legal"
+      eyebrow="LEGAL"
       title="Terms & Conditions"
-      lastUpdated={siteConfig.legal.lastUpdated}
+      brandLabel="Vanalya Farm Stay"
+      lastUpdated="22 December 2026"
       sections={termsSections}
     />
   );

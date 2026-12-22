@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { heroVideoConfig } from "@/config/content";
 import { MobileForestEngraving } from "./MobileForestEngraving";
 import { useReservation } from "./reservation/useReservation";
-import { getIndiaTodayIso } from "./reservation/types";
+import { addDaysIso, getIndiaTodayIso } from "./reservation/types";
 
 export function HeroVideoSection() {
   const { openReservation } = useReservation();
@@ -20,8 +20,11 @@ export function HeroVideoSection() {
   const today = useMemo(() => getIndiaTodayIso(), []);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState("2");
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
   const [dateError, setDateError] = useState("");
+
+  const minCheckOut = checkIn ? addDaysIso(checkIn, 1) : addDaysIso(today, 1);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
@@ -104,7 +107,8 @@ export function HeroVideoSection() {
     openReservation({
       ...(checkIn ? { checkIn } : {}),
       ...(checkOut ? { checkOut } : {}),
-      adults: Number(guests) || 2,
+      adults,
+      children,
     });
   };
 
@@ -178,18 +182,16 @@ export function HeroVideoSection() {
 
         <h1
           data-hero-animate
-          className="mt-4 lg:mt-5 font-serif text-[clamp(2.85rem,7.5vw,7.5rem)] font-normal tracking-tight leading-[0.94] text-[#103D29] lg:text-[#F5EEDB] lg:drop-shadow-sm"
+          className="mt-4 lg:mt-5 font-serif text-[clamp(2.6rem,6.6vw,6.2rem)] font-normal tracking-tight leading-[0.96] text-[#103D29] lg:text-[#F5EEDB] lg:drop-shadow-sm max-w-4xl"
         >
-          Return to
-          <br />
-          the wild.
+          Where Luxury Meets Wilderness
         </h1>
 
         <p
           data-hero-animate
-          className="mt-4 lg:mt-5 font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] text-[#234532] lg:text-[#F5EEDB]/90 lg:drop-shadow-xs"
+          className="mt-4 lg:mt-5 font-serif italic text-lg sm:text-xl lg:text-[1.6rem] text-[#234532] lg:text-[#F5EEDB]/92 lg:drop-shadow-xs max-w-2xl"
         >
-          A private forest retreat.
+          A private waterfall, a pool, forest views and the freedom to slow down.
         </p>
 
         <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center gap-4">
@@ -198,7 +200,7 @@ export function HeroVideoSection() {
             onClick={() => openReservation()}
             className="group inline-flex items-center gap-3 rounded-full bg-[#FFF8E7] text-[#103D29] lg:bg-[#F5EEDB] lg:text-[#10291F] pl-6 pr-2 py-2 text-xs sm:text-sm font-semibold tracking-wide shadow-[0_8px_24px_rgba(16,61,41,0.12)] lg:shadow-lg hover:bg-white active:scale-[0.98] transition-all duration-300"
           >
-            <span>Book Your Stay</span>
+            <span>Book Your Escape</span>
             <span className="w-8 h-8 rounded-full bg-[#103D29] text-[#FFF8E7] lg:bg-[#10291F] lg:text-[#F5EEDB] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
@@ -244,17 +246,30 @@ export function HeroVideoSection() {
                 >
                   Check-In
                 </label>
-                <input
-                  id="hero-check-in"
-                  type="date"
-                  min={today}
-                  value={checkIn}
-                  onChange={(e) => {
-                    setCheckIn(e.target.value);
-                    setDateError("");
-                  }}
-                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [color-scheme:dark]"
-                />
+                <div className="relative">
+                  {!checkIn && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-xs sm:text-sm text-[#F5EEDB]/80"
+                    >
+                      Select date
+                    </span>
+                  )}
+                  <input
+                    id="hero-check-in"
+                    type="date"
+                    min={today}
+                    value={checkIn}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
+                    onChange={(e) => {
+                      setCheckIn(e.target.value);
+                      setDateError("");
+                    }}
+                    className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none [color-scheme:dark] ${
+                      checkIn ? "text-[#F5EEDB]" : "text-transparent"
+                    }`}
+                  />
+                </div>
               </div>
             </div>
 
@@ -268,42 +283,89 @@ export function HeroVideoSection() {
                 >
                   Check-Out
                 </label>
-                <input
-                  id="hero-check-out"
-                  type="date"
-                  min={checkIn || today}
-                  value={checkOut}
-                  onChange={(e) => {
-                    setCheckOut(e.target.value);
-                    setDateError("");
-                  }}
-                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [color-scheme:dark]"
-                />
+                <div className="relative">
+                  {!checkOut && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-xs sm:text-sm text-[#F5EEDB]/80"
+                    >
+                      Select date
+                    </span>
+                  )}
+                  <input
+                    id="hero-check-out"
+                    type="date"
+                    min={minCheckOut}
+                    value={checkOut}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
+                    onChange={(e) => {
+                      setCheckOut(e.target.value);
+                      setDateError("");
+                    }}
+                    className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none [color-scheme:dark] ${
+                      checkOut ? "text-[#F5EEDB]" : "text-transparent"
+                    }`}
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Guests */}
+            {/* Adults & Children Counters */}
             <div className="px-3 py-2 flex items-center gap-3">
               <Users className="w-4 h-4 text-[#B49A6D] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              <div className="w-full min-w-0">
-                <label
-                  htmlFor="hero-guests"
-                  className="block text-[10px] tracking-[0.2em] uppercase text-[#B49A6D]"
-                >
-                  Guests
-                </label>
-                <select
-                  id="hero-guests"
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className="w-full bg-transparent text-xs sm:text-sm text-[#F5EEDB] focus:outline-none [&>option]:bg-[#10291F] [&>option]:text-[#F5EEDB]"
-                >
-                  {[1, 2, 3, 4, 5, 6, 8, 10, 12].map((num) => (
-                    <option key={num} value={num}>
-                      {num} {num === 1 ? "Guest" : "Guests"}
-                    </option>
-                  ))}
-                </select>
+              <div className="w-full min-w-0 space-y-1">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-[#B49A6D]">
+                  Adults & Children
+                </p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#F5EEDB]">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label="Decrease adults"
+                      disabled={adults <= 1}
+                      onClick={() => setAdults((a) => Math.max(1, a - 1))}
+                      className="w-5 h-5 rounded-full border border-[#B49A6D]/60 flex items-center justify-center disabled:opacity-35 hover:bg-white/10"
+                    >
+                      −
+                    </button>
+                    <span className="tabular-nums min-w-[4.25rem] text-center">
+                      {adults} {adults === 1 ? "adult" : "adults"}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase adults"
+                      disabled={adults >= 30}
+                      onClick={() => setAdults((a) => Math.min(30, a + 1))}
+                      className="w-5 h-5 rounded-full border border-[#B49A6D]/60 flex items-center justify-center disabled:opacity-35 hover:bg-white/10"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label="Decrease children"
+                      disabled={children <= 0}
+                      onClick={() => setChildren((c) => Math.max(0, c - 1))}
+                      className="w-5 h-5 rounded-full border border-[#B49A6D]/60 flex items-center justify-center disabled:opacity-35 hover:bg-white/10"
+                    >
+                      −
+                    </button>
+                    <span className="tabular-nums min-w-[4.25rem] text-center">
+                      {children} {children === 1 ? "child" : "children"}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase children"
+                      disabled={children >= 20}
+                      onClick={() => setChildren((c) => Math.min(20, c + 1))}
+                      className="w-5 h-5 rounded-full border border-[#B49A6D]/60 flex items-center justify-center disabled:opacity-35 hover:bg-white/10"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 

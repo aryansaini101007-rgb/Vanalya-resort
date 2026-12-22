@@ -36,7 +36,7 @@ export function ReservationProgress({ step }: ReservationProgressProps) {
             step === 1 ? "text-[#172C20]" : "text-[#596455]"
           }`}
         >
-          Dates & guests
+          Dates & Guests
         </span>
       </div>
 
@@ -66,7 +66,7 @@ export function ReservationProgress({ step }: ReservationProgressProps) {
             step === 2 ? "text-[#172C20]" : "text-[#596455]"
           }`}
         >
-          Your details
+          Your Details
         </span>
       </div>
     </div>

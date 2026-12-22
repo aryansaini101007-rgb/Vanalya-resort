@@ -20,7 +20,8 @@ export interface AboutExperienceItem {
   number: string;
   title: string;
   description: string;
-  photo: AboutPhoto;
+  caption: string;
+  photo: AboutPhoto | null;
 }
 
 export const aboutMedia = {
@@ -47,7 +48,7 @@ export const aboutMedia = {
   forestInset: {
     src: "/assets/images/resort/vanalya-forest-stream-stillness.webp",
     alt: "Still natural forest stream flowing quietly among mossy rocks and green foliage",
-    caption: "Quiet forest waters",
+    caption: "Quiet Forest Waters",
   },
   offroadPrimary: {
     src: "/assets/images/resort/vanalya-forest-stone-path.webp",
@@ -70,41 +71,41 @@ export const luxuryGalleryItems: LuxuryGalleryItem[] = [
   {
     id: "verandah",
     label: "Cottage Verandahs",
-    caption: "Woven rattan seating framed by warm timber and open forest air.",
+    caption: "Morning tea with forest views.",
     photo: {
       src: "/assets/images/resort/vanalya-rattan-veranda-seating.webp",
       alt: "Rattan chairs and wooden table arranged along the shaded cottage veranda at Vanalya",
-      caption: "Private timber veranda",
+      caption: "Morning tea with forest views.",
     },
   },
   {
     id: "pool",
     label: "Hillside Pool",
-    caption: "Cool water looking straight across misty green ridges.",
+    caption: "A refreshing swim among the hills.",
     photo: {
       src: "/assets/images/resort/vanalya-pool-misty-hills-view.webp",
       alt: "Outdoor swimming pool at Vanalya Resort overlooking misty green forested hills",
-      caption: "Poolside ridge views",
+      caption: "A refreshing swim among the hills.",
     },
   },
   {
     id: "gardens",
     label: "Courtyard & Pond",
-    caption: "Quiet garden enclosures shaped by water, stone, and foliage.",
+    caption: "A quiet corner for conversation.",
     photo: {
       src: "/assets/images/resort/vanalya-duck-pond-courtyard.webp",
       alt: "Tranquil duck pond and garden courtyard nestled among lush trees at Vanalya",
-      caption: "Garden courtyard pond",
+      caption: "A quiet corner for conversation.",
     },
   },
   {
     id: "details",
     label: "Thoughtful Details",
-    caption: "Simple comforts arranged quietly inside every stay.",
+    caption: "Small comforts, thoughtfully chosen.",
     photo: {
       src: "/assets/images/resort/vanalya-suite-tea-kettle.webp",
       alt: "Warm in-room tea kettle setup inside a cottage suite at Vanalya Resort",
-      caption: "Morning tea service",
+      caption: "Small comforts, thoughtfully chosen.",
     },
   },
 ];
@@ -112,79 +113,79 @@ export const luxuryGalleryItems: LuxuryGalleryItem[] = [
 export const aboutExperiences: AboutExperienceItem[] = [
   {
     number: "01",
-    title: "Forest & Jungle Living",
-    description:
-      "Wake to birdsong and discover the beauty of life surrounded by greenery.",
+    title: "Forest Mornings",
+    description: "Wake to birdsong beneath a canopy of green.",
+    caption: "The Forest Wakes",
     photo: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
       alt: "Clear woodland stream winding through lush forest greenery near Vanalya Resort",
-      caption: "Living alongside the forest",
+      caption: "The Forest Wakes",
     },
   },
   {
     number: "02",
-    title: "Luxury Farm Stay",
-    description:
-      "Enjoy the comfort of a private countryside escape with thoughtful hospitality.",
+    title: "Comfort in Nature",
+    description: "Retreat to your own villa or garden suite.",
+    caption: "A Place of Your Own",
     photo: {
       src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
       alt: "Front exterior of a forest cottage at Vanalya Resort with warm timber veranda",
-      caption: "Private countryside cottages",
+      caption: "A Place of Your Own",
     },
   },
   {
     number: "03",
-    title: "Peaceful Retreat",
-    description:
-      "Leave behind the noise of everyday life and settle into a quieter rhythm.",
+    title: "Our Private Waterfall",
+    description: "Take a quiet moment by the falling water.",
+    caption: "By the Waterfall",
     photo: {
-      src: "/assets/images/resort/vanalya-pond-edge-morning.webp",
-      alt: "Calm morning light reflecting across the quiet pond edge at Vanalya Resort",
-      caption: "Stillness by the water",
+      src: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
+      alt: "Natural tiered forest waterfall surrounded by mossy boulders and green canopy in the Shiwalik foothills",
+      caption: "By the Waterfall",
     },
   },
   {
     number: "04",
-    title: "Mindfulness & Rejuvenation",
-    description:
-      "Make time for reflection, relaxation and meaningful moments in nature.",
+    title: "Mindful Moments",
+    description: "Read, reflect or simply enjoy the stillness.",
+    caption: "A Quiet Moment",
     photo: {
       src: "/assets/images/resort/vanalya-lawn-yoga-morning.webp",
       alt: "Open green lawn at Vanalya Resort set for quiet morning yoga and reflection",
-      caption: "Morning stillness on the lawn",
+      caption: "A Quiet Moment",
     },
   },
   {
     number: "05",
-    title: "Off-Roading Adventures",
-    description:
-      "Discover the adventurous character of the countryside on your journey to Vanalya.",
+    title: "The Off-Road Journey",
+    description: "Follow the off-road approach into the forest.",
+    caption: "The Forest Approach",
     photo: {
       src: "/assets/images/resort/vanalya-forest-rock-clearing.webp",
       alt: "Natural rocky clearing and raw woodland terrain surrounding Vanalya Resort",
-      caption: "Beyond the familiar road",
+      caption: "The Forest Approach",
     },
   },
   {
     number: "06",
-    title: "Warm & Personal Hospitality",
-    description:
-      "Experience the care and attention that make a stay feel like home.",
+    title: "Warm Hospitality",
+    description: "Warm welcomes and thoughtful personal care.",
+    caption: "A Warm Welcome",
     photo: {
       src: "/assets/images/resort/vanalya-dining-thali-served.webp",
       alt: "Freshly prepared traditional thali meal served warmly on a wooden table at Vanalya",
-      caption: "Carefully prepared seasonal meals",
+      caption: "A Warm Welcome",
     },
   },
   {
     number: "07",
-    title: "Slow Living",
-    description:
-      "Enjoy unhurried mornings, quiet afternoons and beautiful evenings.",
+    title: "At Your Own Pace",
+    description: "Slow breakfasts, poolside afternoons, unhurried evenings.",
+    caption: "Time Well Spent",
     photo: {
       src: "/assets/images/resort/vanalya-veranda-tea-view.webp",
       alt: "Quiet afternoon tea view from the timber veranda overlooking greenery at Vanalya",
-      caption: "Time moving a little slower",
+      caption: "Time Well Spent",
     },
   },
 ];

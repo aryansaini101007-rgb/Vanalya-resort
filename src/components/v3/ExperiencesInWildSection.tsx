@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Droplets } from "lucide-react";
 import { experiences, mediaAssets } from "@/config/content";
 
 interface WildExperienceSlide {
@@ -13,17 +13,31 @@ interface WildExperienceSlide {
   title: string;
   description: string;
   gradientStyle: string;
-  image: { src: string; alt: string };
+  image?: { src: string; alt: string };
 }
 
 const wildSlides: WildExperienceSlide[] = [
   {
+    id: "wild-waterfall",
+    shortLabel: "Waterfall",
+    tag: "SEASONAL ACCESS",
+    title: "Visit the Waterfall",
+    description:
+      "Listen to the water, feel the cool forest air and take a moment away from everything. Access is seasonal, so ask our team about conditions for your dates.",
+    gradientStyle:
+      "linear-gradient(155deg, #2B4C48 0%, #1E3A37 50%, #152826 100%)",
+    image: {
+      src: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
+      alt: "Natural tiered forest waterfall surrounded by mossy boulders and green canopy in the Shiwalik foothills",
+    },
+  },
+  {
     id: "wild-walks",
     shortLabel: "Forest Walks",
-    tag: "Morning Trails",
+    tag: "UNDER THE TREES",
     title: "Forest Walks",
     description:
-      "Follow quiet sal and haldu pathways with a naturalist as morning mist lifts across the Shiwalik foothills.",
+      "Take a slow walk through green woodland and discover a quieter side of Rajaji.",
     gradientStyle:
       "linear-gradient(155deg, #4E5E3E 0%, #39482F 50%, #2A3623 100%)",
     image: experiences[2].image,
@@ -31,10 +45,10 @@ const wildSlides: WildExperienceSlide[] = [
   {
     id: "wild-birding",
     shortLabel: "Birdwatching",
-    tag: "Avian Ecology",
+    tag: "FIRST LIGHT",
     title: "Birdwatching",
     description:
-      "Observe hornbills, kingfishers, and migratory woodland species along mature canopy edges at first light.",
+      "Listen to the forest wake up and see what birds the morning brings.",
     gradientStyle:
       "linear-gradient(155deg, #526457 0%, #3B4C41 50%, #2A3830 100%)",
     image: mediaAssets.intro,
@@ -42,10 +56,10 @@ const wildSlides: WildExperienceSlide[] = [
   {
     id: "wild-rajaji",
     shortLabel: "Rajaji Park",
-    tag: "Wildlife Corridor",
+    tag: "INTO THE WILD",
     title: "Rajaji National Park",
     description:
-      "Guided drives through seasonal riverbeds and open chaur grasslands bordering one of northern India's richest reserves.",
+      "Discover the forests and wildlife of Rajaji with a visit to the park.",
     gradientStyle:
       "linear-gradient(155deg, #6E5A3E 0%, #52422C 50%, #3B2F20 100%)",
     image: mediaAssets.hero,
@@ -53,10 +67,10 @@ const wildSlides: WildExperienceSlide[] = [
   {
     id: "wild-pool",
     shortLabel: "Poolside",
-    tag: "Twilight Stillness",
+    tag: "BY THE WATER",
     title: "Poolside Relaxation",
     description:
-      "Unwind beside still plunge waters overlooking the forested valley as dusk settles over the hills.",
+      "Take a refreshing swim and let the afternoon unfold.",
     gradientStyle:
       "linear-gradient(155deg, #465B5B 0%, #324546 50%, #243335 100%)",
     image: mediaAssets.cinematic,
@@ -64,15 +78,61 @@ const wildSlides: WildExperienceSlide[] = [
   {
     id: "wild-dining",
     shortLabel: "Forest Dining",
-    tag: "Seasonal Table",
+    tag: "AROUND THE TABLE",
     title: "Forest Dining",
     description:
-      "Lantern-lit regional dining and quiet afternoon tea beneath mature woodland canopies.",
+      "Enjoy delicious food, good company and conversations without a hurry.",
     gradientStyle:
       "linear-gradient(155deg, #634B36 0%, #4A3727 50%, #35271C 100%)",
     image: experiences[3].image,
   },
 ];
+
+function SlideVisual({
+  slide,
+  aspectClass,
+  sizes,
+}: {
+  slide: WildExperienceSlide;
+  aspectClass: string;
+  sizes: string;
+}) {
+  if (!slide.image) {
+    return (
+      <div
+        className={`relative ${aspectClass} rounded-2xl overflow-hidden bg-[linear-gradient(160deg,#1F3D39_0%,#142B28_55%,#0E1F1D_100%)] border border-[#FAF6E7]/15 shadow-lg flex flex-col items-center justify-center p-8 text-center gap-4`}
+      >
+        <div className="w-14 h-14 rounded-full border border-[#CEED59]/45 flex items-center justify-center text-[#CEED59]">
+          <Droplets className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+        <p className="text-[11px] tracking-[0.2em] uppercase text-[#CEED59]">
+          Seasonal Access
+        </p>
+        <p className="font-serif text-2xl text-[#FAF6E7] leading-snug">
+          Waterfall visits when conditions permit
+        </p>
+        <p className="text-xs text-[#FAF6E7]/70 max-w-[220px] leading-relaxed">
+          Ask our team about current conditions for your travel dates.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative ${aspectClass} rounded-2xl overflow-hidden bg-[#10110E]/30 shadow-lg`}
+    >
+      <Image
+        key={slide.image.src}
+        src={slide.image.src}
+        alt={slide.image.alt}
+        fill
+        sizes={sizes}
+        className="object-cover transition-transform duration-700 hover:scale-105"
+      />
+    </div>
+  );
+}
 
 export function ExperiencesInWildSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -94,7 +154,6 @@ export function ExperiencesInWildSection() {
       aria-label="Experiences in the wild"
       className="relative bg-[#FAF6E7] text-[#FAF6E7] py-28 lg:py-36 overflow-hidden"
     >
-      {/* Mid-Tone Dynamic Experience Gradient (fades seamlessly into #FAF6E7 at top & bottom) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 transition-all duration-700 pointer-events-none"
@@ -110,14 +169,14 @@ export function ExperiencesInWildSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Header Row with Minimal Circular Controls */}
+        {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div className="space-y-3 max-w-xl">
+          <div className="space-y-3 max-w-2xl">
             <p className="text-xs tracking-[0.22em] uppercase text-[#CEED59] font-medium">
-              Experiences in the Wild
+              EXPERIENCES IN THE WILD
             </p>
             <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.75rem)] font-normal tracking-tight leading-[1.06] text-[#FAF6E7]">
-              Nature has more to offer.
+              Days You Will Wish Were Longer
             </h2>
           </div>
 
@@ -141,12 +200,12 @@ export function ExperiencesInWildSection() {
           </div>
         </div>
 
-        {/* Asymmetrical 3-Proportion Editorial Gallery — Visible Scrollbar on Mobile/Tablet */}
+        {/* Asymmetrical 3-Proportion Editorial Gallery */}
         <div
           ref={trackRef}
           className="wild-scrollbar flex lg:grid lg:grid-cols-12 gap-6 lg:gap-7 items-start overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-5 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
         >
-          {/* Column 1: Large Portrait Feature (Text Above, Large Portrait Below) */}
+          {/* Column 1 */}
           <article className="w-[78vw] max-w-[340px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:col-span-5 space-y-5">
             <div className="space-y-2.5">
               <span className="inline-block rounded-full border border-[#FAF6E7]/25 px-3 py-1 text-[11px] tracking-wide text-[#CEED59]">
@@ -159,30 +218,20 @@ export function ExperiencesInWildSection() {
                 {primary.description}
               </p>
             </div>
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#10110E]/30 shadow-lg">
-              <Image
-                key={primary.image.src}
-                src={primary.image.src}
-                alt={primary.image.alt}
-                fill
-                sizes="(max-width: 1024px) 78vw, 42vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
+            <SlideVisual
+              slide={primary}
+              aspectClass="aspect-[4/5]"
+              sizes="(max-width: 1024px) 78vw, 42vw"
+            />
           </article>
 
-          {/* Column 2: Medium Square/Portrait (Image Above, Text Below) */}
+          {/* Column 2 */}
           <article className="w-[72vw] max-w-[310px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:col-span-4 space-y-5 pt-6 lg:pt-8">
-            <div className="relative aspect-[4/4.5] rounded-2xl overflow-hidden bg-[#10110E]/30 shadow-lg">
-              <Image
-                key={secondary.image.src}
-                src={secondary.image.src}
-                alt={secondary.image.alt}
-                fill
-                sizes="(max-width: 1024px) 72vw, 33vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
+            <SlideVisual
+              slide={secondary}
+              aspectClass="aspect-[4/4.5]"
+              sizes="(max-width: 1024px) 72vw, 33vw"
+            />
             <div className="space-y-2">
               <span className="inline-block rounded-full border border-[#FAF6E7]/25 px-3 py-1 text-[11px] tracking-wide text-[#CEED59]">
                 {secondary.tag}
@@ -196,7 +245,7 @@ export function ExperiencesInWildSection() {
             </div>
           </article>
 
-          {/* Column 3: Compact Landscape/Square (Text Above, Image Below) */}
+          {/* Column 3 */}
           <article className="w-[66vw] max-w-[280px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:col-span-3 space-y-5 pt-14 lg:pt-20">
             <div className="space-y-2">
               <span className="inline-block rounded-full border border-[#FAF6E7]/25 px-3 py-1 text-[11px] tracking-wide text-[#CEED59]">
@@ -209,28 +258,23 @@ export function ExperiencesInWildSection() {
                 {tertiary.description}
               </p>
             </div>
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#10110E]/30 shadow-lg">
-              <Image
-                key={tertiary.image.src}
-                src={tertiary.image.src}
-                alt={tertiary.image.alt}
-                fill
-                sizes="(max-width: 1024px) 66vw, 25vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
+            <SlideVisual
+              slide={tertiary}
+              aspectClass="aspect-square"
+              sizes="(max-width: 1024px) 66vw, 25vw"
+            />
             <div className="pt-2">
               <Link
                 href="/experiences"
                 className="text-xs tracking-wider uppercase font-medium text-[#CEED59] underline underline-offset-8 decoration-1 hover:text-[#FAF6E7]"
               >
-                Explore all experiences
+                Explore All Experiences
               </Link>
             </div>
           </article>
         </div>
 
-        {/* 5 Experience Selector Buttons Below Pictures */}
+        {/* 6 Experience Selector Tabs (Waterfall First) */}
         <div
           role="tablist"
           aria-label="Choose an experience"
@@ -259,6 +303,10 @@ export function ExperiencesInWildSection() {
             );
           })}
         </div>
+
+        <p className="mt-5 text-center text-xs text-[#FAF6E7]/70">
+          Activities and waterfall access are subject to seasonal and weather conditions.
+        </p>
       </div>
     </section>
   );

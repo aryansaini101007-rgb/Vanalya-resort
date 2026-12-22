@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { mediaAssets } from "@/config/content";
+import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,39 +53,42 @@ function WoodlandPathSketch() {
 const steps = [
   {
     number: "01",
-    title: "Discover Your Stay",
+    title: "Choose Your Retreat",
     description:
-      "Explore Vanalya and choose your preferred timber villa or riverstone pavilion.",
+      "Explore our two premium 1BHK villas and discover the space that awaits you.",
     surface: "forest" as const,
     offsetClass: "lg:mt-0",
     shapeClass: "rounded-[28px_28px_12px_36px]",
     Sketch: CottageSketch,
     href: "/accommodation",
-    cta: "View Residences",
+    cta: "Explore Villas",
+    opensModal: false,
   },
   {
     number: "02",
-    title: "Plan Your Escape",
+    title: "Plan with Us",
     description:
-      "Select your preferred dates and share your requirements with our desk.",
+      "Share your dates and guests. Ask about rates, availability and inclusions.",
     surface: "ivory" as const,
     offsetClass: "lg:mt-10",
     shapeClass: "rounded-[36px_14px_32px_20px]",
     Sketch: CalendarSketch,
     href: "/reservations",
-    cta: "Request Dates",
+    cta: "Request Availability",
+    opensModal: true,
   },
   {
     number: "03",
     title: "Arrive and Unwind",
     description:
-      "Reconnect with nature along quiet forest trails and enjoy your retreat.",
+      "Leave the rush behind and spend your days at the pace you choose.",
     surface: "forest" as const,
     offsetClass: "lg:mt-4",
     shapeClass: "rounded-[14px_36px_28px_24px]",
     Sketch: WoodlandPathSketch,
     href: "/experiences",
-    cta: "Explore Experiences",
+    cta: "Discover Experiences",
+    opensModal: false,
   },
 ];
 
@@ -149,13 +153,13 @@ export function PlanForestEscapeSection() {
               Your Journey
             </p>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,4.25rem)] font-normal tracking-tight leading-[1.04]">
-              Three steps closer to nature.
+              Your Escape Starts Here
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#FAF6E7]/85 max-w-sm leading-relaxed">
-            Follow the forest path—from choosing your sanctuary to arriving in
-            the quiet foothills of Uttarakhand.
+            Choose your stay, share your dates and let us help you plan your
+            time in the forest.
           </p>
         </div>
 
@@ -230,22 +234,39 @@ export function PlanForestEscapeSection() {
                   </div>
 
                   <div className="mt-8 pt-5 border-t border-current/10">
-                    <Link
-                      href={step.href}
-                      onClick={(e) => e.stopPropagation()}
-                      className={`group inline-flex items-center gap-2 text-xs tracking-wider uppercase font-medium transition-colors ${
-                        isIvory
-                          ? "text-[#10110E] hover:text-[#53563B]"
-                          : "text-[#CEED59] hover:text-[#FAF6E7]"
-                      }`}
-                    >
-                      <span>{step.cta}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    </Link>
+                    {step.opensModal ? (
+                      <ReservationTrigger
+                        className={`group inline-flex items-center gap-2 text-xs tracking-wider uppercase font-medium transition-colors ${
+                          isIvory
+                            ? "text-[#10110E] hover:text-[#53563B]"
+                            : "text-[#CEED59] hover:text-[#FAF6E7]"
+                        }`}
+                      >
+                        <span>{step.cta}</span>
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </ReservationTrigger>
+                    ) : (
+                      <Link
+                        href={step.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className={`group inline-flex items-center gap-2 text-xs tracking-wider uppercase font-medium transition-colors ${
+                          isIvory
+                            ? "text-[#10110E] hover:text-[#53563B]"
+                            : "text-[#CEED59] hover:text-[#FAF6E7]"
+                        }`}
+                      >
+                        <span>{step.cta}</span>
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    )}
                   </div>
                 </article>
               );
