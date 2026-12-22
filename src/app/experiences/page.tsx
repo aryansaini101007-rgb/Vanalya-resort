@@ -1,28 +1,105 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
-import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
-import { experiences } from "@/config/content";
+import { ExperiencesEnquiryBar } from "@/components/ExperiencesEnquiryBar";
+import { atlasIllustrations } from "@/config/content";
 
 export const metadata: Metadata = {
-  title: "Experiences",
+  title: {
+    absolute: "Experiences near Rajaji National Park | Vanalya Farm Stay",
+  },
   description:
-    "Curated forest experiences at Vanalya Resort — forest drives, birdwatching, botanical walks, lantern dining, and quiet courtyard rest.",
+    "Discover Vanalya’s private waterfall, forest walks, birdwatching, pool and dining near Rajaji National Park. Plan your stay and enquire about safaris.",
   alternates: { canonical: "/experiences" },
 };
+
+const experienceCards = [
+  {
+    id: "private-waterfall",
+    label: "AT VANALYA",
+    title: "Private Waterfall",
+    description:
+      "Listen to the sound of falling water and enjoy a quiet moment in nature, away from the everyday.",
+    illustration: atlasIllustrations.salBranch,
+    image: {
+      src: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
+      alt: "Private waterfall at Vanalya Farm Stay",
+    },
+  },
+  {
+    id: "rajaji-national-park-safari",
+    label: "NEARBY · SUBJECT TO AVAILABILITY",
+    title: "Rajaji National Park Safari",
+    description:
+      "Explore Rajaji’s forest landscapes on an authorised safari. Ask our team about available options.",
+    illustration: atlasIllustrations.shiwalikAtlas,
+    image: {
+      src: "/assets/images/resort/vanalya-shiwalik-golden-hour.webp",
+      alt: "Forest valley at sunrise",
+    },
+  },
+  {
+    id: "birdwatching",
+    label: "BEST ENJOYED AT DAWN",
+    title: "Birdwatching",
+    description:
+      "Listen to the forest wake at first light. Look for colourful birds in the trees around you.",
+    illustration: atlasIllustrations.hornbill,
+    image: {
+      src: "/assets/images/resort/vanalya-river-valley-clouds.webp",
+      alt: "Misty forest valley",
+    },
+  },
+  {
+    id: "nature-walks",
+    label: "AT A GENTLE PACE",
+    title: "Nature Walks",
+    description:
+      "Follow permitted trails beneath the trees, breathe in the fresh forest air and enjoy the simple pleasure of a quiet walk.",
+    illustration: atlasIllustrations.salBranch,
+    image: {
+      src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
+      alt: "Shaded forest trail",
+    },
+  },
+  {
+    id: "forest-dining",
+    label: "SAVOUR THE MOMENT",
+    title: "Forest Dining",
+    description:
+      "Enjoy a delicious meal, take your time and share good conversations surrounded by nature.",
+    illustration: atlasIllustrations.brassLantern,
+    image: {
+      src: "/assets/images/resort/vanalya-forest-dining-spread.webp",
+      alt: "Indian meal served on a wooden table",
+    },
+  },
+  {
+    id: "poolside-relaxation",
+    label: "TIME FOR YOURSELF",
+    title: "Poolside Relaxation",
+    description:
+      "Take a dip, settle in with a book or enjoy a peaceful afternoon by the pool with the forest as your backdrop.",
+    illustration: atlasIllustrations.spottedDeer,
+    image: {
+      src: "/assets/images/resort/vanalya-pool-pavilion-ridge.webp",
+      alt: "Outdoor pool beside a forest-facing seating area",
+    },
+  },
+];
 
 export default function ExperiencesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Forest Experiences"
-        title="Discover the rhythm of the forest."
-        subtitle="Days paced around dawn light, seasonal trails, and quiet evenings beneath the sal canopy."
+        eyebrow="EXPERIENCES · RAJAJI NATIONAL PARK"
+        title="Forest Experiences, Your Way"
+        subtitle="Spend your days by our private waterfall, among the trees or by the pool. Explore the wild beauty of Rajaji at your own pace."
       />
 
       <section className="paper-surface py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 space-y-24">
-          {experiences.map((exp, idx) => {
+          {experienceCards.map((exp, idx) => {
             const reverse = idx % 2 === 1;
             return (
               <article
@@ -53,14 +130,14 @@ export default function ExperiencesPage() {
                   <div className="relative w-24 h-24 atlas-illustration">
                     <Image
                       src={exp.illustration}
-                      alt={exp.illustrationAlt}
+                      alt=""
                       fill
                       sizes="96px"
                       className="object-contain"
                     />
                   </div>
                   <p className="text-xs tracking-[0.18em] uppercase text-walnut">
-                    {exp.category} · {exp.timing}
+                    {exp.label}
                   </p>
                   <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
                     {exp.title}
@@ -73,22 +150,7 @@ export default function ExperiencesPage() {
             );
           })}
 
-          <div className="bg-parchment border border-charcoal/12 p-8 lg:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
-                Tailored seasonal itineraries
-              </h2>
-              <p className="text-sm text-earth leading-relaxed">
-                Share your interests—birding, private forest dining, or quiet
-                family time—when submitting your reservation enquiry.
-              </p>
-            </div>
-            <ReservationTrigger
-              className="inline-flex items-center justify-center rounded-full bg-forest text-ivory px-7 py-3.5 text-sm font-medium hover:bg-pine transition-colors shrink-0"
-            >
-              Plan Your Stay
-            </ReservationTrigger>
-          </div>
+          <ExperiencesEnquiryBar />
         </div>
       </section>
     </>

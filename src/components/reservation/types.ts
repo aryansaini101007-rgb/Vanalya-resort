@@ -1,13 +1,28 @@
 import { calculateNights } from "@/lib/whatsapp";
 
+export const ACCOMMODATION_OPTIONS = [
+  "Help me choose",
+  "The Canopy Villas",
+  "Riverstone Pavilions",
+] as const;
+
+export type AccommodationOption = (typeof ACCOMMODATION_OPTIONS)[number];
+
+export const PICKUP_OPTIONS = [
+  "Not required",
+  "I’d like pickup information",
+] as const;
+
+export type PickupOption = (typeof PICKUP_OPTIONS)[number];
+
 export interface ReservationDraft {
   checkIn: string;
   checkOut: string;
   adults: number;
   children: number;
+  roomType: AccommodationOption;
+  pickupAssistance: PickupOption;
   fullName: string;
-  phone: string;
-  email: string;
   requests: string;
 }
 
@@ -16,6 +31,9 @@ export interface ReservationPrefill {
   checkOut?: string;
   adults?: number;
   children?: number;
+  roomType?: AccommodationOption | string;
+  pickupAssistance?: PickupOption;
+  experienceInterest?: string;
 }
 
 export type ReservationStep = 1 | 2;
@@ -25,11 +43,21 @@ export const DEFAULT_RESERVATION_DRAFT: ReservationDraft = {
   checkOut: "",
   adults: 2,
   children: 0,
+  roomType: "Help me choose",
+  pickupAssistance: "Not required",
   fullName: "",
-  phone: "+91 ",
-  email: "",
   requests: "",
 };
+
+/**
+ * Adds a number of calendar days to a YYYY-MM-DD string in UTC.
+ */
+export function addDaysIso(iso: string, days: number): string {
+  const date = parseIsoDate(iso);
+  if (!date) return iso;
+  date.setUTCDate(date.getUTCDate() + days);
+  return toIsoDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+}
 
 /**
  * Returns today's date as YYYY-MM-DD in India Standard Time (Asia/Kolkata).

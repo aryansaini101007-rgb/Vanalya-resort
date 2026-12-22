@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ChevronDown } from "lucide-react";
+import { ArrowDown, ChevronDown, Droplets } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import {
   aboutExperiences,
   aboutMedia,
@@ -147,8 +148,8 @@ export function AboutJournalClient() {
           SECTION 1 — THE CINEMATIC INTRODUCTION
          ================================================================ */}
       <section
-        aria-label="Introduction to Vanalya Resort"
-        className="relative min-h-[92dvh] flex flex-col justify-end overflow-hidden bg-[#0C241A] text-[#FAF7ED] pt-28 pb-16 sm:pb-24"
+        aria-label="Introduction to Vanalya Farm Stay"
+        className="relative min-h-[82dvh] sm:min-h-[92dvh] flex flex-col justify-end overflow-hidden bg-[#0C241A] text-[#FAF7ED] pt-28 pb-14 sm:pb-24"
       >
         <div className="absolute inset-0 overflow-hidden">
           <div
@@ -166,41 +167,39 @@ export function AboutJournalClient() {
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0C241A]/90 via-[#0C241A]/42 to-[#0C241A]/45"
+            className="absolute inset-0 bg-gradient-to-t from-[#0C241A]/92 via-[#0C241A]/35 to-[#0C241A]/42"
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-10">
           <p
             data-about-hero-line
-            className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#EADBBC] font-medium"
+            className="text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[#EADBBC] font-medium"
           >
-            RISHIKESH, UTTARAKHAND
+            ABOUT VANALYA · RAJAJI NATIONAL PARK
           </p>
 
           <h1
             data-about-hero-line
-            className="mt-5 font-serif text-[clamp(2.85rem,7.2vw,6.75rem)] font-normal leading-[0.96] tracking-tight text-[#FAF7ED]"
+            className="mt-4 font-serif text-[clamp(2.35rem,7.2vw,6.25rem)] font-normal leading-[1.02] tracking-tight text-[#FAF7ED] max-w-[14ch] sm:max-w-none"
           >
-            Where Luxury Meets
-            <br />
-            <span className="italic text-[#EADBBC]">the Wilderness.</span>
+            Feel Like Yourself Again
           </h1>
 
           <p
             data-about-hero-line
-            className="mt-6 max-w-xl text-sm sm:text-base text-[#FAF7ED]/85 leading-relaxed"
+            className="mt-4 sm:mt-6 max-w-lg text-sm sm:text-base text-[#FAF7ED]/88 leading-relaxed"
           >
-            A private farm stay where mornings begin with birdsong, time moves a
-            little slower, and nature feels close again.
+            A luxury farm stay in the Rajaji foothills, where every day belongs
+            to you.
           </p>
 
-          <div data-about-hero-line className="mt-10">
+          <div data-about-hero-line className="mt-7 sm:mt-10">
             <a
               href="#our-story"
               className="group inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-[#EADBBC] hover:text-[#FAF7ED] transition-colors"
             >
-              <span>Explore Our Story</span>
+              <span>Discover Our Story</span>
               <span className="w-8 h-8 rounded-full border border-[#B49A6D]/60 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-1">
                 <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               </span>
@@ -239,36 +238,25 @@ export function AboutJournalClient() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
             {/* Editorial Narrative */}
-            <div className="lg:col-span-5 space-y-6 lg:pt-8" data-about-fade>
+            <div className="lg:col-span-5 space-y-6 lg:pt-8 lg:pr-6" data-about-fade>
               <p className="text-[11px] tracking-[0.24em] uppercase text-[#718262] font-medium">
-                Chapter I · The Story
+                OUR STORY
               </p>
               <h2 className="font-serif text-[clamp(2.4rem,4.6vw,4rem)] font-normal leading-[1.05] text-[#143C2B]">
-                Somewhere,
-                <br />
-                <span className="italic">away from everything.</span>
+                A Place for What Matters
               </h2>
               <div className="space-y-4 text-[15px] leading-[1.78] text-[#262D28]/85 max-w-[65ch]">
                 <p>
-                  Imagine waking to birdsong, breathing in the freshness of the
-                  forest and discovering the quiet pleasure of having nowhere to
-                  rush.
-                </p>
-                <p>
-                  Welcome to Vanalya Resort, a peaceful escape surrounded by
-                  lush greenery, woodland landscapes and the gentle rhythm of
-                  countryside life.
-                </p>
-                <p>
-                  Here, every moment offers an invitation to disconnect from
-                  everyday demands and reconnect with yourself, your loved ones
-                  and the natural world.
+                  In Village Bukandi, near Rishikesh, Vanalya brings thoughtful
+                  comfort and warm hospitality to the Rajaji forest landscape.
+                  Here, morning tea, long conversations and time together matter
+                  more than the clock.
                 </p>
               </div>
             </div>
 
             {/* Layered Asymmetrical Photography */}
-            <div className="lg:col-span-7 relative pb-16 sm:pb-24 lg:pb-28">
+            <div className="lg:col-span-7 relative pb-8 sm:pb-24 lg:pb-28">
               <div
                 data-about-mask
                 className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#EADBBC]/40 shadow-[0_24px_60px_rgba(20,60,43,0.1)]"
@@ -284,10 +272,10 @@ export function AboutJournalClient() {
                 </div>
               </div>
 
-              {/* Overlapping Portrait Photo */}
+              {/* Overlapping Portrait Photo — kept cleanly inside the media column so it never overlaps text */}
               <div
                 data-about-mask
-                className="relative sm:absolute sm:bottom-0 sm:-left-6 lg:-left-16 mt-6 sm:mt-0 w-3/4 sm:w-[46%] lg:w-[42%] aspect-[3/4] overflow-hidden rounded-sm border-[6px] border-[#FAF7ED] shadow-[0_28px_65px_rgba(20,60,43,0.16)] bg-[#EADBBC]/40"
+                className="relative sm:absolute sm:bottom-0 sm:left-4 lg:left-6 mt-6 sm:mt-0 w-3/4 sm:w-[44%] lg:w-[40%] aspect-[3/4] overflow-hidden rounded-sm border-[6px] border-[#FAF7ED] shadow-[0_28px_65px_rgba(20,60,43,0.16)] bg-[#EADBBC]/40"
               >
                 <Image
                   src={aboutMedia.storyPortrait.src}
@@ -300,18 +288,18 @@ export function AboutJournalClient() {
             </div>
           </div>
 
-          {/* Featured Editorial Quote */}
-          <figure
+          {/* Brand Statement */}
+          <div
             data-about-fade
-            className="mt-20 lg:mt-28 pt-14 border-t border-[#B49A6D]/35 max-w-4xl mx-auto text-center"
+            className="mt-16 lg:mt-24 pt-12 border-t border-[#B49A6D]/35 max-w-4xl mx-auto text-center"
           >
-            <blockquote className="font-serif italic text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.15] text-[#143C2B] font-normal">
-              &ldquo;The rare luxury of doing absolutely nothing.&rdquo;
-            </blockquote>
-            <figcaption className="mt-5 text-[11px] tracking-[0.24em] uppercase text-[#718262]">
-              The Vanalya Rhythm
-            </figcaption>
-          </figure>
+            <p className="font-serif italic text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.15] text-[#143C2B] font-normal">
+              The real luxury is time.
+            </p>
+            <p className="mt-4 text-[11px] tracking-[0.24em] uppercase text-[#718262]">
+              THE VANALYA WAY
+            </p>
+          </div>
         </div>
       </section>
 
@@ -361,22 +349,15 @@ export function AboutJournalClient() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 space-y-6" data-about-fade>
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#EADBBC]">
-              Chapter II · The Forest
+              THE FOREST
             </p>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-normal leading-[1.03]">
-              A forest retreat
-              <br />
-              <span className="italic text-[#EADBBC]">like no other.</span>
+              At Home in the Forest
             </h2>
             <div className="space-y-4 text-[15px] leading-[1.78] text-[#FAF7ED]/85 max-w-[60ch]">
               <p>
-                Step into a world shaped by nature. Fresh forest air, quiet
-                mornings, sunlit greenery and evenings beneath an open sky
-                create a setting that invites you to slow down.
-              </p>
-              <p>
-                Far from crowded streets and the constant movement of city life,
-                discover the simple joy of being present.
+                Wake to birdsong, walk beneath the trees and listen to our
+                private waterfall.
               </p>
             </div>
           </div>
@@ -406,22 +387,15 @@ export function AboutJournalClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-6" data-about-fade>
               <p className="text-[11px] tracking-[0.24em] uppercase text-[#718262] font-medium">
-                Chapter III · Sanctuary
+                OUR SANCTUARY
               </p>
               <h2 className="font-serif text-[clamp(2.4rem,4.6vw,4.1rem)] font-normal leading-[1.05] text-[#143C2B]">
-                Luxury, in its
-                <br />
-                <span className="italic">simplest form.</span>
+                Luxury, Naturally
               </h2>
               <div className="space-y-4 text-[15px] leading-[1.78] text-[#262D28]/85 max-w-[60ch]">
                 <p>
-                  At Vanalya, luxury is found in space, privacy and the freedom
-                  to spend your day exactly as you wish.
-                </p>
-                <p>
-                  Comfortable accommodation, thoughtful hospitality and the
-                  warmth of natural surroundings come together to create a stay
-                  that feels both personal and effortless.
+                  Morning tea on the verandah, a swim with forest views and a
+                  restful room to return to. Luxury feels effortless here.
                 </p>
               </div>
 
@@ -503,7 +477,7 @@ export function AboutJournalClient() {
       {/* ================================================================
           SECTION 5 — PAUSE, BREATHE & RECONNECT
          ================================================================ */}
-      <section className="relative min-h-[82dvh] flex items-center bg-[#143C2B] text-[#FAF7ED] py-28 lg:py-36 overflow-hidden">
+      <section className="relative lg:min-h-[78dvh] flex items-center bg-[#143C2B] text-[#FAF7ED] py-20 sm:py-24 lg:py-36 overflow-hidden">
         {/* Slow breathing ambient radial glow */}
         <div
           aria-hidden="true"
@@ -536,38 +510,29 @@ export function AboutJournalClient() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-10 text-center space-y-10">
+        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-10 text-center space-y-8 sm:space-y-10">
           <p className="text-[11px] tracking-[0.26em] uppercase text-[#EADBBC]">
-            Chapter IV · Stillness
+            TIME FOR YOURSELF
           </p>
 
           <div
             data-about-seq-group
-            className="space-y-1 font-serif text-[clamp(3.2rem,8.5vw,7.5rem)] leading-[0.95] font-normal text-[#FAF7ED]"
+            className="space-y-1 font-serif text-[clamp(3rem,8.5vw,7.5rem)] leading-[0.96] font-normal text-[#FAF7ED]"
           >
             <p data-about-seq-item>Pause.</p>
             <p data-about-seq-item className="italic text-[#EADBBC]">
               Breathe.
             </p>
-            <p data-about-seq-item>Reconnect.</p>
+            <p data-about-seq-item>Unwind.</p>
           </div>
 
           <div
             data-about-fade
-            className="mx-auto max-w-[65ch] space-y-4 text-[15px] sm:text-base leading-[1.82] text-[#FAF7ED]/85 pt-4"
+            className="mx-auto max-w-[54ch] text-[15px] sm:text-base leading-[1.8] text-[#FAF7ED]/88 pt-2"
           >
             <p>
-              Sometimes, all you need is a little distance from everything
-              demanding your attention.
-            </p>
-            <p>
-              Spend an afternoon reading beneath the trees, take a quiet walk,
-              practise mindfulness or share an unhurried conversation with
-              someone you love.
-            </p>
-            <p>
-              Let the stillness of the forest and the rhythm of nature give you
-              the space to rest, reflect and feel refreshed.
+              Read beneath the trees, take a quiet walk or enjoy a day with no
+              plans.
             </p>
           </div>
         </div>
@@ -612,22 +577,25 @@ export function AboutJournalClient() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-5 space-y-6" data-about-fade>
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#785538] font-medium">
-              Chapter V · The Approach
+              THE JOURNEY
             </p>
             <h2 className="font-serif text-[clamp(2.4rem,4.6vw,4.1rem)] font-normal leading-[1.06] text-[#143C2B]">
-              The adventure begins
-              <br />
-              <span className="italic">before you arrive.</span>
+              The Adventure Begins on the Road
             </h2>
             <div className="space-y-4 text-[15px] leading-[1.78] text-[#262D28]/85 max-w-[60ch]">
               <p>
-                The journey to Vanalya is part of its charm. Follow rugged
-                countryside trails, discover changing landscapes and experience
-                the excitement of travelling beyond the familiar.
-              </p>
-              <p>
-                For those with a spirit of adventure, the road brings its own
-                memorable moments before giving way to the quiet of the forest.
+                The off-road approach brings you closer to the forest. Before
+                travelling,{" "}
+                <a
+                  href={buildGeneralWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#143C2B] font-medium underline underline-offset-4 hover:text-[#785538] transition-colors"
+                >
+                  ask our team
+                </a>{" "}
+                about current road conditions, suitable vehicles and arrival
+                arrangements.
               </p>
             </div>
           </div>
@@ -668,12 +636,10 @@ export function AboutJournalClient() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-2xl space-y-4 mb-14 lg:mb-20" data-about-fade>
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#718262] font-medium">
-              Chapter VI · Moments
+              THE VANALYA EXPERIENCE
             </p>
             <h2 className="font-serif text-[clamp(2.4rem,4.8vw,4.2rem)] font-normal leading-[1.06] text-[#143C2B]">
-              The little things
-              <br />
-              <span className="italic">that stay with you.</span>
+              Moments You Take Home
             </h2>
           </div>
 
@@ -725,25 +691,50 @@ export function AboutJournalClient() {
             </div>
 
             <div className="lg:col-span-5 sticky top-28 space-y-4">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(20,60,43,0.14)] bg-[#EADBBC]/40">
-                {aboutExperiences.map((item, idx) => (
-                  <Image
-                    key={item.number}
-                    src={item.photo.src}
-                    alt={item.photo.alt}
-                    fill
-                    sizes="38vw"
-                    className={`object-cover transition-all duration-700 ${
-                      idx === activeExpIdx
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-105 pointer-events-none"
-                    }`}
-                  />
-                ))}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(20,60,43,0.14)] bg-[#143C2B]">
+                {aboutExperiences.map((item, idx) =>
+                  item.photo ? (
+                    <Image
+                      key={item.number}
+                      src={item.photo.src}
+                      alt={item.photo.alt}
+                      fill
+                      sizes="38vw"
+                      className={`object-cover transition-all duration-700 ${
+                        idx === activeExpIdx
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-105 pointer-events-none"
+                      }`}
+                    />
+                  ) : (
+                    <div
+                      key={item.number}
+                      aria-hidden={idx !== activeExpIdx}
+                      className={`absolute inset-0 flex flex-col items-center justify-center px-8 text-center bg-[radial-gradient(ellipse_at_50%_30%,#214B36_0%,#143C2B_58%,#0C241A_100%)] text-[#FAF7ED] transition-opacity duration-500 ${
+                        idx === activeExpIdx
+                          ? "opacity-100"
+                          : "opacity-0 pointer-events-none"
+                      }`}
+                    >
+                      <span className="w-12 h-12 rounded-full border border-[#EADBBC]/40 flex items-center justify-center mb-5">
+                        <Droplets className="w-5 h-5 text-[#EADBBC]" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                      <p className="text-[11px] tracking-[0.24em] uppercase text-[#EADBBC]">
+                        Seasonal Access
+                      </p>
+                      <p className="mt-3 font-serif text-3xl text-[#FAF7ED]">
+                        Our Private Waterfall
+                      </p>
+                      <p className="mt-3 text-sm text-[#FAF7ED]/80 max-w-xs leading-relaxed">
+                        Ask our team about current conditions for your travel
+                        dates.
+                      </p>
+                    </div>
+                  )
+                )}
               </div>
               <p className="text-xs font-serif italic text-[#718262]">
-                {aboutExperiences[activeExpIdx].number} —{" "}
-                {aboutExperiences[activeExpIdx].photo.caption}
+                {aboutExperiences[activeExpIdx].caption}
               </p>
             </div>
           </div>
@@ -782,15 +773,36 @@ export function AboutJournalClient() {
                       <p className="text-sm text-[#262D28]/85 leading-relaxed">
                         {item.description}
                       </p>
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#EADBBC]/40">
-                        <Image
-                          src={item.photo.src}
-                          alt={item.photo.alt}
-                          fill
-                          sizes="100vw"
-                          className="object-cover"
-                        />
-                      </div>
+                      {item.photo ? (
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#EADBBC]/40">
+                          <Image
+                            src={item.photo.src}
+                            alt={item.photo.alt}
+                            fill
+                            sizes="100vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[radial-gradient(ellipse_at_50%_30%,#214B36_0%,#143C2B_58%,#0C241A_100%)] text-[#FAF7ED] flex flex-col items-center justify-center px-6 text-center">
+                          <span className="w-10 h-10 rounded-full border border-[#EADBBC]/40 flex items-center justify-center mb-3">
+                            <Droplets className="w-4 h-4 text-[#EADBBC]" strokeWidth={1.5} aria-hidden="true" />
+                          </span>
+                          <p className="text-[10px] tracking-[0.22em] uppercase text-[#EADBBC]">
+                            Seasonal Access
+                          </p>
+                          <p className="mt-1.5 font-serif text-xl text-[#FAF7ED]">
+                            Our Private Waterfall
+                          </p>
+                          <p className="mt-1.5 text-xs text-[#FAF7ED]/80 max-w-xs">
+                            Ask our team about current conditions for your
+                            travel dates.
+                          </p>
+                        </div>
+                      )}
+                      <p className="text-xs font-serif italic text-[#718262]">
+                        {item.caption}
+                      </p>
                     </div>
                   )}
                 </div>

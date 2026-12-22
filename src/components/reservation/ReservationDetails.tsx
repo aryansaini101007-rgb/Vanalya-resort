@@ -2,11 +2,16 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
+import { ArrowRight, Calendar, MessageCircle, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { buildWhatsAppBookingUrl } from "@/lib/whatsapp";
 import {
+  ACCOMMODATION_OPTIONS,
+  PICKUP_OPTIONS,
   formatCompactRange,
   formatLiveSummary,
+  type AccommodationOption,
+  type PickupOption,
   type ReservationDraft,
 } from "./types";
 
@@ -17,16 +22,14 @@ interface ReservationDetailsProps {
   onOpenLegalLink?: () => void;
 }
 
-type DetailErrors = Partial<Record<"fullName" | "phone" | "email", string>>;
-
 export function ReservationDetails({
   draft,
   onUpdate,
   onEditStepOne,
   onOpenLegalLink,
 }: ReservationDetailsProps) {
-  const [errors, setErrors] = useState<DetailErrors>({});
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [nameError, setNameError] = useState("");
+  const [touched, setTouched] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLockRef = useRef(false);
 
@@ -38,48 +41,17 @@ export function ReservationDetails({
     draft.children
   );
 
-  const validate = (data: ReservationDraft): DetailErrors => {
-    const next: DetailErrors = {};
-    if (data.fullName.trim().length < 2) {
-      next.fullName = "Please enter your full name.";
-    }
-    const digits = data.phone.replace(/\D/g, "");
-    if (digits.length < 8 || digits.length > 15) {
-      next.phone = "Please enter a valid phone or WhatsApp number.";
-    }
-    if (data.email.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(data.email.trim())) {
-        next.email = "Please enter a valid email address.";
-      }
-    }
-    return next;
-  };
-
-  const handleFieldChange = (
-    field: keyof ReservationDraft,
-    value: string
-  ) => {
-    const updated = { ...draft, [field]: value };
-    onUpdate({ [field]: value });
-    if (touched[field]) {
-      setErrors(validate(updated));
-    }
-  };
-
-  const handleBlur = (field: "fullName" | "phone" | "email") => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors(validate(draft));
-  };
+  const validateName = (value: string) =>
+    value.trim().length < 2 ? "Please enter your full name." : "";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitLockRef.current) return;
 
-    setTouched({ fullName: true, phone: true, email: true });
-    const validationErrors = validate(draft);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    setTouched(true);
+    const err = validateName(draft.fullName);
+    setNameError(err);
+    if (err) return;
 
     submitLockRef.current = true;
     setIsSubmitting(true);
@@ -90,8 +62,8 @@ export function ReservationDetails({
       checkOut: draft.checkOut,
       adults: draft.adults,
       children: draft.children,
-      phone: draft.phone.trim(),
-      email: draft.email.trim(),
+      accommodation: draft.roomType,
+      pickupAssistance: draft.pickupAssistance,
       requests: draft.requests.trim(),
     });
 
@@ -108,10 +80,10 @@ export function ReservationDetails({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <h2 className="font-serif text-3xl sm:text-[2.15rem] font-normal text-[#103B25] leading-tight">
-        Your details
+        Your Details
       </h2>
 
-      {/* Compact Reservation Summary with Edit */}
+      {/* Editable Stay Summary */}
       <div className="flex items-center justify-between gap-3 rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3">
         <div className="flex items-center gap-2.5 min-w-0 text-sm text-[#172C20]">
           <Calendar className="w-4 h-4 text-[#103B25] shrink-0" strokeWidth={1.6} aria-hidden="true" />
@@ -119,6 +91,12 @@ export function ReservationDetails({
             <span className="font-medium">{rangeLabel}</span>
             <span className="text-[#596455] mx-2">·</span>
             <span>{summaryLabel}</span>
+            {draft.roomType !== "Help me choose" && (
+              <>
+                <span className="text-[#596455] mx-2">·</span>
+                <span className="font-medium text-[#103B25]">{draft.roomType}</span>
+              </>
+            )}
           </p>
         </div>
 
@@ -131,13 +109,13 @@ export function ReservationDetails({
         </button>
       </div>
 
-      {/* Full Name */}
+      {/* Full Name (Required) */}
       <div>
         <label
           htmlFor="res-full-name"
           className="block text-[11px] font-medium tracking-[0.1em] uppercase text-[#596455] mb-1.5"
         >
-          Full name *
+          Full Name *
         </label>
         <input
           id="res-full-name"
@@ -147,77 +125,74 @@ export function ReservationDetails({
           required
           maxLength={100}
           value={draft.fullName}
-          onChange={(e) => handleFieldChange("fullName", e.target.value)}
-          onBlur={() => handleBlur("fullName")}
-          aria-invalid={Boolean(errors.fullName)}
-          aria-describedby={errors.fullName ? "res-full-name-err" : undefined}
+          onChange={(e) => {
+            onUpdate({ fullName: e.target.value });
+            if (touched) setNameError(validateName(e.target.value));
+          }}
+          onBlur={() => {
+            setTouched(true);
+            setNameError(validateName(draft.fullName));
+          }}
+          aria-invalid={Boolean(nameError)}
+          aria-describedby={nameError ? "res-full-name-err" : undefined}
           placeholder="Your full name"
           className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] placeholder:text-[#596455]/60 focus:border-[#103B25] focus:outline-none transition-colors"
         />
-        {errors.fullName && (
+        {nameError && (
           <p id="res-full-name-err" role="alert" className="mt-1 text-xs text-red-800">
-            {errors.fullName}
+            {nameError}
           </p>
         )}
       </div>
 
-      {/* Phone / WhatsApp Number */}
+      {/* Preferred Accommodation (Optional) — replaces phone field */}
       <div>
         <label
-          htmlFor="res-phone"
+          htmlFor="res-room-type"
           className="block text-[11px] font-medium tracking-[0.1em] uppercase text-[#596455] mb-1.5"
         >
-          Phone / WhatsApp number *
+          Preferred Accommodation <span className="normal-case tracking-normal font-normal">(optional)</span>
         </label>
-        <input
-          id="res-phone"
-          name="phone"
-          type="tel"
-          autoComplete="tel"
-          required
-          maxLength={24}
-          value={draft.phone}
-          onChange={(e) => handleFieldChange("phone", e.target.value)}
-          onBlur={() => handleBlur("phone")}
-          aria-invalid={Boolean(errors.phone)}
-          aria-describedby={errors.phone ? "res-phone-err" : undefined}
-          placeholder="+91 98XXX XXXXX"
-          className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] placeholder:text-[#596455]/60 focus:border-[#103B25] focus:outline-none transition-colors"
-        />
-        {errors.phone && (
-          <p id="res-phone-err" role="alert" className="mt-1 text-xs text-red-800">
-            {errors.phone}
-          </p>
-        )}
+        <select
+          id="res-room-type"
+          name="roomType"
+          value={draft.roomType}
+          onChange={(e) =>
+            onUpdate({ roomType: e.target.value as AccommodationOption })
+          }
+          className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] focus:border-[#103B25] focus:outline-none transition-colors"
+        >
+          {ACCOMMODATION_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
       </div>
 
-      {/* Email (Optional) */}
+      {/* Pickup Assistance (Optional) — replaces email field */}
       <div>
         <label
-          htmlFor="res-email"
+          htmlFor="res-pickup"
           className="block text-[11px] font-medium tracking-[0.1em] uppercase text-[#596455] mb-1.5"
         >
-          Email <span className="normal-case tracking-normal font-normal">(optional)</span>
+          Pickup Assistance <span className="normal-case tracking-normal font-normal">(optional)</span>
         </label>
-        <input
-          id="res-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          maxLength={120}
-          value={draft.email}
-          onChange={(e) => handleFieldChange("email", e.target.value)}
-          onBlur={() => handleBlur("email")}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "res-email-err" : undefined}
-          placeholder="name@example.com"
-          className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] placeholder:text-[#596455]/60 focus:border-[#103B25] focus:outline-none transition-colors"
-        />
-        {errors.email && (
-          <p id="res-email-err" role="alert" className="mt-1 text-xs text-red-800">
-            {errors.email}
-          </p>
-        )}
+        <select
+          id="res-pickup"
+          name="pickupAssistance"
+          value={draft.pickupAssistance}
+          onChange={(e) =>
+            onUpdate({ pickupAssistance: e.target.value as PickupOption })
+          }
+          className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] focus:border-[#103B25] focus:outline-none transition-colors"
+        >
+          {PICKUP_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Special Requests (Optional) */}
@@ -226,7 +201,7 @@ export function ReservationDetails({
           htmlFor="res-requests"
           className="block text-[11px] font-medium tracking-[0.1em] uppercase text-[#596455] mb-1.5"
         >
-          Special requests <span className="normal-case tracking-normal font-normal">(optional)</span>
+          Special Requests <span className="normal-case tracking-normal font-normal">(optional)</span>
         </label>
         <textarea
           id="res-requests"
@@ -234,8 +209,8 @@ export function ReservationDetails({
           rows={3}
           maxLength={500}
           value={draft.requests}
-          onChange={(e) => handleFieldChange("requests", e.target.value)}
-          placeholder="Anything we should know to make your stay more comfortable?"
+          onChange={(e) => onUpdate({ requests: e.target.value })}
+          placeholder="Celebrating something special or have a request for your stay?"
           className="w-full rounded-xl border border-[#AAB69E] bg-[#FAF7EF] px-4 py-3 text-base sm:text-sm text-[#172C20] placeholder:text-[#596455]/60 focus:border-[#103B25] focus:outline-none resize-none transition-colors"
         />
       </div>
@@ -257,7 +232,19 @@ export function ReservationDetails({
         </button>
 
         <p className="text-center text-xs text-[#596455] leading-relaxed">
-          Review your enquiry on WhatsApp before sending. This does not confirm a booking.
+          Review and send your enquiry on WhatsApp. Your booking is confirmed
+          only by our reservations team.
+        </p>
+
+        <p className="text-center text-xs text-[#596455]">
+          No WhatsApp? Call{" "}
+          <a
+            href={siteConfig.contact.phoneHref}
+            className="inline-flex items-center gap-1 text-[#103B25] font-medium underline underline-offset-4 hover:text-[#123421]"
+          >
+            <Phone className="w-3 h-3" strokeWidth={1.6} aria-hidden="true" />
+            <span>+91 84499 99991</span>
+          </a>
         </p>
 
         <p className="text-center text-xs text-[#596455]">
@@ -268,7 +255,7 @@ export function ReservationDetails({
           >
             Privacy Policy
           </Link>
-          <span className="mx-2 text-[#AAB69E]">·</span>
+          <span className="mx-2 text-[#AAB69E]">|</span>
           <Link
             href="/terms"
             onClick={onOpenLegalLink}

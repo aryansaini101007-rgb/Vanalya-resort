@@ -11,11 +11,21 @@ import {
 import { createPortal } from "react-dom";
 import { ReservationModal } from "./ReservationModal";
 import {
+  ACCOMMODATION_OPTIONS,
   DEFAULT_RESERVATION_DRAFT,
+  type AccommodationOption,
   type ReservationDraft,
   type ReservationPrefill,
   type ReservationStep,
 } from "./types";
+
+function normalizeRoomType(raw?: string): AccommodationOption {
+  if (!raw) return "Help me choose";
+  if ((ACCOMMODATION_OPTIONS as readonly string[]).includes(raw)) {
+    return raw as AccommodationOption;
+  }
+  return "Help me choose";
+}
 
 interface ReservationContextValue {
   isOpen: boolean;
@@ -47,21 +57,27 @@ export function ReservationProvider({
 
   const openReservation = useCallback((prefill?: ReservationPrefill) => {
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    if (prefill) {
-      setDraft((prev) => ({
-        ...prev,
-        ...(prefill.checkIn !== undefined ? { checkIn: prefill.checkIn } : {}),
-        ...(prefill.checkOut !== undefined
-          ? { checkOut: prefill.checkOut }
-          : {}),
-        ...(prefill.adults !== undefined && prefill.adults >= 1
-          ? { adults: prefill.adults }
-          : {}),
-        ...(prefill.children !== undefined && prefill.children >= 0
-          ? { children: prefill.children }
-          : {}),
-      }));
-    }
+
+    // Every fresh enquiry starts cleanly at Step 1 with stale guest details cleared.
+    const nextDraft: ReservationDraft = {
+      ...DEFAULT_RESERVATION_DRAFT,
+      ...(prefill?.checkIn ? { checkIn: prefill.checkIn } : {}),
+      ...(prefill?.checkOut ? { checkOut: prefill.checkOut } : {}),
+      adults:
+        prefill?.adults !== undefined && prefill.adults >= 1
+          ? prefill.adults
+          : DEFAULT_RESERVATION_DRAFT.adults,
+      children:
+        prefill?.children !== undefined && prefill.children >= 0
+          ? prefill.children
+          : 0,
+      roomType: normalizeRoomType(prefill?.roomType),
+      pickupAssistance: prefill?.pickupAssistance ?? "Not required",
+      requests: prefill?.experienceInterest?.trim() ?? "",
+    };
+
+    setDraft(nextDraft);
+    setStep(1);
     setIsOpen(true);
   }, []);
 

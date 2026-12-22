@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { BackToTopButton } from "@/components/BackToTopButton";
@@ -6,16 +7,18 @@ export interface LegalSection {
   id: string;
   number: string;
   title: string;
-  paragraphs?: string[];
+  paragraphs?: ReactNode[];
   bullets?: string[];
-  trailingParagraphs?: string[];
+  trailingParagraphs?: ReactNode[];
   includeContactBlock?: boolean;
+  customContactBlock?: ReactNode;
 }
 
 interface LegalDocumentLayoutProps {
   eyebrow: string;
   title: string;
   lastUpdated: string;
+  brandLabel?: string;
   sections: LegalSection[];
 }
 
@@ -23,6 +26,7 @@ export function LegalDocumentLayout({
   eyebrow,
   title,
   lastUpdated,
+  brandLabel,
   sections,
 }: LegalDocumentLayoutProps) {
   return (
@@ -50,7 +54,7 @@ export function LegalDocumentLayout({
             {title}
           </h1>
           <p className="text-sm text-[#354C32]">
-            {siteConfig.brand.fullName} · Last updated: {lastUpdated}
+            {brandLabel ?? siteConfig.brand.fullName} · Last updated: {lastUpdated}
           </p>
         </div>
       </header>
@@ -142,6 +146,8 @@ export function LegalDocumentLayout({
                   {text}
                 </p>
               ))}
+
+              {section.customContactBlock}
 
               {section.includeContactBlock && (
                 <address className="not-italic mt-4 border-l-2 border-[#C9B58A] pl-5 py-1 space-y-2 text-[15px] leading-relaxed text-[#172D1D]">

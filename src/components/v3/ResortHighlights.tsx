@@ -15,28 +15,28 @@ const highlightItems: HighlightItem[] = [
   {
     id: "tree",
     title: "Forest Retreat",
-    description: "A quiet escape by the forest.",
+    description: "The calm of the forest, close at hand.",
     imageSrc: "/assets/highlights/forest-retreat.png",
     imageAlt: "Miniature 3D Indian Sal tree with moss and ferns",
   },
   {
     id: "cottage",
-    title: "Comfortable Accommodation",
-    description: "Relax on a shaded veranda.",
+    title: "Thoughtful Comfort",
+    description: "Beautiful spaces where you can truly rest.",
     imageSrc: "/assets/highlights/comfortable-accommodation.png",
-    imageAlt: "Miniature 3D forest cottage with wooden verandah and warm lantern light",
+    imageAlt: "Miniature 3D forest villa with wooden verandah and warm lantern light",
   },
   {
     id: "kingfisher",
-    title: "Nature Experiences",
-    description: "Discover forest trails and birdsong.",
+    title: "Nature at Your Pace",
+    description: "From seasonal waterfall visits to gentle walks.",
     imageSrc: "/assets/highlights/nature-experiences.png",
     imageAlt: "Miniature 3D Indian Kingfisher perched on a leafy branch",
   },
   {
     id: "teacup",
-    title: "Personalized Hospitality",
-    description: "Thoughtful care throughout your stay.",
+    title: "Personal Hospitality",
+    description: "Personal care from our team, from arrival to departure.",
     imageSrc: "/assets/highlights/personalized-hospitality.png",
     imageAlt: "Miniature 3D ceramic tea cup on wooden saucer with tea leaves and flower",
   },
@@ -173,20 +173,20 @@ export function ResortHighlights() {
         inView ? "hl-anim-active" : ""
       }`}
     >
-      {/* Mobile: Vertical stack of horizontal rows | Tablet: 2-col | Desktop: 4-col */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#C8A96B]/40">
+      {/* Mobile: Clean 2x2 Grid | Desktop: 4 in one horizontal row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-6 lg:gap-0 lg:divide-x divide-[#C8A96B]/40">
         {highlightItems.map((item) => (
           <article
             key={item.id}
-            className="group py-6 sm:p-6 lg:px-7 lg:py-2 flex flex-row lg:flex-col items-center lg:items-center lg:text-center gap-5 lg:gap-4"
+            className="group lg:px-7 lg:py-2 flex flex-col items-center text-center gap-3 lg:gap-4"
           >
             <LayeredHighlightVisual item={item} />
 
             <div className="min-w-0 space-y-1.5">
-              <h4 className="font-serif text-2xl sm:text-[1.6rem] font-semibold leading-tight text-[#192B20]">
+              <h4 className="font-serif text-lg sm:text-2xl lg:text-[1.6rem] font-semibold leading-tight text-[#192B20]">
                 {item.title}
               </h4>
-              <p className="text-sm text-[#343B34] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#343B34] leading-relaxed">
                 {item.description}
               </p>
             </div>

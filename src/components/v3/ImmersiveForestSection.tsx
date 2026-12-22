@@ -72,23 +72,20 @@ export function ImmersiveForestSection() {
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-6 lg:px-10 text-center space-y-6 py-24">
         <p className="text-xs tracking-[0.24em] uppercase text-[#CEED59]">
-          Rajaji Foothills · Uttarakhand
+          RAJAJI NATIONAL PARK, UTTARAKHAND
         </p>
         <h2 className="font-serif text-[clamp(2.5rem,5.5vw,4.5rem)] font-normal tracking-tight leading-[1.06] drop-shadow-sm">
-          Far from the ordinary.
-          <br />
-          Closer to nature.
+          You Could Be Here.
         </h2>
         <p className="text-sm sm:text-base text-[#FAF6E7]/90 max-w-lg mx-auto leading-relaxed">
-          Misty mornings under tall sal trees, quiet stone courtyards, and
-          unhurried evenings beside the forest edge.
+          The forest, the waterfall, the pool and the spaces that make Vanalya feel like your own little world.
         </p>
         <div className="pt-2">
           <Link
             href="/gallery"
             className="group inline-flex items-center gap-3 rounded-full bg-[#10110E] text-[#FAF6E7] border border-[#FAF6E7]/20 pl-6 pr-2 py-2 text-sm font-medium hover:bg-[#53563B] transition-colors"
           >
-            <span>Explore the Gallery</span>
+            <span>See Vanalya in Pictures</span>
             <span className="w-8 h-8 rounded-full bg-[#CEED59] text-[#10110E] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </span>

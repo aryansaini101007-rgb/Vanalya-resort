@@ -131,7 +131,7 @@ export function Navbar() {
               className="inline-flex items-center justify-center rounded-full bg-[#10291F] text-[#F5EEDB] hover:bg-[#0B1C15] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-semibold tracking-wide transition-all duration-300 shrink-0 shadow-xs"
             >
               <span className="sm:hidden">Book</span>
-              <span className="hidden sm:inline">Book Your Stay</span>
+              <span className="hidden sm:inline">Book Your Escape</span>
             </ReservationTrigger>
           </div>
         </div>
@@ -169,9 +169,9 @@ export function Navbar() {
                   className="w-11 h-11 object-cover border border-[#10291F]/10"
                 />
                 <div>
-                  <h1 id="mobile-nav-title" className="font-serif text-xl text-[#10291F]">
+                  <p id="mobile-nav-title" className="font-serif text-xl text-[#10291F]">
                     Vanalya Resort
-                  </h1>
+                  </p>
                   <p className="text-[11px] text-[#687454] tracking-wide">
                     {siteConfig.brand.locationShort}
                   </p>
@@ -217,7 +217,7 @@ export function Navbar() {
               onBeforeOpen={closeMenu}
               className="flex w-full items-center justify-center rounded-full bg-[#10291F] text-[#F5EEDB] px-6 py-4 text-sm font-medium tracking-wide hover:bg-[#0B1C15] transition-colors"
             >
-              Book Your Stay
+              Book Your Escape
             </ReservationTrigger>
             <p className="text-xs text-[#687454]">
               {siteConfig.brand.locationShort}

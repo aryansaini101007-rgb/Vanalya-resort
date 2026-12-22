@@ -32,11 +32,11 @@ export function ReservationFlowCard({
 
   const handleContinue = () => {
     if (!draft.checkIn || !draft.checkOut) {
-      setStepOneError("Please select both check-in and check-out dates.");
+      setStepOneError("Please select check-in and check-out dates.");
       return;
     }
     if (draft.checkOut <= draft.checkIn) {
-      setStepOneError("Check-out must be at least one night after check-in.");
+      setStepOneError("Check-out must be after check-in.");
       return;
     }
     setStepOneError("");
@@ -99,7 +99,7 @@ export function ReservationFlowCard({
       >
         <div className="max-w-lg mx-auto space-y-5">
           {/* Two-Step Progress Indicator */}
-          <div className="pt-1">
+          <div className={!inline ? "pt-10 md:pt-1" : "pt-1"}>
             <ReservationProgress step={step} />
           </div>
 
@@ -134,14 +134,14 @@ export function ReservationFlowCard({
                     label="Adults"
                     value={draft.adults}
                     min={1}
-                    max={20}
+                    max={30}
                     onChange={(adults) => onUpdateDraft({ adults })}
                   />
                   <GuestCounter
                     label="Children"
                     value={draft.children}
                     min={0}
-                    max={12}
+                    max={20}
                     onChange={(children) => onUpdateDraft({ children })}
                   />
                 </div>
@@ -149,7 +149,7 @@ export function ReservationFlowCard({
                 {/* Confirmed Check-in/Check-out Timings */}
                 <p className="flex items-center justify-center gap-2 text-xs text-[#596455] pt-0.5">
                   <Clock className="w-3.5 h-3.5 text-[#103B25] shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                  <span>Check-in and check-out at 12 noon.</span>
+                  <span>Check-in and check-out: 12 noon.</span>
                 </p>
 
                 {/* Step 1 Continue Button */}
@@ -158,7 +158,7 @@ export function ReservationFlowCard({
                   onClick={handleContinue}
                   className="group w-full min-h-[54px] inline-flex items-center justify-center gap-2.5 rounded-full bg-[#103B25] text-[#FAF7EF] px-6 py-3.5 text-sm font-semibold tracking-wide hover:bg-[#123421] active:scale-[0.99] transition-all shadow-[0_10px_28px_rgba(16,59,37,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#103B25]"
                 >
-                  <span>Continue to your details</span>
+                  <span>Continue to Your Details</span>
                   <ArrowRight
                     className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                     strokeWidth={1.75}

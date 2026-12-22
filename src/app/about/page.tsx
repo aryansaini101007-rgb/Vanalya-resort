@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import { AboutJournalClient } from "@/components/about/AboutJournalClient";
 
 export const metadata: Metadata = {
-  title: "About Vanalya Resort",
+  title: {
+    absolute: "About Vanalya Farm Stay | Luxury Forest Retreat near Rajaji",
+  },
   description:
-    "Discover Vanalya Resort — a private forest retreat in Village Bukandi, Rajaji National Park, Rishikesh, Uttarakhand where luxury meets the wilderness.",
+    "Discover Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy a private waterfall, pool, forest views, warm hospitality and time for yourself.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Vanalya Resort — Where Luxury Meets the Wilderness",
+    title: "About Vanalya Farm Stay | Luxury Forest Retreat near Rajaji",
     description:
-      "A private forest retreat where mornings begin with birdsong, time moves a little slower, and nature feels close again.",
+      "Discover Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy a private waterfall, pool, forest views, warm hospitality and time for yourself.",
     images: [
       {
         url: "/assets/images/resort/vanalya-resort-dusk-clearing-aerial.webp",
         width: 1920,
         height: 1440,
-        alt: "Aerial dusk view of Vanalya Resort glowing inside a forested clearing",
+        alt: "Aerial dusk view of Vanalya Farm Stay glowing inside a forested clearing",
       },
     ],
   },

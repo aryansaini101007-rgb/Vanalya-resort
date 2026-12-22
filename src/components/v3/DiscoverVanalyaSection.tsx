@@ -17,39 +17,39 @@ interface EditorialHighlight {
 const editorialHighlights: EditorialHighlight[] = [
   {
     id: "note-1",
-    chapter: "Setting",
-    headline: "A peaceful forest escape",
-    body: "Set in Village Bukandi, 1.5 km from Vindhya Wasini Temple, surrounded by the quiet foothills of Rajaji National Park.",
+    chapter: "SETTING",
+    headline: "In the Rajaji Foothills",
+    body: "Find us in Village Bukandi, near Rishikesh and Vindhya Wasini Temple.",
   },
   {
     id: "note-2",
-    chapter: "Nature",
-    headline: "Waking close to wilderness",
-    body: "Mornings begin with birdsong, mist drifting along the ridge, and fresh air moving beneath the canopy.",
+    chapter: "NATURE",
+    headline: "Wake to Birdsong",
+    body: "Begin the day with green views, fresh air and the sound of the forest.",
   },
   {
     id: "note-3",
-    chapter: "Privacy",
-    headline: "Space to slow down",
-    body: "Quiet cottages, shaded timber verandas, and open lawns designed for unhurried mornings and restful afternoons.",
+    chapter: "PRIVACY",
+    headline: "Time of Your Own",
+    body: "Read on the verandah, enjoy a slow afternoon or share a quiet moment.",
   },
   {
     id: "note-4",
-    chapter: "Hospitality",
-    headline: "Warm, personal care",
-    body: "Every stay enquiry is handled directly by the Vanalya Resort team for calm, thoughtful arrival planning.",
+    chapter: "HOSPITALITY",
+    headline: "A Warm Welcome",
+    body: "Tell us what matters to you, from a family holiday to a special occasion.",
   },
   {
     id: "note-5",
-    chapter: "Outdoors",
-    headline: "Trails & open skies",
-    body: "Explore natural woodland paths, quiet courtyard waters, and evening stillness away from city noise.",
+    chapter: "WATERFALL",
+    headline: "The Seasonal Waterfall",
+    body: "When access is open, pause beside the falling water and take in the forest around you.",
   },
   {
     id: "note-6",
-    chapter: "Timings",
-    headline: "Unhurried arrival",
-    body: "Standard check-in and check-out are at 12:00 PM (Noon). Contact our team in advance for special arrival needs.",
+    chapter: "ARRIVAL",
+    headline: "Plan Your Arrival",
+    body: "Ask us about directions, travel arrangements and arrival timings.",
   },
 ];
 
@@ -118,7 +118,7 @@ export function DiscoverVanalyaSection() {
             Discover Vanalya
           </p>
           <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.75rem)] font-normal tracking-tight leading-[1.06] text-[#10110E]">
-            Where the wilderness feels like home.
+            Luxury Feels Different Here
           </h2>
         </div>
 
@@ -170,7 +170,7 @@ export function DiscoverVanalyaSection() {
 
               <div className="pt-4 border-t border-[#10110E]/15 flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-[#10110E]/80">
-                  Vanalya Resort · Rishikesh
+                  VANALYA RESORT · RAJAJI
                 </p>
                 <p className="text-[11px] text-[#10110E]/70 tabular-nums">
                   {noteIdx + 1} / {totalNotes}
@@ -214,9 +214,8 @@ export function DiscoverVanalyaSection() {
         {/* Centered Editorial Copy & Pill CTA */}
         <div className="max-w-xl mx-auto text-center mt-10 lg:mt-12 space-y-7">
           <p className="text-sm sm:text-base text-[#53563B] leading-relaxed">
-            More than a place to stay—Vanalya invites you to wake to morning
-            mist, walk shaded foothill trails, and spend quiet evenings
-            surrounded by nature.
+            In the forested foothills of Rajaji National Park near Rishikesh,
+            take time to swim, wander, read or do nothing at all.
           </p>
 
           <div>
@@ -224,7 +223,7 @@ export function DiscoverVanalyaSection() {
               href="/about"
               className="group inline-flex items-center gap-3 rounded-full bg-[#10110E] text-[#FAF6E7] pl-6 pr-2 py-2 text-sm font-medium tracking-wide hover:bg-[#53563B] transition-colors"
             >
-              <span>Explore Vanalya</span>
+              <span>Discover Vanalya</span>
               <span className="w-8 h-8 rounded-full bg-[#CEED59] text-[#10110E] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </span>
