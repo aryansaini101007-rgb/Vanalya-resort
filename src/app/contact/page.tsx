@@ -3,17 +3,18 @@ import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { buildFooterWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Contact & Reservations | Vanalya Farm Stay, Rajaji",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/contact",
+  title: "Contact & Reservations | Vanalya Farm Stay, Rajaji",
   description:
     "Contact Vanalya Farm Stay near Rajaji National Park for room availability, tariffs, experiences, directions and arrival assistance. Call or WhatsApp.",
-  alternates: { canonical: "/contact" },
-};
+  imagePath: "/assets/images/resort/vanalya-stone-walkway-grounds.webp",
+  imageAlt: "Stone pathway and forest grounds at Vanalya Farm Stay",
+});
 
 export default function ContactPage() {
   return (

@@ -3,17 +3,18 @@ import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { buildDirectionsWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "How to Reach Vanalya Farm Stay | Rajaji National Park",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/location",
+  title: "How to Reach Vanalya Farm Stay | Rajaji National Park",
   description:
     "Find Vanalya Farm Stay in Village Bukandi near Rajaji National Park, Rishikesh. Get directions, travel options and forest arrival assistance.",
-  alternates: { canonical: "/location" },
-};
+  imagePath: "/assets/images/resort/vanalya-shiwalik-hills-daylight.webp",
+  imageAlt: "Forested Shiwalik hills in daylight near Vanalya Farm Stay",
+});
 
 const travelCards = [
   {

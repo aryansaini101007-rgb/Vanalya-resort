@@ -114,7 +114,7 @@ export function HeroVideoSection() {
 
   return (
     <section
-      aria-label="Vanalya Resort Hero"
+      aria-label="Vanalya Farm Stay Hero"
       className="relative text-[#103D29] lg:text-[#F5EEDB] overflow-hidden pt-20 lg:pt-0 lg:min-h-dvh lg:flex lg:flex-col lg:justify-between bg-[radial-gradient(ellipse_at_50%_25%,#FAF9ED_0%,transparent_65%),linear-gradient(180deg,#F5F6E8_0%,#E9EED9_45%,#D8E4C5_100%)] lg:bg-none lg:bg-[#0B1C15]"
     >
       <MobileForestEngraving />
@@ -191,7 +191,7 @@ export function HeroVideoSection() {
           data-hero-animate
           className="mt-4 lg:mt-5 font-serif italic text-lg sm:text-xl lg:text-[1.6rem] text-[#234532] lg:text-[#F5EEDB]/92 lg:drop-shadow-xs max-w-2xl"
         >
-          A private waterfall, a pool, forest views and the freedom to slow down.
+          Seasonal waterfall access, a pool, forest views and the freedom to slow down.
         </p>
 
         <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center gap-4">

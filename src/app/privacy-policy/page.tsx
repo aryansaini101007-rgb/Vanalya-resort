@@ -3,16 +3,17 @@ import {
   LegalDocumentLayout,
   type LegalSection,
 } from "@/components/LegalDocumentLayout";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Privacy Policy | Vanalya Farm Stay",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/privacy-policy",
+  title: "Privacy Policy | Vanalya Farm Stay",
   description:
     "Learn how Vanalya Farm Stay handles personal information, WhatsApp reservation enquiries, website data and privacy requests.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  imagePath: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
+  imageAlt: "Aerial view of Vanalya Farm Stay in the Rajaji foothills",
+});
 
 const privacySections: LegalSection[] = [
   {

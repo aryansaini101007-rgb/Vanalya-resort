@@ -25,8 +25,13 @@ export const GENERAL_WHATSAPP_ENQUIRY_MESSAGE = [
   "Thank you!",
 ].join("\n");
 
-export const FOOTER_WHATSAPP_MESSAGE =
-  "Hello Team Vanalya! 🌿\nI would love to plan a relaxing escape amidst the wilderness of Rajaji National Park. Could you please share your accommodation options, availability, tariffs, inclusions and curated experiences? Looking forward to discovering Vanalya!";
+export const FOOTER_WHATSAPP_MESSAGE = [
+  "Hello Team Vanalya! \u{1F33F}",
+  "",
+  "I came across your beautiful forest retreat in Rajaji National Park and would love to know more about your accommodation, availability, tariffs and experiences.",
+  "",
+  "Could you please assist me?",
+].join("\n");
 
 export const DIRECTIONS_WHATSAPP_MESSAGE =
   "Hello Vanalya Farm Stay! I’m planning a visit. Could you please share your exact Google Maps location, the recommended arrival route and available pickup options? Thank you!";

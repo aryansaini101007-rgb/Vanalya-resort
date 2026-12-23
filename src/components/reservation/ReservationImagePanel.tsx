@@ -30,7 +30,7 @@ export function ReservationImagePanel({
     <div className="relative hidden md:flex md:flex-col md:justify-between w-full h-full min-h-[560px] overflow-hidden bg-[#103B25] p-8 lg:p-10 text-[#FAF7EF]">
       <Image
         src="/assets/images/resort/vanalya-cottage-exterior-front.webp"
-        alt="Forest cottage exterior and shaded timber veranda at Vanalya Resort"
+        alt="Forest cottage exterior and shaded timber veranda at Vanalya Farm Stay"
         fill
         priority
         sizes="(max-width: 1280px) 42vw, 540px"
@@ -46,7 +46,7 @@ export function ReservationImagePanel({
       <div className="relative z-10">
         <Image
           src={siteConfig.brand.logoLightTransparent}
-          alt="Vanalya Resort official emblem"
+          alt="Vanalya Farm Stay official emblem"
           width={150}
           height={78}
           className="h-14 lg:h-16 w-auto object-contain drop-shadow-sm"

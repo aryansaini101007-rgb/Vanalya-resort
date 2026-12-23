@@ -1,5 +1,5 @@
 /**
- * Central content & asset configuration for Vanalya Resort.
+ * Central content & asset configuration for Vanalya Farm Stay.
  * All photography, video, botanical artwork, and copy can be updated here independently.
  */
 
@@ -18,6 +18,12 @@ export interface AccommodationItem {
   summary: string;
   description: string;
   features: string[];
+  specs?: {
+    carpetArea: string;
+    superArea: string;
+    bed: string;
+    maxGuests: string;
+  };
   image: MediaAsset;
 }
 
@@ -107,19 +113,19 @@ export const atlasIllustrations = {
 export const mediaAssets = {
   hero: {
     src: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
-    alt: "Aerial view of Vanalya Resort nestled in the green forest foothills with misty Shiwalik hills in the background",
+    alt: "Aerial view of Vanalya Farm Stay nestled in the green forest foothills with misty Shiwalik hills in the background",
     caption: "Sanctuary at first light",
     isTemporary: false,
   },
   intro: {
     src: "/assets/images/resort/vanalya-stone-walkway-grounds.webp",
-    alt: "Hand-built stone terraced walkway bordered by palms and forest greenery at Vanalya Resort",
+    alt: "Hand-built stone terraced walkway bordered by palms and forest greenery at Vanalya Farm Stay",
     caption: "Stone pathways across the resort grounds",
     isTemporary: false,
   },
   cinematic: {
     src: "/assets/images/resort/vanalya-resort-twilight-aerial.webp",
-    alt: "Twilight aerial view of Vanalya Resort illuminated warmly amid the surrounding forest canopy",
+    alt: "Twilight aerial view of Vanalya Farm Stay illuminated warmly amid the surrounding forest canopy",
     caption: "Dusk over the Shiwalik ridge",
     isTemporary: false,
   },
@@ -130,7 +136,7 @@ export const accommodations: AccommodationItem[] = [
     id: "canopy-villas",
     slug: "canopy-villas",
     title: "The Canopy Villas",
-    category: "PRIVATE FOREST VILLAS",
+    category: "PRIVATE FOREST 1BHK VILLA",
     summary:
       "Spend slow mornings on your verandah, enjoy the forest air and retreat to the warm comfort of your own villa.",
     description:
@@ -141,6 +147,12 @@ export const accommodations: AccommodationItem[] = [
       "Teak furnishings and linen",
       "Butler service on request",
     ],
+    specs: {
+      carpetArea: "384 sq. ft. carpet area",
+      superArea: "576 sq. ft. super area",
+      bed: "King-size bed",
+      maxGuests: "2 adults and 2 children",
+    },
     image: {
       src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
       alt: "Forest villa with a timber verandah at Vanalya Farm Stay",
@@ -152,20 +164,26 @@ export const accommodations: AccommodationItem[] = [
     id: "riverstone-pavilions",
     slug: "riverstone-pavilions",
     title: "Riverstone Pavilions",
-    category: "GARDEN SUITES",
+    category: "PRIVATE GARDEN 1BHK VILLA",
     summary:
-      "Wake in a quiet garden setting. Cool stone textures and shaded seating make these suites a lovely retreat after a day outdoors.",
+      "Wake in a quiet garden setting. Cool stone textures and shaded seating make this 1BHK villa a lovely retreat after a day outdoors.",
     description:
-      "Wake in a quiet garden setting. Cool stone textures and shaded seating make these suites a lovely retreat after a day outdoors.",
+      "Wake in a quiet garden setting. Cool stone textures and shaded seating make this 1BHK villa a lovely retreat after a day outdoors.",
     features: [
       "Hand-carved stone soaking bath",
       "Private courtyard seating",
       "Natural airflow and forest views",
       "Selection of herbal teas",
     ],
+    specs: {
+      carpetArea: "384 sq. ft. carpet area",
+      superArea: "576 sq. ft. super area",
+      bed: "King-size bed",
+      maxGuests: "2 adults and 2 children",
+    },
     image: {
       src: "/assets/images/resort/vanalya-cottage-exterior-side.webp",
-      alt: "Garden suites with shaded verandahs at Vanalya Farm Stay",
+      alt: "Garden 1BHK villa with shaded verandah at Vanalya Farm Stay",
       caption: "Riverstone Garden Verandahs",
       isTemporary: false,
     },
@@ -194,7 +212,7 @@ export const stayCards: StayCardItem[] = [
     href: "/gallery",
     image: {
       src: "/assets/images/resort/vanalya-wooden-veranda-chairs.webp",
-      alt: "Sunlit timber verandah with woven rattan chairs facing the surrounding forest at Vanalya Resort",
+      alt: "Sunlit timber verandah with woven rattan chairs facing the surrounding forest at Vanalya Farm Stay",
       caption: "Shaded timber verandah",
       isTemporary: false,
     },
@@ -206,7 +224,7 @@ export const stayCards: StayCardItem[] = [
     href: "/gallery",
     image: {
       src: "/assets/images/resort/vanalya-thatched-pavilion-seating.webp",
-      alt: "Open-air thatched courtyard seating with woven rattan chairs and timber table at Vanalya Resort",
+      alt: "Open-air thatched courtyard seating with woven rattan chairs and timber table at Vanalya Farm Stay",
       caption: "Open-air courtyard seating",
       isTemporary: false,
     },
@@ -218,7 +236,7 @@ export const stayCards: StayCardItem[] = [
     href: "/experiences",
     image: {
       src: "/assets/images/resort/vanalya-pool-pavilion-ridge.webp",
-      alt: "Plunge pool and thatched pavilion overlooking the misty green forest ridge at Vanalya Resort",
+      alt: "Plunge pool and thatched pavilion overlooking the misty green forest ridge at Vanalya Farm Stay",
       caption: "Plunge pavilion overlooking the hills",
       isTemporary: false,
     },
@@ -228,7 +246,7 @@ export const stayCards: StayCardItem[] = [
 export const wildernessMarkers: WildernessMarker[] = [
   {
     id: "marker-vanalya",
-    title: "Vanalya Resort",
+    title: "Vanalya Farm Stay",
     subtitle: "Private Forest Sanctuary",
     description:
       "Set quietly along the forested edge bordering Rajaji National Park in Uttarakhand, designed for stillness and privacy.",
@@ -290,7 +308,7 @@ export const wildernessMarkers: WildernessMarker[] = [
     yPercent: 70,
     image: {
       src: "/assets/images/resort/vanalya-forest-dining-spread.webp",
-      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Resort",
+      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Farm Stay",
       caption: "Seasonal dining at Vanalya",
       isTemporary: false,
     },
@@ -331,7 +349,7 @@ export const experienceRows: ExperienceRowItem[] = [
       "Early-morning naturalist walks and birdwatching along the quiet edges bordering Rajaji National Park.",
     image: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
-      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Resort",
+      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Farm Stay",
       caption: "Woodland stream & trail",
       isTemporary: false,
     },
@@ -344,7 +362,7 @@ export const experienceRows: ExperienceRowItem[] = [
       "As twilight settles over the Shiwalik foothills, cool plunge waters mirror the evening sky beside lantern-lit decks.",
     image: {
       src: "/assets/images/resort/vanalya-pool-pavilion-ridge.webp",
-      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Resort",
+      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Farm Stay",
       caption: "Poolside overlooking the ridge",
       isTemporary: false,
     },
@@ -381,7 +399,7 @@ export const stepInsideSpaces: StepInsideSpace[] = [
     caption: "Minimalist twilight plunge overlooking the forested valley.",
     image: {
       src: "/assets/images/resort/vanalya-pool-pavilion-ridge.webp",
-      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Resort",
+      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Farm Stay",
       caption: "Poolside pavilion",
       isTemporary: false,
     },
@@ -403,7 +421,7 @@ export const stepInsideSpaces: StepInsideSpace[] = [
     caption: "Misty sal trails and undisturbed foothills of Uttarakhand.",
     image: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
-      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Resort",
+      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Farm Stay",
       caption: "Woodland stream surroundings",
       isTemporary: false,
     },
@@ -419,7 +437,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "faq-location",
-    question: "Where is Vanalya Resort located?",
+    question: "Where is Vanalya Farm Stay located?",
     answer:
       "Vanalya is a private forest retreat bordering Rajaji National Park in Uttarakhand, India. Exact gate directions and arrival coordinates are shared upon confirmed reservation to preserve guest privacy.",
   },
@@ -465,7 +483,7 @@ export const momentsRowOne: MomentCard[] = [
     tag: "Dining",
     image: {
       src: "/assets/images/resort/vanalya-forest-dining-spread.webp",
-      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Resort",
+      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Farm Stay",
       caption: "Forest dining",
       isTemporary: false,
     },
@@ -513,7 +531,7 @@ export const momentsRowTwo: MomentCard[] = [
     tag: "Wilderness",
     image: {
       src: "/assets/images/resort/vanalya-forest-stone-path.webp",
-      alt: "Shaded stone pathway winding through tall forest trees at Vanalya Resort",
+      alt: "Shaded stone pathway winding through tall forest trees at Vanalya Farm Stay",
       caption: "Forest pathway",
       isTemporary: false,
     },
@@ -570,7 +588,7 @@ export const experiences: ExperienceItem[] = [
     illustrationAlt: "Botanical ink illustration of an Indian Sal tree branch",
     image: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
-      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Resort",
+      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Farm Stay",
       caption: "Woodland stream & botanical trail",
       isTemporary: false,
     },
@@ -588,7 +606,7 @@ export const experiences: ExperienceItem[] = [
     illustrationAlt: "Ink and watercolor illustration of a brass forest lantern with ferns",
     image: {
       src: "/assets/images/resort/vanalya-forest-dining-spread.webp",
-      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Resort",
+      alt: "Freshly prepared regional dishes, rotis, chutneys, and salad served on a warm timber table at Vanalya Farm Stay",
       caption: "Evening table in the clearing",
       isTemporary: false,
     },
@@ -606,7 +624,7 @@ export const experiences: ExperienceItem[] = [
     illustrationAlt: "Natural-history illustration of a Chital spotted deer in forest grass",
     image: {
       src: "/assets/images/resort/vanalya-pool-pavilion-ridge.webp",
-      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Resort",
+      alt: "Outdoor plunge pool and thatched pavilion overlooking the misty green hills at Vanalya Farm Stay",
       caption: "Poolside stillness",
       isTemporary: false,
     },
@@ -628,7 +646,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-forest-canopy-overhead.webp",
-      alt: "Overhead aerial view of Vanalya Resort clearing surrounded by dense green sal forest canopy",
+      alt: "Overhead aerial view of Vanalya Farm Stay clearing surrounded by dense green sal forest canopy",
       caption: "Forest canopy from above",
       isTemporary: false,
     },
@@ -692,7 +710,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-resort-dusk-clearing-aerial.webp",
-      alt: "Dusk aerial view of Vanalya Resort buildings illuminated in the forested clearing",
+      alt: "Dusk aerial view of Vanalya Farm Stay buildings illuminated in the forested clearing",
       caption: "Resort clearing at dusk",
       isTemporary: false,
     },
@@ -704,7 +722,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-terraced-estate-aerial.webp",
-      alt: "Top-down aerial view of Vanalya Resort terraced hillside surrounded by woodland",
+      alt: "Top-down aerial view of Vanalya Farm Stay terraced hillside surrounded by woodland",
       caption: "Terraced estate clearing",
       isTemporary: false,
     },
@@ -1318,7 +1336,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
-      alt: "Front view of a Vanalya Resort cottage with timber veranda columns and garden lawn",
+      alt: "Front view of a Vanalya Farm Stay cottage with timber veranda columns and garden lawn",
       caption: "Cottage front elevation",
       isTemporary: false,
     },
@@ -1378,8 +1396,8 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-branded-robe-detail.webp",
-      alt: "Close-up of a crisp white Vanalya Resort bathrobe on a wooden hanger",
-      caption: "Vanalya Resort bathrobe",
+      alt: "Close-up of a crisp white Vanalya Farm Stay bathrobe on a wooden hanger",
+      caption: "Vanalya Farm Stay bathrobe",
       isTemporary: false,
     },
   },
@@ -1438,7 +1456,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "portrait",
     image: {
       src: "/assets/images/resort/vanalya-forest-stone-path.webp",
-      alt: "Shaded stone pathway winding through tall forest trees at Vanalya Resort",
+      alt: "Shaded stone pathway winding through tall forest trees at Vanalya Farm Stay",
       caption: "Forest stone pathway",
       isTemporary: false,
     },
@@ -1462,7 +1480,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-woodland-slope-trees.webp",
-      alt: "Dappled sunlight across the quiet woodland slope surrounding Vanalya Resort",
+      alt: "Dappled sunlight across the quiet woodland slope surrounding Vanalya Farm Stay",
       caption: "Dappled woodland slope",
       isTemporary: false,
     },
@@ -1474,7 +1492,7 @@ export const galleryItems: GalleryItem[] = [
     aspect: "landscape",
     image: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
-      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Resort",
+      alt: "Lush green woodland and shallow forest stream in the foothills at Vanalya Farm Stay",
       caption: "Woodland stream trail",
       isTemporary: false,
     },
@@ -1548,5 +1566,5 @@ export const locationDetails = {
     },
   ],
   coordinatesNote:
-    "Exact arrival directions are shared directly by Vanalya Resort management via WhatsApp or telephone prior to your arrival.",
+    "Exact arrival directions are shared directly by Vanalya Farm Stay management via WhatsApp or telephone prior to your arrival.",
 };

@@ -1,5 +1,5 @@
 /**
- * Single source of truth for Vanalya Resort business & contact information.
+ * Single source of truth for Vanalya Farm Stay business & contact information.
  * Only owner-confirmed information is published. Unavailable fields (such as
  * official email or Google Maps coordinates) are intentionally omitted until confirmed.
  */
@@ -17,20 +17,20 @@ const liveEmail = process.env.NEXT_PUBLIC_BOOKING_EMAIL?.trim() || "";
 export const siteConfig = {
   brand: {
     name: "Vanalya",
-    fullName: "Vanalya Resort",
+    fullName: "Vanalya Farm Stay",
     tagline: "Find your place in the forest.",
     subTagline: "A private forest retreat in Uttarakhand.",
     locationShort: "Rajaji National Park, Rishikesh",
     locationFull:
-      "1.5 km from Vindhya Wasini Temple, Village Bukandi, Rajaji National Park, Rishikesh, Uttarakhand – 246121, India",
+      "Village Bukandi, Rishikesh, Uttarakhand – 246121, India",
     logoPath: "/assets/brand/vanalya-logo.jpg",
     logoDarkTransparent: "/assets/brand/vanalya-logo-dark.png",
     logoLightTransparent: "/assets/brand/vanalya-logo-light.png",
   },
   address: {
-    landmark: "1.5 km from Vindhya Wasini Temple",
+    landmark: "",
     village: "Village Bukandi",
-    locality: "Rajaji National Park",
+    locality: "Rishikesh",
     city: "Rishikesh",
     region: "Uttarakhand",
     postalCode: "246121",
@@ -41,11 +41,8 @@ export const siteConfig = {
       "Uttarakhand – 246121, India",
     ],
     fullLines: [
-      "1.5 km from Vindhya Wasini Temple",
-      "Village Bukandi",
-      "Rajaji National Park",
-      "Rishikesh, Uttarakhand – 246121",
-      "India",
+      "Village Bukandi, Rishikesh",
+      "Uttarakhand – 246121, India",
     ],
   },
   timings: {

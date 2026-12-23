@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 import { ReservationInlineHost } from "@/components/reservation/ReservationInlineHost";
 
-export const metadata: Metadata = {
-  title: "Reservations",
+export const metadata: Metadata = buildPageMetadata({
+  path: "/reservations",
+  title: "Reservations | Vanalya Farm Stay",
   description:
-    "Request a stay at Vanalya Resort in Village Bukandi, Rajaji National Park, Rishikesh, Uttarakhand.",
-  alternates: { canonical: "/reservations" },
-};
+    "Request availability at Vanalya Farm Stay near Rajaji National Park. Share dates, guest count and stay preferences with our reservations team on WhatsApp.",
+  imagePath: "/assets/images/resort/vanalya-cottage-exterior-side.webp",
+  imageAlt: "Side view of the 1BHK villas at Vanalya Farm Stay",
+});
 
 export default function ReservationsPage() {
   return (

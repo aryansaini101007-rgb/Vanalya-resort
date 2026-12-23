@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { buildPageMetadata } from "@/lib/seo";
 import { galleryPageItems } from "@/config/galleryData";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Vanalya Farm Stay Photo Gallery | Rajaji National Park",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/gallery",
+  title: "Vanalya Farm Stay Photo Gallery | Rajaji National Park",
   description:
-    "Explore Vanalya Farm Stay in pictures: private waterfall, forest villas and suites, pool, scenic grounds and dining near Rajaji National Park.",
-  alternates: { canonical: "/gallery" },
-};
+    "Explore Vanalya Farm Stay in pictures: seasonal waterfall access, forest accommodation, pool, scenic grounds and dining near Rajaji National Park.",
+  imagePath: "/assets/images/resort/vanalya-pool-misty-hills-view.webp",
+  imageAlt: "Outdoor pool overlooking forested hills at Vanalya Farm Stay",
+});
 
 export default function GalleryPage() {
   return (
@@ -18,7 +19,7 @@ export default function GalleryPage() {
       <PageHeader
         eyebrow="PHOTO GALLERY · RAJAJI NATIONAL PARK"
         title="A Glimpse of Life at Vanalya"
-        subtitle="Take a closer look at our private waterfall, forest stays, poolside views and dining in nature."
+        subtitle="Take a closer look at our seasonal waterfall access, forest stays, poolside views and dining in nature."
       />
 
       <section className="pt-8 pb-16 lg:pt-12 lg:pb-24">

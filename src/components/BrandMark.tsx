@@ -16,11 +16,11 @@ export function BrandMark({ tone = "dark", className = "" }: BrandMarkProps) {
     <Link
       href="/"
       className={`group inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
-      aria-label="Vanalya Resort — Return to homepage"
+      aria-label="Vanalya Farm Stay — Return to homepage"
     >
       <Image
         src={src}
-        alt="Vanalya Resort"
+        alt="Vanalya Farm Stay"
         width={171}
         height={159}
         priority

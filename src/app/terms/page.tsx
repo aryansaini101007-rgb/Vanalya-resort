@@ -4,16 +4,17 @@ import {
   LegalDocumentLayout,
   type LegalSection,
 } from "@/components/LegalDocumentLayout";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Terms & Conditions | Vanalya Farm Stay",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/terms",
+  title: "Terms & Conditions | Vanalya Farm Stay",
   description:
     "Read Vanalya Farm Stay’s reservation, payment, cancellation, check-in and guest guidelines before booking your forest retreat.",
-  alternates: { canonical: "/terms" },
-};
+  imagePath: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
+  imageAlt: "Aerial view of Vanalya Farm Stay in the Rajaji foothills",
+});
 
 const termsSections: LegalSection[] = [
   {

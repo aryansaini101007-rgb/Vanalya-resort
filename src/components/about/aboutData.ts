@@ -27,17 +27,17 @@ export interface AboutExperienceItem {
 export const aboutMedia = {
   heroAerial: {
     src: "/assets/images/resort/vanalya-resort-dusk-clearing-aerial.webp",
-    alt: "Aerial dusk view of Vanalya Resort glowing warmly inside a forested clearing in Uttarakhand",
+    alt: "Aerial dusk view of Vanalya Farm Stay glowing warmly inside a forested clearing in Uttarakhand",
     caption: "Evening light over the clearing",
   },
   storyLandscape: {
     src: "/assets/images/resort/vanalya-shiwalik-golden-hour.webp",
-    alt: "Golden hour mist drifting over the forested Shiwalik hills surrounding Vanalya Resort",
+    alt: "Golden hour mist drifting over the forested Shiwalik hills surrounding Vanalya Farm Stay",
     caption: "First light along the Shiwalik ridge",
   },
   storyPortrait: {
     src: "/assets/images/resort/vanalya-veranda-reading-portrait.webp",
-    alt: "Guest reading peacefully in a robe on the shaded timber veranda at Vanalya Resort",
+    alt: "Guest reading peacefully in a robe on the shaded timber veranda at Vanalya Farm Stay",
     caption: "Unhurried mornings on the veranda",
   },
   forestBackdrop: {
@@ -84,7 +84,7 @@ export const luxuryGalleryItems: LuxuryGalleryItem[] = [
     caption: "A refreshing swim among the hills.",
     photo: {
       src: "/assets/images/resort/vanalya-pool-misty-hills-view.webp",
-      alt: "Outdoor swimming pool at Vanalya Resort overlooking misty green forested hills",
+      alt: "Outdoor swimming pool at Vanalya Farm Stay overlooking misty green forested hills",
       caption: "A refreshing swim among the hills.",
     },
   },
@@ -104,7 +104,7 @@ export const luxuryGalleryItems: LuxuryGalleryItem[] = [
     caption: "Small comforts, thoughtfully chosen.",
     photo: {
       src: "/assets/images/resort/vanalya-suite-tea-kettle.webp",
-      alt: "Warm in-room tea kettle setup inside a cottage suite at Vanalya Resort",
+      alt: "Warm in-room tea kettle setup inside a 1BHK villa at Vanalya Farm Stay",
       caption: "Small comforts, thoughtfully chosen.",
     },
   },
@@ -118,24 +118,24 @@ export const aboutExperiences: AboutExperienceItem[] = [
     caption: "The Forest Wakes",
     photo: {
       src: "/assets/images/resort/vanalya-forest-woodland-stream.webp",
-      alt: "Clear woodland stream winding through lush forest greenery near Vanalya Resort",
+      alt: "Clear woodland stream winding through lush forest greenery near Vanalya Farm Stay",
       caption: "The Forest Wakes",
     },
   },
   {
     number: "02",
     title: "Comfort in Nature",
-    description: "Retreat to your own villa or garden suite.",
+    description: "Retreat to your own private 1BHK villa.",
     caption: "A Place of Your Own",
     photo: {
       src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
-      alt: "Front exterior of a forest cottage at Vanalya Resort with warm timber veranda",
+      alt: "Front exterior of a forest cottage at Vanalya Farm Stay with warm timber veranda",
       caption: "A Place of Your Own",
     },
   },
   {
     number: "03",
-    title: "Our Private Waterfall",
+    title: "Seasonal Waterfall Access",
     description: "Take a quiet moment by the falling water.",
     caption: "By the Waterfall",
     photo: {
@@ -151,7 +151,7 @@ export const aboutExperiences: AboutExperienceItem[] = [
     caption: "A Quiet Moment",
     photo: {
       src: "/assets/images/resort/vanalya-lawn-yoga-morning.webp",
-      alt: "Open green lawn at Vanalya Resort set for quiet morning yoga and reflection",
+      alt: "Open green lawn at Vanalya Farm Stay set for quiet morning yoga and reflection",
       caption: "A Quiet Moment",
     },
   },
@@ -162,7 +162,7 @@ export const aboutExperiences: AboutExperienceItem[] = [
     caption: "The Forest Approach",
     photo: {
       src: "/assets/images/resort/vanalya-forest-rock-clearing.webp",
-      alt: "Natural rocky clearing and raw woodland terrain surrounding Vanalya Resort",
+      alt: "Natural rocky clearing and raw woodland terrain surrounding Vanalya Farm Stay",
       caption: "The Forest Approach",
     },
   },
