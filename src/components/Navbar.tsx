@@ -163,14 +163,14 @@ export function Navbar() {
               <div className="flex items-center gap-3">
                 <Image
                   src={siteConfig.brand.logoPath}
-                  alt="Vanalya Resort logo"
+                  alt="Vanalya Farm Stay logo"
                   width={44}
                   height={44}
                   className="w-11 h-11 object-cover border border-[#10291F]/10"
                 />
                 <div>
                   <p id="mobile-nav-title" className="font-serif text-xl text-[#10291F]">
-                    Vanalya Resort
+                    Vanalya Farm Stay
                   </p>
                   <p className="text-[11px] text-[#687454] tracking-wide">
                     {siteConfig.brand.locationShort}

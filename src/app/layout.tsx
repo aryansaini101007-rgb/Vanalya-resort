@@ -33,18 +33,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.deployment.siteUrl),
   title: {
-    default: "Vanalya Resort — Private Forest Retreat in Rajaji National Park, Uttarakhand",
-    template: "%s | Vanalya Resort",
+    default: "Vanalya Farm Stay | Luxury Resort near Rajaji National Park",
+    template: "%s | Vanalya Farm Stay",
   },
   description:
-    "Discover Vanalya, a private forest resort nestled beside Rajaji National Park in Uttarakhand, India. Quiet timber-and-stone villas, guided nature walks, and unhurried hospitality.",
-  keywords: [
-    "Vanalya Resort",
-    "forest resort in Uttarakhand",
-    "private forest retreat",
-    "Rajaji National Park accommodation",
-    "luxury nature stay Uttarakhand",
-  ],
+    "Escape to Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy premium forest accommodation, a pool, forest views and seasonal waterfall access.",
   alternates: {
     canonical: "/",
   },
@@ -62,23 +55,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: siteConfig.brand.fullName,
-    title: "Vanalya Resort — A Slower Kind of Stay",
+    title: "Vanalya Farm Stay | Luxury Resort near Rajaji National Park",
     description:
-      "A private forest retreat bordering Rajaji National Park, Uttarakhand, India.",
+      "Escape to Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy premium forest accommodation, a pool, forest views and seasonal waterfall access.",
     images: [
       {
         url: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
         width: 1920,
         height: 1440,
-        alt: "Aerial view of Vanalya Resort nestled in the green forest foothills",
+        alt: "Aerial view of Vanalya Farm Stay nestled in the green forest foothills",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vanalya Resort — Private Forest Retreat",
+    title: "Vanalya Farm Stay | Luxury Resort near Rajaji National Park",
     description:
-      "Discover a private forest retreat in the heart of Uttarakhand.",
+      "Escape to Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy premium forest accommodation, a pool, forest views and seasonal waterfall access.",
     images: ["/assets/images/resort/vanalya-resort-aerial-hills.webp"],
   },
 };
@@ -93,7 +86,7 @@ export default function RootLayout({
     "@type": "LodgingBusiness",
     name: siteConfig.brand.fullName,
     description:
-      "Private forest retreat bordering Rajaji National Park in Rishikesh, Uttarakhand, India.",
+      "Forest retreat near Rajaji National Park in Rishikesh, Uttarakhand, India.",
     url: siteConfig.deployment.siteUrl,
     image: `${siteConfig.deployment.siteUrl}/assets/images/resort/vanalya-resort-aerial-hills.webp`,
     telephone: `+${siteConfig.contact.whatsappNumber}`,
@@ -101,8 +94,8 @@ export default function RootLayout({
     checkoutTime: siteConfig.timings.checkOutIso,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${siteConfig.address.landmark}, ${siteConfig.address.village}`,
-      addressLocality: `${siteConfig.address.locality}, ${siteConfig.address.city}`,
+      streetAddress: siteConfig.address.village,
+      addressLocality: siteConfig.address.city,
       addressRegion: siteConfig.address.region,
       postalCode: siteConfig.address.postalCode,
       addressCountry: siteConfig.address.countryCode,
@@ -112,9 +105,16 @@ export default function RootLayout({
       : {}),
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.brand.fullName,
+    url: siteConfig.deployment.siteUrl,
+  };
+
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-ivory text-charcoal selection:bg-forest selection:text-ivory">
@@ -128,6 +128,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
 
         <SmoothScrollProvider>

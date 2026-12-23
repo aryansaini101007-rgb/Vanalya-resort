@@ -170,7 +170,7 @@ export function DiscoverVanalyaSection() {
 
               <div className="pt-4 border-t border-[#10110E]/15 flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-[#10110E]/80">
-                  VANALYA RESORT · RAJAJI
+                  VANALYA FARM STAY · RAJAJI
                 </p>
                 <p className="text-[11px] text-[#10110E]/70 tabular-nums">
                   {noteIdx + 1} / {totalNotes}

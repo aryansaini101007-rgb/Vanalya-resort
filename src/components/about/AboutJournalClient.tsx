@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowDown, ChevronDown, Droplets } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { buildDirectionsWhatsAppUrl } from "@/lib/whatsapp";
 import {
   aboutExperiences,
   aboutMedia,
@@ -356,8 +356,8 @@ export function AboutJournalClient() {
             </h2>
             <div className="space-y-4 text-[15px] leading-[1.78] text-[#FAF7ED]/85 max-w-[60ch]">
               <p>
-                Wake to birdsong, walk beneath the trees and listen to our
-                private waterfall.
+                Wake to birdsong, walk beneath the trees and enjoy seasonal
+                waterfall access.
               </p>
             </div>
           </div>
@@ -587,7 +587,7 @@ export function AboutJournalClient() {
                 The off-road approach brings you closer to the forest. Before
                 travelling,{" "}
                 <a
-                  href={buildGeneralWhatsAppUrl()}
+                  href={buildDirectionsWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#143C2B] font-medium underline underline-offset-4 hover:text-[#785538] transition-colors"
@@ -723,7 +723,7 @@ export function AboutJournalClient() {
                         Seasonal Access
                       </p>
                       <p className="mt-3 font-serif text-3xl text-[#FAF7ED]">
-                        Our Private Waterfall
+                        Seasonal Waterfall Access
                       </p>
                       <p className="mt-3 text-sm text-[#FAF7ED]/80 max-w-xs leading-relaxed">
                         Ask our team about current conditions for your travel
@@ -792,7 +792,7 @@ export function AboutJournalClient() {
                             Seasonal Access
                           </p>
                           <p className="mt-1.5 font-serif text-xl text-[#FAF7ED]">
-                            Our Private Waterfall
+                            Seasonal Waterfall Access
                           </p>
                           <p className="mt-1.5 text-xs text-[#FAF7ED]/80 max-w-xs">
                             Ask our team about current conditions for your

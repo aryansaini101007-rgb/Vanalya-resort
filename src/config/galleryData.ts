@@ -1,7 +1,7 @@
 import { galleryItems, type MediaAsset } from "@/config/content";
 
 export type GalleryFilterCategory =
-  | "Villas & Suites"
+  | "Villas"
   | "Pool & Waterfall"
   | "Forest & Grounds"
   | "Dining"
@@ -62,7 +62,7 @@ function mapCategory(
     src.includes("pantry") ||
     src.includes("rattan")
   ) {
-    return "Villas & Suites";
+    return "Villas";
   }
 
   return "Forest & Grounds";
@@ -79,12 +79,12 @@ function mapCategory(
 const featuredItems: GalleryPageItem[] = [
   {
     id: "gal-waterfall",
-    title: "Our Private Waterfall",
+    title: "Seasonal Waterfall Access",
     category: "Pool & Waterfall",
     image: {
       src: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
-      alt: "Private waterfall at Vanalya Farm Stay",
-      caption: "Our Private Waterfall",
+      alt: "Seasonal waterfall access at Vanalya Farm Stay",
+      caption: "Seasonal Waterfall Access",
       isTemporary: false,
     },
   },
@@ -124,7 +124,7 @@ const featuredItems: GalleryPageItem[] = [
   {
     id: "gal-forest-cottage",
     title: "Forest Cottage",
-    category: "Villas & Suites",
+    category: "Villas",
     image: {
       src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
       alt: "Front exterior of a forest cottage with a wooden verandah at Vanalya Farm Stay",
@@ -135,7 +135,7 @@ const featuredItems: GalleryPageItem[] = [
   {
     id: "gal-time-verandah",
     title: "Time on the Verandah",
-    category: "Villas & Suites",
+    category: "Villas",
     image: {
       src: "/assets/images/resort/vanalya-wooden-veranda-chairs.webp",
       alt: "Shaded wooden verandah with woven chairs facing the trees",
@@ -146,7 +146,7 @@ const featuredItems: GalleryPageItem[] = [
   {
     id: "gal-suite-bathroom",
     title: "Suite Bathroom",
-    category: "Villas & Suites",
+    category: "Villas",
     image: {
       src: "/assets/images/resort/vanalya-suite-bathroom-interior.webp",
       alt: "Tiled suite bathroom with wooden vanity, mirror and walk-in shower",

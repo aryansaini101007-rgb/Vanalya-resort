@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useReservation } from "@/components/reservation/useReservation";
 
 const EXPERIENCE_OPTIONS = [
-  "Private Waterfall",
+  "Seasonal Waterfall Access",
   "Rajaji National Park Safari",
   "Birdwatching",
   "Nature Walks",

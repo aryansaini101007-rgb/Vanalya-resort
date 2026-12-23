@@ -2,28 +2,29 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
 import { ExperiencesEnquiryBar } from "@/components/ExperiencesEnquiryBar";
+import { buildPageMetadata } from "@/lib/seo";
 import { atlasIllustrations } from "@/config/content";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Experiences near Rajaji National Park | Vanalya Farm Stay",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/experiences",
+  title: "Experiences near Rajaji National Park | Vanalya Farm Stay",
   description:
-    "Discover Vanalya’s private waterfall, forest walks, birdwatching, pool and dining near Rajaji National Park. Plan your stay and enquire about safaris.",
-  alternates: { canonical: "/experiences" },
-};
+    "Discover seasonal waterfall access, forest walks, birdwatching, a pool and dining near Rajaji National Park. Plan your stay and enquire about safaris.",
+  imagePath: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
+  imageAlt: "Seasonal waterfall access at Vanalya Farm Stay",
+});
 
 const experienceCards = [
   {
-    id: "private-waterfall",
+    id: "seasonal-waterfall-access",
     label: "AT VANALYA",
-    title: "Private Waterfall",
+    title: "Seasonal Waterfall Access",
     description:
       "Listen to the sound of falling water and enjoy a quiet moment in nature, away from the everyday.",
     illustration: atlasIllustrations.salBranch,
     image: {
       src: "/assets/images/resort/vanalya-seasonal-waterfall.webp",
-      alt: "Private waterfall at Vanalya Farm Stay",
+      alt: "Seasonal waterfall access at Vanalya Farm Stay",
     },
   },
   {
@@ -94,7 +95,7 @@ export default function ExperiencesPage() {
       <PageHeader
         eyebrow="EXPERIENCES · RAJAJI NATIONAL PARK"
         title="Forest Experiences, Your Way"
-        subtitle="Spend your days by our private waterfall, among the trees or by the pool. Explore the wild beauty of Rajaji at your own pace."
+        subtitle="Spend your days enjoying seasonal waterfall access, relaxing among the trees or by the pool. Explore the wild beauty of Rajaji at your own pace."
       />
 
       <section className="paper-surface py-20 lg:py-28">

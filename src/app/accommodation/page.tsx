@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Clock } from "lucide-react";
+import { BedDouble, Clock, Maximize2, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
+import { buildPageMetadata } from "@/lib/seo";
 import { accommodations, atlasIllustrations } from "@/config/content";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Luxury Villas & Suites near Rajaji | Vanalya Farm Stay",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/accommodation",
+  title: "Luxury Forest Stay near Rajaji | Vanalya Farm Stay",
   description:
     "Explore Canopy Villas and Riverstone Pavilions at Vanalya Farm Stay near Rajaji National Park. Enquire about room availability, tariffs and inclusions.",
-  alternates: { canonical: "/accommodation" },
-};
+  imagePath: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
+  imageAlt: "Forest villa with a timber verandah at Vanalya Farm Stay",
+});
 
 const roomButtonLabels: Record<string, string> = {
   "canopy-villas": "Enquire for Canopy Villas",
@@ -26,7 +27,7 @@ export default function AccommodationPage() {
       <PageHeader
         eyebrow="LUXURY STAYS · RAJAJI NATIONAL PARK"
         title="Your Own Corner of the Forest"
-        subtitle="Private forest villas and garden suites, with a pool, private waterfall and beautiful forest views."
+        subtitle="Private forest and garden 1BHK villas, with a pool, seasonal waterfall access and beautiful forest views."
       />
 
       <section className="paper-surface py-20 lg:py-28">
@@ -79,6 +80,61 @@ export default function AccommodationPage() {
                     </li>
                   ))}
                 </ul>
+
+                {item.specs && (
+                  <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-charcoal/10 text-sm">
+                    <div className="flex items-start gap-2.5">
+                      <Maximize2
+                        className="w-4 h-4 text-forest shrink-0 mt-0.5"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <dt className="text-[10px] font-medium tracking-[0.16em] uppercase text-forest/75">
+                          Room Size
+                        </dt>
+                        <dd className="mt-1 text-forest font-medium leading-snug">
+                          <span className="block">{item.specs.carpetArea}</span>
+                          <span className="block text-xs text-forest/80 font-normal">
+                            {item.specs.superArea}
+                          </span>
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2.5">
+                      <BedDouble
+                        className="w-4 h-4 text-forest shrink-0 mt-0.5"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <dt className="text-[10px] font-medium tracking-[0.16em] uppercase text-forest/75">
+                          Bed
+                        </dt>
+                        <dd className="mt-1 text-forest font-medium leading-snug">
+                          {item.specs.bed}
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2.5">
+                      <Users
+                        className="w-4 h-4 text-forest shrink-0 mt-0.5"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <dt className="text-[10px] font-medium tracking-[0.16em] uppercase text-forest/75">
+                          Maximum Guests
+                        </dt>
+                        <dd className="mt-1 text-forest font-medium leading-snug">
+                          {item.specs.maxGuests}
+                        </dd>
+                      </div>
+                    </div>
+                  </dl>
+                )}
 
                 <div className="pt-2">
                   <ReservationTrigger

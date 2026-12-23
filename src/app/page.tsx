@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { HeroVideoSection } from "@/components/HeroVideoSection";
 import { VanalyaStayCarousel } from "@/components/redesign/VanalyaStayCarousel";
 import { DiscoverVanalyaSection } from "@/components/v3/DiscoverVanalyaSection";
@@ -7,34 +8,14 @@ import { ExperiencesInWildSection } from "@/components/v3/ExperiencesInWildSecti
 import { ImmersiveForestSection } from "@/components/v3/ImmersiveForestSection";
 import { GuestStoriesSection } from "@/components/v3/GuestStoriesSection";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Vanalya Resort | Luxury Resort near Rajaji National Park",
-  },
+export const metadata: Metadata = buildPageMetadata({
+  path: "/",
+  title: "Vanalya Farm Stay | Luxury Resort near Rajaji National Park",
   description:
-    "Explore Vanalya Resort near Rajaji National Park, Rishikesh. Stay in one of two premium 1BHK villas with forest views, a pool and seasonal waterfall access.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Vanalya Resort | Luxury Resort near Rajaji National Park",
-    description:
-      "Explore Vanalya Resort near Rajaji National Park, Rishikesh. Stay in one of two premium 1BHK villas with forest views, a pool and seasonal waterfall access.",
-    images: [
-      {
-        url: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
-        width: 1920,
-        height: 1440,
-        alt: "Aerial view of Vanalya Resort nestled in the green forest foothills",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vanalya Resort | Luxury Resort near Rajaji National Park",
-    description:
-      "Explore Vanalya Resort near Rajaji National Park, Rishikesh. Stay in one of two premium 1BHK villas with forest views, a pool and seasonal waterfall access.",
-    images: ["/assets/images/resort/vanalya-resort-aerial-hills.webp"],
-  },
-};
+    "Escape to Vanalya Farm Stay near Rajaji National Park and Rishikesh. Enjoy premium forest accommodation, a pool, forest views and seasonal waterfall access.",
+  imagePath: "/assets/images/resort/vanalya-resort-aerial-hills.webp",
+  imageAlt: "Aerial view of Vanalya Farm Stay nestled in the green forest foothills",
+});
 
 export default function HomePage() {
   return (

@@ -15,7 +15,7 @@ interface GalleryGridProps {
 
 const CATEGORIES: ReadonlyArray<"All" | GalleryFilterCategory> = [
   "All",
-  "Villas & Suites",
+  "Villas",
   "Pool & Waterfall",
   "Forest & Grounds",
   "Dining",
