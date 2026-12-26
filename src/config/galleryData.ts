@@ -197,8 +197,146 @@ const featuredItems: GalleryPageItem[] = [
   },
 ];
 
+const familyLifestyleItems: GalleryPageItem[] = [
+  {
+    id: "gal-family-petals",
+    title: "Celebrations Together",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-petal-celebration.webp",
+      alt: "Family tossing pink flower petals in celebration beneath the thatched pavilion at Vanalya Farm Stay",
+      caption: "Celebrations Together",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-bonfire",
+    title: "Warm Bonfire Evenings",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-bonfire-evening.webp",
+      alt: "Father and young daughter sharing a high-five beside the glowing bonfire at Vanalya Farm Stay",
+      caption: "Warm Bonfire Evenings",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-hillside",
+    title: "Laughter on the Hillside",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-hillside-laughter.webp",
+      alt: "Guests laughing together on the grassy ridge overlooking trees and thatched pavilion at Vanalya Farm Stay",
+      caption: "Laughter on the Hillside",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-offroad",
+    title: "Arriving Through the Forest",
+    category: "Forest & Grounds",
+    image: {
+      src: "/assets/images/family/vanalya-family-offroad-arrival.webp",
+      alt: "Visiting family smiling beside their SUVs on the forested approach trail to Vanalya Farm Stay",
+      caption: "Arriving Through the Forest",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-stream",
+    title: "By the Forest Stream",
+    category: "Pool & Waterfall",
+    image: {
+      src: "/assets/images/family/vanalya-family-waterfall-stream.webp",
+      alt: "Family waving beside mossy rocks and a clear forest stream near Vanalya Farm Stay",
+      caption: "By the Forest Stream",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-pavilion",
+    title: "Under the Thatched Pavilion",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-pavilion-group.webp",
+      alt: "Multi-generational family smiling together beneath the thatched pavilion at Vanalya Farm Stay",
+      caption: "Under the Thatched Pavilion",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-dining",
+    title: "Shared Meals Outdoors",
+    category: "Dining",
+    image: {
+      src: "/assets/images/family/vanalya-family-dining-pavilion.webp",
+      alt: "Family enjoying lunch around the wooden table beneath the palm-framed thatched pavilion",
+      caption: "Shared Meals Outdoors",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-lunch",
+    title: "Afternoon Table Together",
+    category: "Dining",
+    image: {
+      src: "/assets/images/family/vanalya-family-table-lunch.webp",
+      alt: "Candid moment of guests sharing a warm meal together outdoors at Vanalya Farm Stay",
+      caption: "Afternoon Table Together",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-verandah",
+    title: "Smiles Under the Canopy",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-verandah-portrait.webp",
+      alt: "Guests smiling warmly beside woven cane chairs under the shaded thatched roof at Vanalya Farm Stay",
+      caption: "Smiles Under the Canopy",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-selfie",
+    title: "Making Memories",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-selfie-moment.webp",
+      alt: "Sunny candid group selfie moment beneath the thatched pavilion at Vanalya Farm Stay",
+      caption: "Making Memories",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-badminton",
+    title: "Badminton on the Lawn",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-badminton-action.webp",
+      alt: "Child watching a shuttlecock mid-air while playing badminton with family on the lawn",
+      caption: "Badminton on the Lawn",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-family-play",
+    title: "Playful Afternoons",
+    category: "Experiences",
+    image: {
+      src: "/assets/images/family/vanalya-family-badminton-moment.webp",
+      alt: "Young boy handing a badminton shuttlecock to his father on the lawn at Vanalya Farm Stay",
+      caption: "Playful Afternoons",
+      isTemporary: false,
+    },
+  },
+];
+
 // Simple, accurate title fallbacks for remaining photos (deduplicated by src)
-const featuredSrcs = new Set(featuredItems.map((i) => i.image.src));
+const featuredSrcs = new Set([
+  ...featuredItems.map((i) => i.image.src),
+  ...familyLifestyleItems.map((i) => i.image.src),
+]);
 const remainingItems: GalleryPageItem[] = [];
 
 for (const item of galleryItems) {
@@ -217,5 +355,6 @@ void bySrc;
 
 export const galleryPageItems: GalleryPageItem[] = [
   ...featuredItems,
+  ...familyLifestyleItems,
   ...remainingItems,
 ];

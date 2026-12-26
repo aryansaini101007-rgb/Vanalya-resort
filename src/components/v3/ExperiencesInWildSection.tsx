@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Droplets } from "lucide-react";
-import { experiences, mediaAssets } from "@/config/content";
+import { mediaAssets } from "@/config/content";
 
 interface WildExperienceSlide {
   id: string;
@@ -37,10 +37,13 @@ const wildSlides: WildExperienceSlide[] = [
     tag: "UNDER THE TREES",
     title: "Forest Walks",
     description:
-      "Take a slow walk through green woodland and discover a quieter side of Rajaji.",
+      "Explore quiet woodland trails, pause beside forest streams and take in the beauty of nature. Access is subject to seasonal conditions.",
     gradientStyle:
       "linear-gradient(155deg, #4E5E3E 0%, #39482F 50%, #2A3623 100%)",
-    image: experiences[2].image,
+    image: {
+      src: "/assets/images/family/vanalya-family-waterfall-stream.webp",
+      alt: "Visiting family waving together beside mossy rocks and a forest stream at Vanalya Farm Stay",
+    },
   },
   {
     id: "wild-birding",
@@ -84,7 +87,10 @@ const wildSlides: WildExperienceSlide[] = [
       "Enjoy delicious food, good company and conversations without a hurry.",
     gradientStyle:
       "linear-gradient(155deg, #634B36 0%, #4A3727 50%, #35271C 100%)",
-    image: experiences[3].image,
+    image: {
+      src: "/assets/images/family/vanalya-family-dining-pavilion.webp",
+      alt: "Family enjoying lunch around the wooden table beneath the thatched pavilion at Vanalya Farm Stay",
+    },
   },
 ];
 

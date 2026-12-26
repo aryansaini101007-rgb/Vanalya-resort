@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
@@ -59,23 +60,36 @@ export default function ContactPage() {
           </div>
 
           {/* 2. Stay Enquiries — SECOND on mobile & right column on desktop */}
-          <div className="order-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 bg-forest text-ivory p-8 lg:p-12 flex flex-col justify-center space-y-5">
-            <p className="text-xs tracking-[0.18em] uppercase text-ivory/75">
-              STAY ENQUIRIES
-            </p>
-            <h2 className="font-serif text-3xl font-normal leading-snug">
-              Let’s Plan Your Escape
-            </h2>
-            <p className="text-sm text-ivory/85 leading-relaxed">
-              Share your dates, number of adults and children, and any special
-              requests. We’ll help you choose the right stay.
-            </p>
-            <div className="pt-1">
-              <ReservationTrigger
-                className="inline-flex items-center justify-center rounded-full bg-ivory text-forest px-6 py-3.5 text-sm font-medium hover:bg-beige transition-colors"
-              >
-                Enquire About Your Stay
-              </ReservationTrigger>
+          <div className="group relative order-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 min-h-[500px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-forest text-[#FFFDF5] p-8 lg:p-10 flex flex-col justify-end">
+            <Image
+              src="/assets/images/family/vanalya-family-verandah-portrait.webp"
+              alt="Smiling family together beneath the shaded thatched pavilion at Vanalya Farm Stay"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-[50%_18%] lg:object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#0D2118]/96 via-[#0D2118]/78 via-42% to-transparent pointer-events-none"
+            />
+            <div className="relative z-10 space-y-4">
+              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#E9E2CD] [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
+                STAY ENQUIRIES
+              </p>
+              <h2 className="font-serif text-3xl sm:text-[2.15rem] font-normal leading-snug text-[#FFFDF5] [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
+                Let’s Plan Your Escape
+              </h2>
+              <p className="text-sm text-[#F5F1E8] leading-relaxed max-w-sm [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">
+                Share your dates, number of adults and children, and any special
+                requests. We’ll help you choose the right stay.
+              </p>
+              <div className="pt-2">
+                <ReservationTrigger
+                  className="inline-flex items-center justify-center rounded-full bg-[#F5F1E8] text-[#142D21] px-6 py-3.5 text-sm font-medium shadow-md hover:bg-[#FFFDF5] transition-colors"
+                >
+                  Enquire About Your Stay
+                </ReservationTrigger>
+              </div>
             </div>
           </div>
 

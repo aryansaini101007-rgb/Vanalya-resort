@@ -51,8 +51,8 @@ export const aboutMedia = {
     caption: "Quiet Forest Waters",
   },
   offroadPrimary: {
-    src: "/assets/images/resort/vanalya-forest-stone-path.webp",
-    alt: "Textured hillside approach trail bordered by palms and forest trees leading toward Vanalya",
+    src: "/assets/images/family/vanalya-family-offroad-arrival.webp",
+    alt: "Visiting family smiling beside their SUVs on the forested approach trail leading to Vanalya Farm Stay",
     caption: "The approach through the trees",
   },
   offroadSecondary: {
@@ -189,23 +189,25 @@ export const aboutExperiences: AboutExperienceItem[] = [
   {
     number: "06",
     title: "Warm Hospitality",
-    description: "Warm welcomes and thoughtful personal care.",
-    caption: "A Warm Welcome",
+    description:
+      "Warm welcomes, fireside conversations and little moments that make you feel at home.",
+    caption: "Warm Moments by the Fire",
     photo: {
-      src: "/assets/images/resort/vanalya-dining-thali-served.webp",
-      alt: "Freshly prepared traditional thali meal served warmly on a wooden table at Vanalya",
-      caption: "A Warm Welcome",
+      src: "/assets/images/family/vanalya-family-bonfire-evening.webp",
+      alt: "Father and young daughter sharing a warm high-five beside the glowing bonfire at Vanalya Farm Stay",
+      caption: "Warm Moments by the Fire",
     },
   },
   {
     number: "07",
     title: "At Your Own Pace",
-    description: "Slow breakfasts, poolside afternoons, unhurried evenings.",
-    caption: "Time Well Spent",
+    description:
+      "Play together on the lawn, enjoy the fresh forest air or simply spend the afternoon doing what you love.",
+    caption: "Playful Afternoons in Nature",
     photo: {
-      src: "/assets/images/resort/vanalya-veranda-tea-view.webp",
-      alt: "Quiet afternoon tea view from the timber veranda overlooking greenery at Vanalya",
-      caption: "Time Well Spent",
+      src: "/assets/images/family/vanalya-family-badminton-action.webp",
+      alt: "Child watching a shuttlecock mid-air while playing badminton with family on the lawn at Vanalya Farm Stay",
+      caption: "Playful Afternoons in Nature",
     },
   },
 ];

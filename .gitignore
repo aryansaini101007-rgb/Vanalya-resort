@@ -49,3 +49,7 @@ next-env.d.ts
 
 # Local original 4K hero video source (keep local, do not commit)
 /WEBSITE_VIDEO.mp4
+
+# Local raw family photo inbox / downloads (keep local, do not commit)
+/public/assets/Family/
+/public/drive-download-*
