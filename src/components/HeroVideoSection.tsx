@@ -67,14 +67,12 @@ export function HeroVideoSection() {
       if (items && items.length > 0) {
         gsap.fromTo(
           items,
-          { y: 20, opacity: 0 },
+          { y: 14 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.09,
+            duration: 0.55,
+            stagger: 0.06,
             ease: "power3.out",
-            delay: 0.15,
           }
         );
       }
@@ -82,13 +80,12 @@ export function HeroVideoSection() {
       if (barRef.current) {
         gsap.fromTo(
           barRef.current,
-          { y: 24, opacity: 0 },
+          { y: 18 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.8,
+            duration: 0.6,
             ease: "power3.out",
-            delay: 0.45,
+            delay: 0.1,
           }
         );
       }
@@ -101,12 +98,37 @@ export function HeroVideoSection() {
     if (!deviceVariant || shouldSkipAutoplay || videoFailed) return;
     const video = videoRef.current;
     if (!video) return;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        // Gracefully fall back to poster when autoplay is blocked
-      });
-    }
+
+    let isVisible = true;
+    const syncPlayback = () => {
+      if (isVisible && document.visibilityState === "visible") {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Gracefully fall back to poster when autoplay is blocked
+          });
+        }
+      } else {
+        video.pause();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncPlayback();
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(video);
+    document.addEventListener("visibilitychange", syncPlayback);
+    syncPlayback();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
   }, [deviceVariant, shouldSkipAutoplay, videoFailed]);
 
   const handleAvailabilitySubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -133,6 +155,12 @@ export function HeroVideoSection() {
       aria-label="Vanalya Farm Stay Hero"
       className="relative text-[#103D29] lg:text-[#F5EEDB] overflow-hidden pt-20 lg:pt-0 lg:min-h-dvh lg:flex lg:flex-col lg:justify-between bg-[radial-gradient(ellipse_at_50%_25%,#FAF9ED_0%,transparent_65%),linear-gradient(180deg,#F5F6E8_0%,#E9EED9_45%,#D8E4C5_100%)] lg:bg-none lg:bg-[#0B1C15]"
     >
+      <link
+        rel="preload"
+        as="image"
+        href={heroVideoConfig.desktopPoster}
+        fetchPriority="high"
+      />
       <MobileForestEngraving />
       {/*
         Desktop/Laptop (lg+): Full-screen edge-to-edge background video.

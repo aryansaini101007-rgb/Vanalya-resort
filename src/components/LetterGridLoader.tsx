@@ -17,17 +17,29 @@ export function LetterGridLoader() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) {
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("vanalya_loader_seen") === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (prefersReducedMotion || alreadySeen) {
       overlay.style.display = "none";
       return;
     }
 
     const finish = () => {
+      try {
+        window.sessionStorage.setItem("vanalya_loader_seen", "1");
+      } catch {
+        // Ignore storage restrictions
+      }
       setDone(true);
     };
 
-    // Failsafe so the loader can never permanently block the page
-    const safetyTimer = window.setTimeout(finish, 2600);
+    // Tight failsafe so the loader can never linger or block interaction
+    const safetyTimer = window.setTimeout(finish, 1200);
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -40,27 +52,27 @@ export function LetterGridLoader() {
       if (emblemRef.current) {
         tl.fromTo(
           emblemRef.current,
-          { clipPath: "inset(100% 0% 0% 0%)", scale: 0.94, opacity: 0 },
+          { clipPath: "inset(100% 0% 0% 0%)", scale: 0.96, opacity: 0 },
           {
             clipPath: "inset(0% 0% 0% 0%)",
             scale: 1,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.42,
             ease: "power2.out",
           },
-          0.15
+          0
         );
       }
 
-      // Smooth upward curtain reveal into the hero (original timing preserved)
+      // Snappy upward curtain reveal into the hero (~0.90s total)
       tl.to(
         overlay,
         {
           clipPath: "inset(0% 0% 100% 0%)",
-          duration: 0.55,
+          duration: 0.38,
           ease: "power3.inOut",
         },
-        1.45
+        0.52
       );
     });
 
@@ -76,7 +88,7 @@ export function LetterGridLoader() {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-50 bg-[#10291F] text-[#F5EEDB] flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-50 pointer-events-none bg-[#10291F] text-[#F5EEDB] flex items-center justify-center overflow-hidden"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
       <div

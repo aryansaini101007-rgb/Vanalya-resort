@@ -71,8 +71,8 @@ const experienceCards = [
       "Enjoy a delicious meal, take your time and share good conversations surrounded by nature.",
     illustration: atlasIllustrations.brassLantern,
     image: {
-      src: "/assets/images/resort/vanalya-forest-dining-spread.webp",
-      alt: "Indian meal served on a wooden table",
+      src: "/assets/images/family/vanalya-family-table-lunch.webp",
+      alt: "Guests sharing a warm outdoor meal together at Vanalya Farm Stay",
     },
   },
   {

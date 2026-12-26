@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { accommodations, experiences, mediaAssets } from "@/config/content";
+import { accommodations, mediaAssets } from "@/config/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,9 +25,12 @@ const stayIdeas: StayIdeaCard[] = [
     label: "FAMILY",
     title: "Family Escapes",
     description:
-      "Swim, explore and share slow meals together. Make memories that last well beyond a weekend.",
+      "From playful afternoons to joyful celebrations, rediscover the simple pleasure of spending meaningful time together in nature.",
     theme: "ivory",
-    image: experiences[3].image,
+    image: {
+      src: "/assets/images/family/vanalya-family-petal-celebration.webp",
+      alt: "Family tossing pink flower petals in celebration beneath the thatched pavilion at Vanalya Farm Stay",
+    },
   },
   {
     id: "idea-couples",
