@@ -403,7 +403,7 @@ export function AboutJournalClient() {
               <div
                 role="tablist"
                 aria-label="Explore Vanalya property details"
-                className="flex flex-wrap gap-2.5 pt-4"
+                className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2.5 pt-4 pb-2 -mx-1 px-1"
               >
                 {luxuryGalleryItems.map((item, idx) => {
                   const isActive = idx === activeLuxuryIdx;
@@ -414,7 +414,7 @@ export function AboutJournalClient() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveLuxuryIdx(idx)}
-                      className={`px-4 py-2 text-xs tracking-[0.12em] uppercase transition-all duration-300 border ${
+                      className={`shrink-0 whitespace-nowrap px-4 py-2 text-xs tracking-[0.12em] uppercase transition-all duration-300 border ${
                         isActive
                           ? "bg-[#143C2B] text-[#FAF7ED] border-[#143C2B]"
                           : "bg-[#FAF7ED]/70 text-[#143C2B] border-[#143C2B]/20 hover:border-[#143C2B]/60"

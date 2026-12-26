@@ -94,7 +94,7 @@ export function VanalyaStayCarousel() {
           </div>
         </div>
 
-        {/* 5-Card Curved Arc Perspective Fan with Subtle Animated Gradient Borders */}
+        {/* Curved Arc Perspective Fan with Subtle Animated Gradient Borders */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -155,6 +155,7 @@ export function VanalyaStayCarousel() {
                           alt={card.image.alt}
                           fill
                           sizes="(max-width: 640px) 250px, (max-width: 1024px) 310px, 350px"
+                          style={card.objectPosition ? { objectPosition: card.objectPosition } : undefined}
                           className="object-cover pointer-events-none"
                         />
                       </div>

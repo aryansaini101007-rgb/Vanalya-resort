@@ -108,6 +108,26 @@ export const luxuryGalleryItems: LuxuryGalleryItem[] = [
       caption: "Small comforts, thoughtfully chosen.",
     },
   },
+  {
+    id: "bedroom-interiors",
+    label: "Bedroom Interiors",
+    caption: "Restful nights and unhurried mornings.",
+    photo: {
+      src: "/assets/images/resort/vanalya-villa-bedroom-interior.webp",
+      alt: "Warm villa bedroom interior with king-size bed, timber ceiling, cane seating, and forest-facing window at Vanalya Farm Stay",
+      caption: "Restful nights and unhurried mornings.",
+    },
+  },
+  {
+    id: "bathroom-interiors",
+    label: "Bathroom Interiors",
+    caption: "A thoughtful space to refresh and unwind.",
+    photo: {
+      src: "/assets/images/resort/vanalya-suite-bathroom-interior.webp",
+      alt: "Tiled villa bathroom interior with wooden vanity, vessel sink, mirror, and rain shower at Vanalya Farm Stay",
+      caption: "A thoughtful space to refresh and unwind.",
+    },
+  },
 ];
 
 export const aboutExperiences: AboutExperienceItem[] = [
@@ -128,8 +148,8 @@ export const aboutExperiences: AboutExperienceItem[] = [
     description: "Retreat to your own private 1BHK villa.",
     caption: "A Place of Your Own",
     photo: {
-      src: "/assets/images/resort/vanalya-cottage-exterior-front.webp",
-      alt: "Front exterior of a forest cottage at Vanalya Farm Stay with warm timber veranda",
+      src: "/assets/images/resort/vanalya-villa-bedroom-interior.webp",
+      alt: "Warm villa bedroom interior with king-size bed, timber ceiling, cane seating, and forest-facing window at Vanalya Farm Stay",
       caption: "A Place of Your Own",
     },
   },

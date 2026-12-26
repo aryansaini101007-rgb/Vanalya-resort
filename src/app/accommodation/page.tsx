@@ -3,6 +3,7 @@ import Image from "next/image";
 import { BedDouble, Clock, Maximize2, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { ReservationTrigger } from "@/components/reservation/ReservationTrigger";
+import { VillaInteriorsPreview } from "@/components/VillaInteriorsPreview";
 import { buildPageMetadata } from "@/lib/seo";
 import { accommodations, atlasIllustrations } from "@/config/content";
 import { siteConfig } from "@/config/site";
@@ -147,6 +148,10 @@ export default function AccommodationPage() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-20">
+          <VillaInteriorsPreview />
         </div>
 
         <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-16 text-center">

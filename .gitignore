@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Local unoptimized photo inbox
 /asset-inbox/
+
+# Local original 4K hero video source (keep local, do not commit)
+/WEBSITE_VIDEO.mp4
