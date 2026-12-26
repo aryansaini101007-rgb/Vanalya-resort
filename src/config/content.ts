@@ -33,6 +33,7 @@ export interface StayCardItem {
   subtitle: string;
   href: string;
   image: MediaAsset;
+  objectPosition?: string;
 }
 
 export interface WildernessMarker {
@@ -96,10 +97,12 @@ export interface GalleryItem {
 }
 
 export const heroVideoConfig = {
+  desktopWebm: "/assets/videos/hero-desktop.webm",
   desktopVideo: "/assets/videos/hero-desktop.mp4",
+  mobileWebm: "/assets/videos/hero-mobile.webm",
   mobileVideo: "/assets/videos/hero-mobile.mp4",
-  desktopPoster: "/assets/photography/hero-resort-poster.jpg",
-  mobilePoster: "/assets/photography/hero-resort-poster.jpg",
+  desktopPoster: "/assets/videos/hero-poster.webp",
+  mobilePoster: "/assets/videos/hero-poster.webp",
 };
 
 export const atlasIllustrations = {
@@ -197,6 +200,32 @@ export const stayCards: StayCardItem[] = [
     subtitle: "Wake to green views and enjoy your morning tea outdoors.",
     href: "/accommodation",
     image: accommodations[0].image,
+  },
+  {
+    id: "stay-bedrooms",
+    title: "Restful Bedrooms",
+    subtitle: "King-size comfort, warm wooden interiors and peaceful forest mornings.",
+    href: "/accommodation",
+    objectPosition: "62% center",
+    image: {
+      src: "/assets/images/resort/vanalya-villa-bedroom-interior.webp",
+      alt: "Warm villa bedroom interior with king-size bed, timber ceiling, cane seating, and forest-facing window at Vanalya Farm Stay",
+      caption: "Restful villa bedroom",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "stay-bathroom",
+    title: "Private Bathroom",
+    subtitle: "A thoughtfully designed space to refresh and unwind.",
+    href: "/accommodation",
+    objectPosition: "55% center",
+    image: {
+      src: "/assets/images/resort/vanalya-suite-bathroom-interior.webp",
+      alt: "Private villa bathroom with warm tiles, wooden vanity, vessel sink, mirror, and rain shower at Vanalya Farm Stay",
+      caption: "Private villa bathroom",
+      isTemporary: false,
+    },
   },
   {
     id: "stay-riverstone",
@@ -373,8 +402,13 @@ export const stepInsideSpaces: StepInsideSpace[] = [
   {
     id: "space-bedroom",
     label: "Bedroom",
-    caption: "Raw ivory linen, teak beams, and floor-to-ceiling forest light.",
-    image: accommodations[0].image,
+    caption: "Warm timber ceilings, a king-size bed, and natural forest light.",
+    image: {
+      src: "/assets/images/resort/vanalya-villa-bedroom-interior.webp",
+      alt: "Warm villa bedroom interior with king-size bed, timber ceiling, cane seating, and forest-facing window",
+      caption: "Villa bedroom interior",
+      isTemporary: false,
+    },
   },
   {
     id: "space-verandah",
@@ -390,8 +424,13 @@ export const stepInsideSpaces: StepInsideSpace[] = [
   {
     id: "space-bathroom",
     label: "Bathroom",
-    caption: "Hand-dressed river stone and deep soaking baths facing woodland.",
-    image: accommodations[1].image,
+    caption: "Warm tiled interiors with a wooden vanity, mirror, and rain shower.",
+    image: {
+      src: "/assets/images/resort/vanalya-suite-bathroom-interior.webp",
+      alt: "Tiled villa bathroom interior with wooden vanity, vessel sink, mirror, and rain shower",
+      caption: "Suite bathroom interior",
+      isTemporary: false,
+    },
   },
   {
     id: "space-pool",

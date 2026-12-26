@@ -69,12 +69,9 @@ function mapCategory(
 }
 
 /**
- * Curated opening photos following Vanalya Gallery.pdf Page 2 exactly.
+ * Curated opening photos following Vanalya Gallery.pdf Page 2.
  *
- * NOTE: Two PDF-requested bedroom photos ("Inside a Canopy Villa" and
- * "Inside a Riverstone Pavilion") are not present in public/assets/images/resort/.
- * Per the PDF's accuracy rule, no pantry or unrelated room photo is substituted.
- * They are flagged in the handoff report for the client to supply.
+ * Includes the newly supplied authentic villa bedroom photo at #3.
  */
 const featuredItems: GalleryPageItem[] = [
   {
@@ -96,6 +93,17 @@ const featuredItems: GalleryPageItem[] = [
       src: "/assets/images/resort/vanalya-pool-misty-hills-view.webp",
       alt: "Outdoor pool overlooking forested hills",
       caption: "Pool with Forest Views",
+      isTemporary: false,
+    },
+  },
+  {
+    id: "gal-villa-bedroom",
+    title: "Inside a Villa Bedroom",
+    category: "Villas",
+    image: {
+      src: "/assets/images/resort/vanalya-villa-bedroom-interior.webp",
+      alt: "Warm villa bedroom interior with king-size bed, timber ceiling, cane seating, and forest-facing window",
+      caption: "Inside a Villa Bedroom",
       isTemporary: false,
     },
   },

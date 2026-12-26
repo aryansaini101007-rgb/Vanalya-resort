@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Calendar, Pause, Play, Users } from "lucide-react";
+import { ArrowRight, Calendar, Users } from "lucide-react";
 import gsap from "gsap";
 import { heroVideoConfig } from "@/config/content";
 import { MobileForestEngraving } from "./MobileForestEngraving";
@@ -14,8 +14,11 @@ export function HeroVideoSection() {
   const contentRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLFormElement>(null);
 
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isSmallDevice, setIsSmallDevice] = useState(false);
+  const [deviceVariant, setDeviceVariant] = useState<"mobile" | "desktop" | null>(
+    null
+  );
+  const [shouldSkipAutoplay, setShouldSkipAutoplay] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   const today = useMemo(() => getIndiaTodayIso(), []);
   const [checkIn, setCheckIn] = useState("");
@@ -28,21 +31,34 @@ export function HeroVideoSection() {
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
-    const update = () => setIsSmallDevice(mq.matches);
-    update();
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setDeviceVariant(mq.matches ? "mobile" : "desktop");
+      const connection = (
+        navigator as Navigator & { connection?: { saveData?: boolean } }
+      ).connection;
+      if (reducedMq.matches || connection?.saveData) {
+        setShouldSkipAutoplay(true);
+      }
+    };
+    const frameId = window.requestAnimationFrame(update);
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    reducedMq.addEventListener("change", update);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      mq.removeEventListener("change", update);
+      reducedMq.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) {
-      if (videoRef.current) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      }
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (prefersReduced || connection?.saveData) {
       return;
     }
 
@@ -81,17 +97,17 @@ export function HeroVideoSection() {
     return () => ctx.revert();
   }, []);
 
-  const togglePlayback = () => {
+  useEffect(() => {
+    if (!deviceVariant || shouldSkipAutoplay || videoFailed) return;
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) {
-      void video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Gracefully fall back to poster when autoplay is blocked
+      });
     }
-  };
+  }, [deviceVariant, shouldSkipAutoplay, videoFailed]);
 
   const handleAvailabilitySubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -122,46 +138,62 @@ export function HeroVideoSection() {
         Desktop/Laptop (lg+): Full-screen edge-to-edge background video.
         Mobile & Tablet (< lg): Uncropped 16:9 landscape video spanning full screen width.
       */}
-      <div className="relative w-full aspect-video lg:aspect-auto lg:absolute lg:inset-0 bg-[#0B1C15]">
-        <video
-          ref={videoRef}
-          key={isSmallDevice ? "mobile-landscape-hero" : "desktop-hero"}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={
-            isSmallDevice
-              ? heroVideoConfig.mobilePoster
-              : heroVideoConfig.desktopPoster
-          }
-          className="w-full h-full object-contain lg:object-cover lg:object-center"
-        >
-          <source
-            src={
-              isSmallDevice
-                ? heroVideoConfig.mobileVideo
-                : heroVideoConfig.desktopVideo
+      <div
+        className="relative w-full aspect-video lg:aspect-auto lg:absolute lg:inset-x-0 lg:top-24 lg:bottom-0 bg-[#F5F6E8] lg:bg-[#0B1C15] bg-cover bg-center bg-no-repeat overflow-hidden"
+        style={{ backgroundImage: `url(${heroVideoConfig.desktopPoster})` }}
+      >
+        {deviceVariant && !shouldSkipAutoplay && !videoFailed && (
+          <video
+            ref={videoRef}
+            key={`${deviceVariant}-hero`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={
+              deviceVariant === "mobile"
+                ? heroVideoConfig.mobilePoster
+                : heroVideoConfig.desktopPoster
             }
-            type="video/mp4"
-          />
-        </video>
+            onError={() => {
+              setVideoFailed(true);
+            }}
+            className="block w-full h-full object-cover object-center scale-[1.01] lg:scale-100"
+          >
+            <source
+              src={
+                deviceVariant === "mobile"
+                  ? heroVideoConfig.mobileWebm
+                  : heroVideoConfig.desktopWebm
+              }
+              type="video/webm"
+            />
+            <source
+              src={
+                deviceVariant === "mobile"
+                  ? heroVideoConfig.mobileVideo
+                  : heroVideoConfig.desktopVideo
+              }
+              type="video/mp4"
+            />
+          </video>
+        )}
 
-        {/* Subtle localized dark gradient behind central headline & bottom bar only — zero white haze */}
+        {/* Subtle localized dark gradient behind central headline & bottom bar only — zero muddy haze */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,28,21,0.34)_0%,transparent_68%)] pointer-events-none"
+          className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,28,21,0.54)_0%,rgba(11,28,21,0.22)_42%,transparent_72%)] pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0B1C15]/60 to-transparent pointer-events-none"
+          className="hidden lg:block absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0B1C15]/68 to-transparent pointer-events-none"
         />
 
-        {/* Soft gradient transition at bottom of mobile/tablet 16:9 video */}
+        {/* Seamless fade at bottom of mobile/tablet video — overlaps by 2px to eliminate any subpixel line */}
         <div
           aria-hidden="true"
-          className="lg:hidden absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#F5F6E8] via-[#F5F6E8]/55 to-transparent pointer-events-none"
+          className="lg:hidden absolute -bottom-[2px] inset-x-0 h-20 bg-gradient-to-t from-[#F5F6E8] via-[#F5F6E8]/75 to-transparent pointer-events-none"
         />
       </div>
 
@@ -175,26 +207,26 @@ export function HeroVideoSection() {
       >
         <p
           data-hero-animate
-          className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#183C2B] lg:text-[#F5EEDB]/90 font-medium lg:drop-shadow-xs"
+          className="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#103D29] lg:text-[#FFF8E7] font-semibold lg:font-bold lg:[text-shadow:0_2px_10px_rgba(0,0,0,0.7),0_1px_3px_rgba(0,0,0,0.55)]"
         >
           RAJAJI NATIONAL PARK, UTTARAKHAND
         </p>
 
         <h1
           data-hero-animate
-          className="mt-4 lg:mt-5 font-serif text-[clamp(2.6rem,6.6vw,6.2rem)] font-normal tracking-tight leading-[0.96] text-[#103D29] lg:text-[#F5EEDB] lg:drop-shadow-sm max-w-4xl"
+          className="mt-4 lg:mt-5 font-serif text-[clamp(2.6rem,6.6vw,6.2rem)] font-medium tracking-tight leading-[0.96] text-[#103D29] lg:text-[#FFFDF7] lg:[text-shadow:0_4px_24px_rgba(0,0,0,0.58),0_2px_6px_rgba(0,0,0,0.45)] max-w-4xl"
         >
           Where Luxury Meets Wilderness
         </h1>
 
         <p
           data-hero-animate
-          className="mt-4 lg:mt-5 font-serif italic text-lg sm:text-xl lg:text-[1.6rem] text-[#234532] lg:text-[#F5EEDB]/92 lg:drop-shadow-xs max-w-2xl"
+          className="mt-4 lg:mt-5 font-serif italic font-medium text-lg sm:text-xl lg:text-[1.6rem] text-[#183C2B] lg:text-[#FFF8E7] lg:[text-shadow:0_2px_14px_rgba(0,0,0,0.65),0_1px_4px_rgba(0,0,0,0.48)] max-w-2xl"
         >
           Seasonal waterfall access, a pool, forest views and the freedom to slow down.
         </p>
 
-        <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center gap-4">
+        <div data-hero-animate className="mt-7 lg:mt-8 flex items-center justify-center">
           <button
             type="button"
             onClick={() => openReservation()}
@@ -204,25 +236,6 @@ export function HeroVideoSection() {
             <span className="w-8 h-8 rounded-full bg-[#103D29] text-[#FFF8E7] lg:bg-[#10291F] lg:text-[#F5EEDB] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={togglePlayback}
-            aria-label={isPlaying ? "Pause background video" : "Play background video"}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#284733]/55 bg-[#F5F6E8]/75 text-[#103D29] lg:border-[#F5EEDB]/35 lg:bg-[#0B1C15]/55 lg:text-[#F5EEDB] px-3.5 py-2.5 text-xs hover:border-[#103D29] lg:hover:border-[#F5EEDB]/75 transition-colors"
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden sm:inline">Pause</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                <span className="hidden sm:inline">Play</span>
-              </>
-            )}
           </button>
         </div>
       </div>
