@@ -34,6 +34,7 @@ export interface StayCardItem {
   href: string;
   image: MediaAsset;
   objectPosition?: string;
+  ctaLabel?: string;
 }
 
 export interface WildernessMarker {
@@ -216,14 +217,15 @@ export const stayCards: StayCardItem[] = [
   },
   {
     id: "stay-bathroom",
-    title: "Private Bathroom",
+    title: "Elegant Bath Space",
+    ctaLabel: "Explore Bath Space",
     subtitle: "A thoughtfully designed space to refresh and unwind.",
     href: "/accommodation",
     objectPosition: "55% center",
     image: {
       src: "/assets/images/resort/vanalya-suite-bathroom-interior.webp",
-      alt: "Private villa bathroom with warm tiles, wooden vanity, vessel sink, mirror, and rain shower at Vanalya Farm Stay",
-      caption: "Private villa bathroom",
+      alt: "Elegant bath space with warm tiles, wooden vanity, vessel sink, mirror, and rain shower at Vanalya Farm Stay",
+      caption: "Elegant bath space",
       isTemporary: false,
     },
   },
@@ -873,13 +875,13 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-20",
-    title: "Poolside Refreshment",
+    title: "Poolside Pavilion",
     category: "Evenings",
     aspect: "portrait",
     image: {
-      src: "/assets/images/resort/vanalya-poolside-evening-refreshment.webp",
-      alt: "Guest pouring a drink at the poolside timber table",
-      caption: "Unhurried poolside evening",
+      src: "/assets/images/resort/vanalya-poolside-pavilion-portrait.webp",
+      alt: "Guest standing beside the outdoor plunge pool overlooking misty green hills at Vanalya Farm Stay",
+      caption: "Misty mornings beside the pool",
       isTemporary: false,
     },
   },
@@ -1468,13 +1470,13 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-70",
-    title: "Poolside Wine Service",
+    title: "Poolside Thatched View",
     category: "Evenings",
-    aspect: "portrait",
+    aspect: "landscape",
     image: {
-      src: "/assets/images/resort/vanalya-poolside-wine-glass.webp",
-      alt: "Close-up of red wine poured beside the outdoor plunge pool",
-      caption: "Evening wine by the pool",
+      src: "/assets/images/resort/vanalya-pool-overhead-thatch.webp",
+      alt: "Overhead view of the tiled outdoor plunge pool beside the thatched pavilion at Vanalya Farm Stay",
+      caption: "Plunge pool beside the thatched roof",
       isTemporary: false,
     },
   },

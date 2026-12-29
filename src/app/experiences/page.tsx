@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
 import { ExperiencesEnquiryBar } from "@/components/ExperiencesEnquiryBar";
+import { WildlifeSection } from "@/components/WildlifeSection";
 import { buildPageMetadata } from "@/lib/seo";
 import { atlasIllustrations } from "@/config/content";
 
@@ -154,6 +155,8 @@ export default function ExperiencesPage() {
           <ExperiencesEnquiryBar />
         </div>
       </section>
+
+      <WildlifeSection />
     </>
   );
 }

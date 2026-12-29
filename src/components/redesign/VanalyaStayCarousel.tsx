@@ -173,7 +173,7 @@ export function VanalyaStayCarousel() {
                         <Link
                           href={card.href}
                           onClick={(e) => e.stopPropagation()}
-                          aria-label={`Explore ${card.title}`}
+                          aria-label={card.ctaLabel ?? `Explore ${card.title}`}
                           className="shrink-0 w-7 h-7 rounded-full border border-charcoal/20 flex items-center justify-center text-charcoal hover:bg-forest hover:text-ivory hover:border-forest transition-colors"
                         >
                           <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -218,7 +218,7 @@ export function VanalyaStayCarousel() {
               href={activeCard.href}
               className="text-forest underline underline-offset-4 hover:text-walnut"
             >
-              Explore {activeCard.title}
+              {activeCard.ctaLabel ?? `Explore ${activeCard.title}`}
             </Link>
           </p>
         </div>
