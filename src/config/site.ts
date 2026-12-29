@@ -47,9 +47,9 @@ export const siteConfig = {
   },
   timings: {
     checkInDisplay: "12:00 PM (Noon)",
-    checkOutDisplay: "12:00 PM (Noon)",
+    checkOutDisplay: "11:00 AM",
     checkInIso: "12:00",
-    checkOutIso: "12:00",
+    checkOutIso: "11:00",
     note: "For early check-in, late check-out or special arrival requirements, please contact our team in advance.",
   },
   deployment: {

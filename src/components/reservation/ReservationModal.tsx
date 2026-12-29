@@ -149,7 +149,7 @@ export function ReservationFlowCard({
                 {/* Confirmed Check-in/Check-out Timings */}
                 <p className="flex items-center justify-center gap-2 text-xs text-[#596455] pt-0.5">
                   <Clock className="w-3.5 h-3.5 text-[#103B25] shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                  <span>Check-in and check-out: 12 noon.</span>
+                  <span>Check-in: 12 noon · Check-out: 11:00 AM.</span>
                 </p>
 
                 {/* Step 1 Continue Button */}

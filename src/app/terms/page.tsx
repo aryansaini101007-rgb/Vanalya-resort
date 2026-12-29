@@ -50,7 +50,7 @@ const termsSections: LegalSection[] = [
     title: "Check-in and Check-out",
     paragraphs: [
       "Standard check-in: 12:00 PM (noon).",
-      "Standard check-out: 12:00 PM (noon).",
+      "Standard check-out: 11:00 AM.",
       "Please request early check-in or late check-out in advance. These are subject to availability and any agreed charges. Bring the valid identification required for guest registration.",
     ],
   },

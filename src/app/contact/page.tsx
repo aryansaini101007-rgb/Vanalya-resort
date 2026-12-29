@@ -130,7 +130,7 @@ export default function ContactPage() {
                 </p>
                 <p>
                   <span className="text-earth">Check-out:</span>{" "}
-                  <strong className="font-medium">12:00 PM (Noon)</strong>
+                  <strong className="font-medium">11:00 AM</strong>
                 </p>
               </div>
               <p className="text-xs text-earth leading-relaxed max-w-md">
